@@ -7,7 +7,7 @@ export default function LocalProof() {
   return (
     <aside
       aria-label="Find and verify J.M. Tyre Services"
-      className="local-proof mx-4 mt-[18px] grid max-w-7xl grid-cols-[1.22fr_1fr_1fr] gap-[13px] sm:mx-6 md:mx-auto md:px-6 max-[970px]:grid-cols-2 max-[720px]:mx-[9px] max-[720px]:mt-3 max-[720px]:grid-cols-1 max-[720px]:gap-[9px]"
+      className="local-proof mx-auto grid w-full max-w-[1230px] grid-cols-[1.22fr_1fr_1fr] gap-4 max-[970px]:grid-cols-2 max-[720px]:grid-cols-1 max-[720px]:gap-[9px]"
     >
       <a
         className="local-proof-item local-proof-shop"

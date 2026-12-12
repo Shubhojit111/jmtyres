@@ -1,4 +1,4 @@
-import { getActor, authenticate, createSession, issueReset, logout as revokeSession, publicUser, register as registerUser, resetPassword, updateProfile } from '../services/authService.js';
+import { getActor, authenticate, authenticateGoogle, createSession, issueReset, logout as revokeSession, publicUser, register as registerUser, resetPassword, updateProfile } from '../services/authService.js';
 import { notify } from '../services/notificationService.js';
 import { site } from '../utils/links.js';
 import { setSessionCookie, clearSessionCookie } from '../utils/token.js';
@@ -16,6 +16,12 @@ export async function register(req,res) {
 }
 export async function login(req,res) {
   const user=await authenticate(req.body);
+  const session=await createSession(user);
+  setSessionCookie(res,session);
+  send(res,{user:publicUser(user)});
+}
+export async function google(req,res) {
+  const user=await authenticateGoogle(req.body);
   const session=await createSession(user);
   setSessionCookie(res,session);
   send(res,{user:publicUser(user)});

@@ -28,7 +28,7 @@ export default function OffersPage() {
         action="Ask about current pricing"
         actionHref="/find-tyres"
       />
-      <section className="page-block [margin:56px_32px_0] max-[720px]:[margin:34px_16px_0]">
+      <section className="page-block page-centered">
         <div className="offer-status [display:flex] [align-items:flex-start] [gap:16px] [padding:24px] [border-radius:17px] [background:#eff5ee] [&_svg]:[flex:0_0_auto] [&_svg]:[color:#2c7044] [&_strong]:[display:block] [&_strong]:[font-size:19px] [&_strong]:[font-weight:800] [&_p]:[margin:8px_0_0] [&_p]:[color:#516653] [&_p]:[font-size:13px] [&_p]:[line-height:1.5]">
           <BadgePercent aria-hidden="true" size={29} />
           <div>
@@ -41,7 +41,7 @@ export default function OffersPage() {
           </div>
         </div>
       </section>
-      <section className="page-block [margin:56px_32px_0] max-[720px]:[margin:34px_16px_0]">
+      <section className="page-block page-centered">
         <div className="page-block-intro [display:flex] [justify-content:space-between] [align-items:flex-end] [gap:30px] [margin-bottom:23px] [&_h2]:[max-width:750px] [&_h2]:[margin:17px_0_0] [&_h2]:[font-size:clamp(29px,3.3vw,45px)] [&_h2]:[line-height:1.08] [&_h2]:[letter-spacing:-.075em] [&_h2]:[font-weight:800] [&_p]:[max-width:380px] [&_p]:[margin:0] [&_p]:[color:#536456] [&_p]:[font-size:13px] [&_p]:[line-height:1.55] max-[720px]:[align-items:flex-start] max-[720px]:[flex-direction:column] max-[720px]:[gap:9px] max-[720px]:[&_h2]:[margin-top:12px] max-[720px]:[&_h2]:[font-size:29px] max-[720px]:[&_p]:[font-size:12px]">
           <div>
             <SectionTag>Before you compare</SectionTag>
@@ -86,7 +86,7 @@ export default function OffersPage() {
         href="/find-tyres"
         action="Check with J.M."
       />
-      <p className="page-disclaimer [margin:16px_32px] [color:#657568] [font-size:11px] [line-height:1.5] max-[720px]:[margin:13px_16px]">
+      <p className="page-disclaimer">
         <Phone aria-hidden="true" size={12} /> No owner-approved discounts or
         offer expiry dates have been supplied. Prices on DEMO products are
         illustrative only; real product prices are entered by the owner.

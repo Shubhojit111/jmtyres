@@ -3,7 +3,7 @@ import { getDb, objectId, withTransaction } from '../config/db.js';
 import { ApiError } from '../utils/validation.js';
 import { notifyPayment } from './notificationService.js';
 import { env } from '../config/env.js';
-import { paymentMode, liveReady, paymentConfig, razorpay } from '../config/razorpay.js';
+import { paymentMode, liveReady, webhookReady, paymentConfig, razorpay } from '../config/razorpay.js';
 import { payments } from '../models/PaymentModel.js';
 import { purchaseRequests } from '../models/PurchaseRequestModel.js';
 import { paymentWebhooks } from '../models/PaymentWebhookModel.js';
@@ -21,11 +21,13 @@ export async function startPayment(requestId, actor) {
   if (request.status !== 'awaiting_payment' || request.paidPaise > 0) throw new ApiError(409,'This request does not have an unpaid online payment available.');
   if (!request.paymentDuePaise || request.paymentDuePaise > request.totalPaise) throw new ApiError(409,'The owner has not set a valid payment amount.');
   const actualMode = request.productSnapshot.isDemo ? 'demo' : paymentMode();
-  if (actualMode === 'live' && !liveReady()) throw new ApiError(503,'Live payments are not configured. Add Razorpay, SMTP, and owner email settings before enabling them.');
+  if (actualMode === 'live' && !liveReady()) throw new ApiError(503,'Live payments are not configured. Set RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in the backend environment.');
   const previous = await payments(db).findOne({requestId:request._id,status:'pending'});
   if (previous) return publicPayment(previous);
   let orderId = '';
   if (actualMode === 'live') {
+    // Razorpay rejects orders below 100 paise (₹1.00).
+    if (request.paymentDuePaise < 100) throw new ApiError(400,'The payment amount is below the ₹1.00 minimum Razorpay accepts.');
     const order = await razorpay('orders',{method:'POST',body:JSON.stringify({ amount:request.paymentDuePaise,currency:'INR',receipt:request.requestId,notes:{requestId:request.requestId} })});
     orderId = order.id;
   }
@@ -35,7 +37,7 @@ export async function startPayment(requestId, actor) {
   await purchaseRequests(db).updateOne({_id:request._id,status:'awaiting_payment'},{$set:{paymentStatus:'pending',updatedAt:new Date()}});
   return publicPayment(payment);
 }
-export function publicPayment(payment) { return { id:String(payment._id),requestId:String(payment.requestId),amountPaise:payment.amountPaise,currency:'INR',status:payment.status,mode:payment.mode,gatewayOrderId:payment.gatewayOrderId || '',keyId:payment.mode === 'live' ? env.payment.keyId : '',demoAccepted:!!payment.demoAcceptedAt,createdAt:payment.createdAt }; }
+export function publicPayment(payment) { return { id:String(payment._id),requestId:String(payment.requestId),amountPaise:payment.amountPaise,currency:'INR',status:payment.status,mode:payment.mode,gatewayOrderId:payment.gatewayOrderId || '',keyId:payment.mode === 'live' ? env.payment.keyId : '',demoAccepted:!!payment.demoAcceptedAt,gatewayFailureCount:(payment.failedGatewayAttempts||[]).length,createdAt:payment.createdAt }; }
 async function ownedPendingPayment(id, actor) {
   const db = await getDb(); const payment = await payments(db).findOne({_id:objectId(id),customerId:actor._id});
   if (!payment) throw new ApiError(404,'Payment not found.');
@@ -104,7 +106,7 @@ export async function verifyLive(input, actor) {
   return finalize(payment._id,paymentId);
 }
 export async function handleWebhook(raw, headerSignature, eventId) {
-  if (!liveReady()) throw new ApiError(503,'Live Razorpay webhooks are not configured.');
+  if (!webhookReady()) throw new ApiError(503,'Live Razorpay webhooks are not configured.');
   const expected = createHmac('sha256',env.payment.webhookSecret).update(raw).digest('hex');
   if (!safeEqualHex(headerSignature,expected)) throw new ApiError(401,'Invalid webhook signature.');
   let event;

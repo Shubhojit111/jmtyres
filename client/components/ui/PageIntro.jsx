@@ -15,25 +15,45 @@ export default function PageIntro({
 }) {
   return (
     <header
-      className={`page-hero [display:grid] [grid-template-columns:1.08fr_.92fr] [min-height:440px] [overflow:hidden] [margin:20px_16px_0] [border-radius:22px] [background:#edf3ed] [&_h1]:[max-width:700px] [&_h1]:[margin:22px_0_0] [&_h1]:[font-size:clamp(41px,4.8vw,68px)] [&_h1]:[line-height:1.02] [&_h1]:[letter-spacing:-.079em] [&_h1]:[font-weight:800] [&_p]:[max-width:565px] [&_p]:[margin:19px_0_0] [&_p]:[color:#3d5444] [&_p]:[font-size:16px] [&_p]:[line-height:1.5] [&_p]:[font-weight:570] [&_.pill-button]:[margin-top:29px] [&>img]:[width:100%] [&>img]:[height:100%] [&>img]:[min-height:440px] [&>img]:[object-fit:cover] max-[1200px]:[&_h1]:[font-size:clamp(40px,4.5vw,62px)] max-[1080px]:[min-height:400px] max-[1080px]:[&>img]:[min-height:400px] max-[720px]:[grid-template-columns:1fr] max-[720px]:[min-height:0] max-[720px]:[margin:12px_9px_0] max-[720px]:[border-radius:16px] max-[720px]:[&_h1]:[margin-top:17px] max-[720px]:[&_h1]:[font-size:clamp(36px,10vw,46px)] max-[720px]:[&_p]:[margin-top:15px] max-[720px]:[&_p]:[font-size:13px] max-[720px]:[&>img]:[height:220px] max-[720px]:[&>img]:[min-height:0] ${compact ? "min-[721px]:![height:370px] min-[721px]:![min-height:0] min-[721px]:![grid-template-rows:minmax(0,1fr)] min-[721px]:[&>img]:![min-height:0] max-[720px]:[&>img]:![height:180px]" : ""}`}
+      className={`page-hero relative grid overflow-hidden rounded-[24px] border border-[#dce8db] bg-gradient-to-br from-[#eef4ed] via-[#f4f8f3] to-[#e3eee2] lg:grid-cols-[1.1fr_.9fr] ${
+        compact
+          ? "min-h-[340px] lg:h-[380px]"
+          : "min-h-[380px] lg:h-[430px]"
+      }`}
     >
-      <div className="page-hero-copy flex flex-col items-start justify-center p-[clamp(29px,4.2vw,68px)] max-[720px]:py-[27px] max-[720px]:px-[23px]">
+      <div className="page-hero-copy flex flex-col items-start justify-center p-7 sm:p-10 lg:p-14">
         <SectionTag>{eyebrow}</SectionTag>
-        <h1>{title}</h1>
-        <p>{description}</p>
+        <h1 className="mt-4 max-w-[660px] text-[34px] font-extrabold leading-[1.06] tracking-[-.035em] text-[#112418] sm:text-[46px] lg:text-[54px]">
+          {title}
+        </h1>
+        <p className="mt-4 max-w-[520px] text-[14px] font-medium leading-relaxed text-[#3d5444] sm:text-[15.5px]">
+          {description}
+        </p>
         {action && (
-          <PillLink external={actionHref?.startsWith("http")} href={actionHref}>
-            {action}
-          </PillLink>
+          <div className="mt-7 flex flex-wrap items-center gap-3">
+            <PillLink
+              external={actionHref?.startsWith("http")}
+              href={actionHref}
+            >
+              {action}
+            </PillLink>
+          </div>
         )}
       </div>
-      <img
-        alt={imageAlt}
-        height="750"
-        loading="eager"
-        src={Assets[image]}
-        width="1000"
-      />
+      <div className="relative h-[220px] overflow-hidden bg-[#173624] sm:h-[280px] lg:h-full">
+        <img
+          alt={imageAlt}
+          className="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-[1.03]"
+          height="750"
+          loading="eager"
+          src={Assets[image]}
+          width="1000"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0d2215]/35 via-transparent to-transparent lg:bg-gradient-to-r lg:from-[#e3eee2]/20 lg:via-transparent lg:to-transparent"
+        />
+      </div>
     </header>
   );
 }

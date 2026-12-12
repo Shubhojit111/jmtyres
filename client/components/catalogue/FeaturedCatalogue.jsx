@@ -18,7 +18,7 @@ export default function FeaturedCatalogue({ content }) {
   return (
     <section
       aria-labelledby="featured-heading"
-      className="mx-4 mt-14 rounded-[22px] bg-[#edf3ec] px-6 py-10 sm:mx-8 sm:px-10"
+      className="w-full rounded-[22px] bg-[#edf3ec] px-6 py-9 sm:px-9"
     >
       <div className="flex flex-wrap items-end justify-between gap-6">
         <div>
@@ -38,7 +38,7 @@ export default function FeaturedCatalogue({ content }) {
         </div>
         <a
           className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#173e29] px-5 text-[12px] font-extrabold text-white hover:bg-[#2b6542]"
-          href="/catalogue"
+          href="/find-tyres"
         >
           Browse all tyres <ArrowUpRight aria-hidden="true" size={16} />
         </a>

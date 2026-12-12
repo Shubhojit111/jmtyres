@@ -16,13 +16,13 @@ export default function TyreSizeGuide() {
   return (
     <section
       aria-labelledby="sidewall-heading"
-      className="page-block mx-4 mt-12 grid gap-7 rounded-[20px] bg-[#173b29] px-5 py-8 text-white sm:mx-8 sm:mt-14 sm:px-9 sm:py-10 lg:grid-cols-[.85fr_1.15fr] lg:gap-12"
+      className="page-block mt-12 grid w-full gap-7 rounded-[20px] bg-[#173b29] px-5 py-8 text-white sm:mt-14 sm:px-9 sm:py-10 lg:grid-cols-[.85fr_1.15fr] lg:gap-12"
       id="sidewall-guide"
     >
       <div>
         <SectionTag>Know your sidewall</SectionTag>
         <h2
-          className="mt-4 max-w-[470px] text-[30px] font-extrabold leading-[1.06] tracking-[-.075em] sm:text-[43px]"
+          className="mt-4 max-w-[470px] text-[28px] font-extrabold leading-[1.1] tracking-[-.035em] sm:text-[40px]"
           id="sidewall-heading"
         >
           Four clues printed on every tyre.
@@ -34,7 +34,7 @@ export default function TyreSizeGuide() {
         </p>
         <a
           className="mt-6 inline-flex items-center gap-1 text-[12px] font-extrabold text-[#ecf5e6] underline underline-offset-4"
-          href="/catalogue"
+          href="/find-tyres"
         >
           Browse products and stock without signing in{" "}
           <ArrowUpRight aria-hidden="true" size={16} />

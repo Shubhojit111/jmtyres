@@ -1,4 +1,4 @@
-import { ArrowUpRight, MapPin, MessageCircle, Phone } from "lucide-react";
+import { ArrowUpRight, Clock, MapPin, MessageCircle, Phone } from "lucide-react";
 import PageIntro from "@/components/ui/PageIntro";
 import QuoteEnquiry from "@/components/sections/QuoteEnquiry";
 import InfoSteps from "@/components/ui/InfoSteps";
@@ -13,8 +13,43 @@ export const metadata = {
 };
 
 export default function ContactPage() {
+  const cards = [
+    {
+      Icon: Phone,
+      title: "Call the shop",
+      copy: "For urgent punctures or questions that need a quick answer, calling is best.",
+      href: business.phoneHref,
+      label: business.phoneDisplay,
+      external: false,
+    },
+    {
+      Icon: MessageCircle,
+      title: "WhatsApp the details",
+      copy: "This link prepares a draft; tap Send in WhatsApp. The enquiry form below also saves your details in our system before an optional WhatsApp redirect.",
+      href: whatsappLink(formatEnquiry()),
+      label: "Prepare a WhatsApp message",
+      external: true,
+    },
+    {
+      Icon: MapPin,
+      title: "Visit J.M. in Mulund West",
+      copy: "Goshala Road, opposite Aishwarya Tower, Ramgad Nagar, Mulund West, Mumbai 400080.",
+      href: business.mapHref,
+      label: "Open Google Maps",
+      external: true,
+    },
+    {
+      Icon: Clock,
+      title: "Opening hours",
+      copy: "No weekly schedule has been verified for this website. Use the current listing or call before travelling.",
+      href: business.mapHref,
+      label: "Check hours on Google Maps",
+      external: true,
+    },
+  ];
+
   return (
-    <div className="content-page [min-width:0]">
+    <div className="content-page">
       <PageIntro
         eyebrow="Contact & directions"
         title="Around the corner. Here to help."
@@ -24,63 +59,37 @@ export default function ContactPage() {
         action="Get directions"
         actionHref={business.mapHref}
       />
+
       <section
         aria-label="Ways to reach J.M. Tyre Services"
-        className="page-block contact-grid [margin:56px_32px_0] max-[720px]:[margin:34px_16px_0] [display:grid] [grid-template-columns:repeat(2,minmax(0,1fr))] [gap:17px] max-[720px]:[grid-template-columns:1fr]"
+        className="page-block grid gap-5 md:grid-cols-2"
       >
-        <div className="contact-card [display:flex] [flex-direction:column] [min-height:240px] [padding:26px] [border:1px_solid_#e2eae0] [border-radius:18px] [background:#f8faf7] [&_svg]:[color:#245e3b] [&_h2]:[margin:18px_0_7px] [&_h2]:[font-size:23px] [&_h2]:[font-weight:800] [&_h2]:[letter-spacing:-.06em] [&_p]:[max-width:490px] [&_p]:[margin:0] [&_p]:[color:#536657] [&_p]:[font-size:13px] [&_p]:[line-height:1.5] [&_a]:[display:inline-flex] [&_a]:[align-items:center] [&_a]:[gap:5px] [&_a]:[width:fit-content] [&_a]:[margin-top:auto] [&_a]:[padding-top:20px] [&_a]:[color:#225738] [&_a]:[font-size:13px] [&_a]:[font-weight:800] [&_a]:[text-decoration:underline] [&_a]:[text-underline-offset:4px] [&_strong]:[margin-top:auto] [&_strong]:[padding-top:17px] [&_strong]:[font-size:13px] max-[720px]:[min-height:205px] max-[720px]:[padding:20px]">
-          <Phone aria-hidden="true" size={28} />
-          <h2>Call the shop</h2>
-          <p>
-            For urgent punctures or questions that need a quick answer, calling
-            is best.
-          </p>
-          <a href={business.phoneHref}>
-            {business.phoneDisplay}{" "}
-            <ArrowUpRight aria-hidden="true" size={15} />
-          </a>
-        </div>
-        <div className="contact-card [display:flex] [flex-direction:column] [min-height:240px] [padding:26px] [border:1px_solid_#e2eae0] [border-radius:18px] [background:#f8faf7] [&_svg]:[color:#245e3b] [&_h2]:[margin:18px_0_7px] [&_h2]:[font-size:23px] [&_h2]:[font-weight:800] [&_h2]:[letter-spacing:-.06em] [&_p]:[max-width:490px] [&_p]:[margin:0] [&_p]:[color:#536657] [&_p]:[font-size:13px] [&_p]:[line-height:1.5] [&_a]:[display:inline-flex] [&_a]:[align-items:center] [&_a]:[gap:5px] [&_a]:[width:fit-content] [&_a]:[margin-top:auto] [&_a]:[padding-top:20px] [&_a]:[color:#225738] [&_a]:[font-size:13px] [&_a]:[font-weight:800] [&_a]:[text-decoration:underline] [&_a]:[text-underline-offset:4px] [&_strong]:[margin-top:auto] [&_strong]:[padding-top:17px] [&_strong]:[font-size:13px] max-[720px]:[min-height:205px] max-[720px]:[padding:20px]">
-          <MessageCircle aria-hidden="true" size={28} />
-          <h2>WhatsApp the details</h2>
-          <p>
-            This link prepares a draft; tap Send in WhatsApp. The enquiry form
-            below also saves your details in our system before an optional
-            WhatsApp redirect.
-          </p>
-          <a
-            href={whatsappLink(formatEnquiry())}
-            rel="noopener noreferrer"
-            target="_blank"
+        {cards.map(({ Icon, title, copy, href, label, external }) => (
+          <div
+            className="flex min-h-[225px] flex-col rounded-[20px] border border-[#e0eae0] bg-[#f8faf7] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#9eb9a1] hover:shadow-[0_12px_30px_rgba(20,45,28,0.06)] sm:p-7"
+            key={title}
           >
-            Prepare a WhatsApp message{" "}
-            <ArrowUpRight aria-hidden="true" size={15} />
-          </a>
-        </div>
-        <div className="contact-card [display:flex] [flex-direction:column] [min-height:240px] [padding:26px] [border:1px_solid_#e2eae0] [border-radius:18px] [background:#f8faf7] [&_svg]:[color:#245e3b] [&_h2]:[margin:18px_0_7px] [&_h2]:[font-size:23px] [&_h2]:[font-weight:800] [&_h2]:[letter-spacing:-.06em] [&_p]:[max-width:490px] [&_p]:[margin:0] [&_p]:[color:#536657] [&_p]:[font-size:13px] [&_p]:[line-height:1.5] [&_a]:[display:inline-flex] [&_a]:[align-items:center] [&_a]:[gap:5px] [&_a]:[width:fit-content] [&_a]:[margin-top:auto] [&_a]:[padding-top:20px] [&_a]:[color:#225738] [&_a]:[font-size:13px] [&_a]:[font-weight:800] [&_a]:[text-decoration:underline] [&_a]:[text-underline-offset:4px] [&_strong]:[margin-top:auto] [&_strong]:[padding-top:17px] [&_strong]:[font-size:13px] max-[720px]:[min-height:205px] max-[720px]:[padding:20px]">
-          <MapPin aria-hidden="true" size={28} />
-          <h2>Visit J.M. in Mulund West</h2>
-          <p>
-            Goshala Road, opposite Aishwarya Tower, Ramgad Nagar, Mulund West,
-            Mumbai 400080.
-          </p>
-          <a href={business.mapHref} rel="noopener noreferrer" target="_blank">
-            Open Google Maps <ArrowUpRight aria-hidden="true" size={15} />
-          </a>
-        </div>
-        <div className="contact-card [display:flex] [flex-direction:column] [min-height:240px] [padding:26px] [border:1px_solid_#e2eae0] [border-radius:18px] [background:#f8faf7] [&_svg]:[color:#245e3b] [&_h2]:[margin:18px_0_7px] [&_h2]:[font-size:23px] [&_h2]:[font-weight:800] [&_h2]:[letter-spacing:-.06em] [&_p]:[max-width:490px] [&_p]:[margin:0] [&_p]:[color:#536657] [&_p]:[font-size:13px] [&_p]:[line-height:1.5] [&_a]:[display:inline-flex] [&_a]:[align-items:center] [&_a]:[gap:5px] [&_a]:[width:fit-content] [&_a]:[margin-top:auto] [&_a]:[padding-top:20px] [&_a]:[color:#225738] [&_a]:[font-size:13px] [&_a]:[font-weight:800] [&_a]:[text-decoration:underline] [&_a]:[text-underline-offset:4px] [&_strong]:[margin-top:auto] [&_strong]:[padding-top:17px] [&_strong]:[font-size:13px] max-[720px]:[min-height:205px] max-[720px]:[padding:20px]">
-          <MapPin aria-hidden="true" size={28} />
-          <h2>Opening hours</h2>
-          <p>
-            No weekly schedule has been verified for this website. Use the
-            current listing or call before travelling.
-          </p>
-          <a href={business.mapHref} rel="noopener noreferrer" target="_blank">
-            Check hours on Google Maps{" "}
-            <ArrowUpRight aria-hidden="true" size={15} />
-          </a>
-        </div>
+            <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#e5f0e4] text-[#245e3b]">
+              <Icon aria-hidden="true" size={22} />
+            </span>
+            <h2 className="mt-4 text-[22px] font-extrabold tracking-[-.03em] text-[#13281a]">
+              {title}
+            </h2>
+            <p className="mt-2 max-w-[490px] text-[13.5px] leading-relaxed text-[#536657]">
+              {copy}
+            </p>
+            <a
+              className="mt-auto inline-flex w-fit items-center gap-1.5 pt-5 text-[13px] font-extrabold text-[#1e5233] underline decoration-[#8cb398] underline-offset-4 hover:text-[#11351f]"
+              href={href}
+              rel={external ? "noopener noreferrer" : undefined}
+              target={external ? "_blank" : undefined}
+            >
+              {label} <ArrowUpRight aria-hidden="true" size={15} />
+            </a>
+          </div>
+        ))}
       </section>
+
       <InfoSteps
         dark
         eyebrow="Before you call or write"
@@ -103,30 +112,40 @@ export default function ContactPage() {
         action="See the tyre-size guide"
         href="/find-tyres#sidewall-guide"
       />
+
       <QuoteEnquiry />
-      <section className="page-block service-faq [margin:56px_32px_0] max-[720px]:[margin:34px_16px_0] [&_h2]:[margin:18px_0_24px] [&_h2]:[font-size:37px] [&_h2]:[line-height:1.04] [&_h2]:[letter-spacing:-.072em] [&_h2]:[font-weight:800] [display:grid] [grid-template-columns:.55fr_1fr] [gap:28px] [margin-top:50px] [padding:32px_6px] [border-top:1px_solid_#e1e9e0] [border-bottom:1px_solid_#e1e9e0] [&_details]:[border-bottom:1px_solid_#dfe8de] [&_details:first-child]:[border-top:1px_solid_#dfe8de] [&_summary]:[padding:18px_6px] [&_summary]:[cursor:pointer] [&_summary]:[font-size:15px] [&_summary]:[font-weight:800] [&_details_p]:[max-width:550px] [&_details_p]:[margin:0_6px_18px] [&_details_p]:[color:#52665a] [&_details_p]:[font-size:13px] [&_details_p]:[line-height:1.5] max-[720px]:[&_h2]:[font-size:31px] max-[720px]:[grid-template-columns:1fr] max-[720px]:[gap:8px] max-[720px]:[margin-top:30px] max-[720px]:[padding:26px_4px]">
+
+      <section className="page-block page-centered grid gap-7 border-y border-[#e1e9e0] py-9 lg:grid-cols-[.55fr_1fr]">
         <div>
           <SectionTag>Before visiting</SectionTag>
-          <h2>Good to know.</h2>
+          <h2 className="mt-4 text-[32px] font-extrabold leading-[1.08] tracking-[-.035em] text-[#112418] sm:text-[36px]">
+            Good to know.
+          </h2>
         </div>
-        <div>
-          <details>
-            <summary>Is my WhatsApp message sent from this page?</summary>
-            <p>
+        <div className="divide-y divide-[#dfe8de] border-y border-[#dfe8de]">
+          <details className="py-4">
+            <summary className="cursor-pointer px-1 text-[15px] font-extrabold text-[#152d1d]">
+              Is my WhatsApp message sent from this page?
+            </summary>
+            <p className="mt-2.5 max-w-[560px] px-1 text-[13px] leading-relaxed text-[#52665a]">
               No. The link opens WhatsApp with a draft; you must tap Send in
               WhatsApp to contact the shop.
             </p>
           </details>
-          <details>
-            <summary>Can I book a service time on this website?</summary>
-            <p>
+          <details className="py-4">
+            <summary className="cursor-pointer px-1 text-[15px] font-extrabold text-[#152d1d]">
+              Can I book a service time on this website?
+            </summary>
+            <p className="mt-2.5 max-w-[560px] px-1 text-[13px] leading-relaxed text-[#52665a]">
               Not at present. Ask staff to confirm availability and any proposed
               visit directly.
             </p>
           </details>
-          <details>
-            <summary>Is the website price final?</summary>
-            <p>
+          <details className="py-4">
+            <summary className="cursor-pointer px-1 text-[15px] font-extrabold text-[#152d1d]">
+              Is the website price final?
+            </summary>
+            <p className="mt-2.5 max-w-[560px] px-1 text-[13px] leading-relaxed text-[#52665a]">
               Catalogue products display owner-entered prices and stock. Items
               marked DEMO are fictional testing records, not shop quotes or
               actual inventory. Confirm final fitment and fitted total with the
@@ -135,6 +154,7 @@ export default function ContactPage() {
           </details>
         </div>
       </section>
+
       <LocationPanel />
     </div>
   );

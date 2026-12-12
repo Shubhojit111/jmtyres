@@ -99,11 +99,16 @@ export default function AdminRequests() {
           {error}
         </p>
       )}
-      <div className="mt-5 flex flex-wrap items-end gap-3">
-        <label className="text-[11px] font-bold">
-          Search ID / name / phone
+      <div className="mt-5 flex flex-wrap items-center gap-3 rounded-2xl border border-[#e0eae0] bg-white p-3.5">
+        <div className="relative min-w-[220px] flex-1">
+          <Search
+            aria-hidden="true"
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#66816c]"
+            size={15}
+          />
           <input
-            className={`${inputClass} w-[210px]`}
+            aria-label="Search requests by ID, customer name or phone"
+            className="h-[40px] w-full rounded-xl border border-[#d6e2d5] bg-[#f9fbf8] pl-10 pr-4 text-[12px] font-semibold text-[#173020] focus:border-[#39754d] focus:bg-white focus:outline-none"
             onChange={(e) => setQuery(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === "Enter") {
@@ -111,49 +116,50 @@ export default function AdminRequests() {
                 load(1, status, e.currentTarget.value);
               }
             }}
-            placeholder="JM-... or customer"
+            placeholder="Search JM-... request ID, customer name or phone…"
             value={query}
           />
-        </label>
-        <label className="text-[11px] font-bold">
-          Status
-          <select
-            className={`${inputClass} w-[170px]`}
-            onChange={(e) => {
-              setStatus(e.target.value);
-              setPage(1);
-              load(1, e.target.value, query);
-            }}
-            value={status}
-          >
-            {[
-              "all",
-              "pending",
-              "awaiting_payment",
-              "paid",
-              "rejected",
-              "completed",
-              "cancelled",
-            ].map((x) => (
-              <option key={x} value={x}>
-                {x === "all" ? "All" : statusLabel(x)}
-              </option>
-            ))}
-          </select>
-        </label>
+        </div>
         <button
-          className={`${buttonClass} h-[41px]`}
+          className={`${buttonClass} h-[40px]`}
           onClick={() => {
             setPage(1);
             load(1, status, query);
           }}
           type="button"
         >
-          <Search size={15} aria-hidden="true" />
           Search
         </button>
       </div>
-      <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,.95fr)_minmax(360px,1.05fr)]">
+      <div className="mt-3 flex flex-wrap gap-1.5">
+        {[
+          "all",
+          "pending",
+          "awaiting_payment",
+          "paid",
+          "completed",
+          "rejected",
+          "cancelled",
+        ].map((x) => (
+          <button
+            className={`rounded-full border px-3.5 py-1.5 text-[11px] font-bold transition-colors ${
+              status === x
+                ? "border-[#163d28] bg-[#163d28] text-white"
+                : "border-[#dbe6da] bg-white text-[#486250] hover:bg-[#f0f5ef]"
+            }`}
+            key={x}
+            onClick={() => {
+              setStatus(x);
+              setPage(1);
+              load(1, x, query);
+            }}
+            type="button"
+          >
+            {x === "all" ? "All requests" : statusLabel(x)}
+          </button>
+        ))}
+      </div>
+      <div className="mt-5 grid items-start gap-5 xl:grid-cols-[minmax(0,.95fr)_minmax(360px,1.05fr)]">
         <div>
           <div className="space-y-2">
             {data?.items?.map((r) => (
@@ -211,7 +217,7 @@ export default function AdminRequests() {
             </div>
           )}
         </div>
-        <div className="min-w-0 rounded-[16px] border border-[#dde9dd] bg-[#f7faf6] p-5">
+        <div className="min-w-0 rounded-[16px] border border-[#dde9dd] bg-white p-5 lg:sticky lg:top-20">
           {!selected ? (
             <p className="text-[12px] text-[#58715d]">
               Select a purchase request to review the customer, stock, payment

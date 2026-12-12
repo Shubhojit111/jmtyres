@@ -22,7 +22,7 @@ export default async function BrandsPage() {
         action="Start a brand enquiry"
         actionHref="/find-tyres"
       />
-      <section className="page-block [margin:56px_32px_0] max-[720px]:[margin:34px_16px_0]">
+      <section className="page-block">
         <div className="page-block-intro [display:flex] [justify-content:space-between] [align-items:flex-end] [gap:30px] [margin-bottom:23px] [&_h2]:[max-width:750px] [&_h2]:[margin:17px_0_0] [&_h2]:[font-size:clamp(29px,3.3vw,45px)] [&_h2]:[line-height:1.08] [&_h2]:[letter-spacing:-.075em] [&_h2]:[font-weight:800] [&_p]:[max-width:380px] [&_p]:[margin:0] [&_p]:[color:#536456] [&_p]:[font-size:13px] [&_p]:[line-height:1.55] max-[720px]:[align-items:flex-start] max-[720px]:[flex-direction:column] max-[720px]:[gap:9px] max-[720px]:[&_h2]:[margin-top:12px] max-[720px]:[&_h2]:[font-size:29px] max-[720px]:[&_p]:[font-size:12px]">
           <div>
             <SectionTag>Brands in the catalogue</SectionTag>
@@ -39,7 +39,7 @@ export default async function BrandsPage() {
             <a
               aria-label={`Browse ${item.name} listings`}
               className="brand-card [display:flex] [flex-direction:column] [align-items:flex-start] [min-height:190px] [padding:19px] [border:1px_solid_#e4ebe2] [border-radius:16px] [background:#f8faf7] [transition:transform_.2s_ease,_border-color_.2s_ease] [&:hover]:[transform:translateY(-3px)] [&:hover]:[border-color:#99b39c] [&>span]:[display:flex] [&>span]:[align-items:center] [&>span]:[justify-content:center] [&>span]:[width:47px] [&>span]:[height:47px] [&>span]:[border-radius:13px] [&>span]:[background:#e6efe4] [&>span]:[color:#2c623e] [&>span]:[font-size:20px] [&>span]:[font-weight:800] [&_strong]:[margin-top:25px] [&_strong]:[font-size:19px] [&_strong]:[letter-spacing:-.055em] [&_small]:[margin-top:6px] [&_small]:[color:#5c6b5d] [&_small]:[font-size:11px] [&_small]:[line-height:1.35] [&_svg]:[margin-top:auto] [&_svg]:[align-self:flex-end] max-[720px]:[min-height:155px] max-[720px]:[padding:15px] max-[720px]:[&_strong]:[margin-top:19px] max-[720px]:[&_strong]:[font-size:16px] max-[390px]:[padding:12px] motion-reduce:[&:hover]:[transform:none]"
-              href={`/catalogue?brand=${encodeURIComponent(item.name)}`}
+              href={`/find-tyres?brand=${encodeURIComponent(item.name)}`}
               key={item.name}
             >
               <span aria-hidden="true">{item.name.slice(0, 1)}</span>
@@ -60,7 +60,7 @@ export default async function BrandsPage() {
       </section>
       <section
         aria-label="Choosing tyre options"
-        className="page-block page-three-grid [margin:56px_32px_0] max-[720px]:[margin:34px_16px_0] [display:grid] [grid-template-columns:repeat(3,minmax(0,1fr))] [gap:15px] max-[970px]:[grid-template-columns:repeat(2,minmax(0,1fr))] max-[720px]:[grid-template-columns:1fr]"
+        className="page-block page-three-grid [display:grid] [grid-template-columns:repeat(3,minmax(0,1fr))] [gap:15px] max-[970px]:[grid-template-columns:repeat(2,minmax(0,1fr))] max-[720px]:[grid-template-columns:1fr]"
       >
         <div className="page-card [min-width:0] [padding:25px] [border:1px_solid_#e7ede5] [border-radius:17px] [background:#f8faf7] [&_svg]:[color:#2a6942] [&_h3]:[margin:17px_0_8px] [&_h3]:[font-size:20px] [&_h3]:[line-height:1.12] [&_h3]:[letter-spacing:-.06em] [&_h3]:[font-weight:800] [&_p]:[margin:0] [&_p]:[color:#516354] [&_p]:[font-size:13px] [&_p]:[line-height:1.53] [&_a]:[display:inline-flex] [&_a]:[align-items:center] [&_a]:[gap:5px] [&_a]:[margin-top:18px] [&_a]:[color:#245a37] [&_a]:[font-size:12px] [&_a]:[font-weight:800] [&_a]:[text-decoration:underline] [&_a]:[text-underline-offset:4px] max-[720px]:[padding:20px]">
           <ScanSearch aria-hidden="true" size={27} />
@@ -87,7 +87,7 @@ export default async function BrandsPage() {
           </p>
         </div>
       </section>
-      <section className="page-block rounded-[18px] bg-[#eef5eb] p-7 [margin:56px_32px_0] max-[720px]:[margin:34px_16px_0]">
+      <section className="page-block page-centered rounded-[20px] bg-[#eef5eb] p-7 sm:p-9">
         <SectionTag>From listing to decision</SectionTag>
         <h2 className="mt-4 text-[30px] font-extrabold tracking-[-.07em]">
           Compare the full tyre, not only the badge.
@@ -100,7 +100,7 @@ export default async function BrandsPage() {
         </p>
         <a
           className="mt-5 inline-flex items-center gap-2 text-[12px] font-extrabold text-[#2a6240] underline"
-          href="/catalogue"
+          href="/find-tyres"
         >
           Open catalogue <ArrowUpRight size={15} aria-hidden="true" />
         </a>

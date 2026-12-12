@@ -15,13 +15,13 @@ export default function InfoSteps({
   return (
     <section
       aria-label={title}
-      className={`page-block mx-4 mt-12 rounded-[20px] px-5 py-8 sm:mx-8 sm:mt-14 sm:px-9 sm:py-10 ${dark ? "bg-[#173b28] text-white" : "bg-[#edf4ec] text-[#172d1c]"}`}
+      className={`page-block mt-12 w-full rounded-[20px] px-5 py-8 sm:mt-14 sm:px-9 sm:py-10 ${dark ? "bg-[#173b28] text-white" : "bg-[#edf4ec] text-[#172d1c]"}`}
       id={id}
     >
       <div className="grid gap-7 xl:grid-cols-[.75fr_1.4fr] xl:gap-10">
         <div className="flex flex-col items-start">
           <SectionTag>{eyebrow}</SectionTag>
-          <h2 className="mt-4 max-w-[470px] text-[29px] font-extrabold leading-[1.08] tracking-[-.075em] sm:text-[41px]">
+          <h2 className="mt-4 max-w-[470px] text-[28px] font-extrabold leading-[1.1] tracking-[-.035em] sm:text-[38px]">
             {title}
           </h2>
           <p

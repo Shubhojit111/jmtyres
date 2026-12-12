@@ -97,12 +97,13 @@ async function publicInteractions(browser,seed){
 async function accountAndAdmin(browser,seed){
   const {ADMIN_EMAIL,ADMIN_PASSWORD}=readCredentials();const admin=await browser.newContext({extraHTTPHeaders:QA_HEADERS,viewport:{width:1440,height:900},baseURL:BASE});const owner=await admin.newPage();
   await owner.goto('/admin/login');await owner.locator('input[type="email"]').fill(ADMIN_EMAIL);await owner.locator('input[type="password"]').fill(ADMIN_PASSWORD);await owner.getByRole('button',{name:/Sign in/}).click();await owner.waitForURL('**/admin',{waitUntil:'domcontentloaded',timeout:60000});await owner.getByRole('heading',{name:'Manage your shop.'}).waitFor();
-  assert((await owner.locator('.admin-app').textContent()).includes('SIMULATED DEMO'));
+  await owner.getByRole('link',{name:'Open admin panel'}).waitFor();assert.equal(await owner.getByRole('link',{name:'Open admin panel'}).getAttribute('href'),'/admin');
+  assert(/SIMULATED DEMO|LIVE/.test(await owner.locator('.admin-app').textContent()));
   pass('Owner signs in to the protected console with demo/payment/storage configuration visible');
   const customer=await browser.newContext({extraHTTPHeaders:QA_HEADERS,viewport:{width:390,height:844},baseURL:BASE});const user=await customer.newPage();const email=`browser-customer-${TAG}@jmtyres.test`;const password='BrowserStrongPass-123!';
-  await user.goto(`/request/${seed.slug}`);await user.waitForURL('**/account?next=*');await user.getByRole('button',{name:/New here\? Register/}).click();
+  await user.goto(`/request/${seed.slug}`);await user.waitForURL('**/account?next=*');await user.getByRole('link',{name:/New here\? Register/}).click();await user.waitForURL('**/register?next=*');
   await user.getByRole('textbox',{name:/Full name/}).fill('Browser Demo Customer');await user.locator('input[type="email"]').fill(email);await user.locator('input[type="tel"]').fill('918300000002');await user.locator('input[type="password"]').fill(password);await user.getByRole('button',{name:/Create account/}).click();
-  await user.waitForURL(`**/request/${seed.slug}`,{waitUntil:'domcontentloaded',timeout:60000});await user.getByRole('heading',{name:'Request details'}).waitFor();
+  await user.waitForURL(`**/request/${seed.slug}`,{waitUntil:'domcontentloaded',timeout:60000});await user.getByRole('heading',{name:'Request details'}).waitFor();await user.getByRole('link',{name:'Open my account'}).waitFor();assert.equal(await user.getByRole('link',{name:'Open my account'}).getAttribute('href'),'/account');
   await user.getByRole('textbox',{name:/Additional message/}).fill('QA browser request, not an actual purchase.');await user.getByRole('button',{name:'Submit purchase request'}).click();await user.getByRole('heading',{name:'Request saved.'}).waitFor();const href=await user.getByRole('link',{name:/View request/}).getAttribute('href');const id=href.split('/').pop();assert.match(id,/^JM-/);
   await user.getByRole('link',{name:/View request/}).click();await user.waitForURL('**/account/requests/*',{waitUntil:'domcontentloaded',timeout:60000});await user.getByText(/owner must approve/i).first().waitFor({timeout:15000});
   pass('Customer registration, return-to-request, form submission and pending history work');

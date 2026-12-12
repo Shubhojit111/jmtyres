@@ -11,7 +11,7 @@ export default function Footer() {
       className="w-full mt-14 bg-[#f1f2f0] border-t border-[#dfe3df]"
       id="contact"
     >
-      <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-8 sm:py-10">
+      <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-10 py-8 sm:py-10">
         <div className="footer-main">
           <div className="footer-brand-block">
             <Brand className="footer-brand" />

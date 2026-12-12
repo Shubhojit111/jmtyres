@@ -4,6 +4,7 @@ import AdminConsole from "@/components/admin/AdminConsole";
 const allowed = [
   "overview",
   "products",
+  "orders",
   "requests",
   "enquiries",
   "customers",

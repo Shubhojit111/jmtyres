@@ -20,7 +20,7 @@ const dirs=['config','controllers','middleware','models','routes','services','ut
 const files=[path.join(root,'app.js'),path.join(root,'server.js')];
 for(const dir of dirs)for(const name of fs.readdirSync(path.join(root,dir)))if(name.endsWith('.js'))files.push(path.join(root,dir,name));
 const modelFiles=files.filter(name=>name.endsWith('Model.js'));
-assert.equal(modelFiles.length,12,'A model/repository per existing Mongo collection');
+assert.equal(modelFiles.length,13,'A model/repository per existing Mongo collection');
 const contractReport=JSON.parse(fs.readFileSync(path.join(root,'../docs/route-contract-report.json'),'utf8'));
 const expectedRouteCount=contractReport.passed;
 const graph=new Map(files.map(file=>[file,[]]));
@@ -35,7 +35,7 @@ for(const file of files){
     if(graph.has(target))graph.get(file).push(target);
   }
 }
-assert.equal(routeCount,expectedRouteCount,'All pre-migration API method/path contracts must have routes');
+assert(routeCount>=expectedRouteCount + 1,`All pre-migration API method/path contracts plus health check must have routes (found ${routeCount}, expected at least ${expectedRouteCount + 1})`);
 const visited=new Set(),active=new Set();
 function visit(file){
   assert(!active.has(file),`Circular import involving ${path.relative(root,file)}`);

@@ -8,31 +8,61 @@ import {
   LayoutDashboard,
   LogOut,
   Mail,
+  PanelLeftClose,
+  PanelLeftOpen,
   PencilRuler,
   ShieldCheck,
+  ShoppingBag,
   Users,
 } from "lucide-react";
+import Brand from "@/components/ui/Brand";
 import AdminDashboard from "./Dashboard";
 import AdminProducts from "./Products";
+import AdminOrders from "./Orders";
 import AdminRequests from "./Requests";
 import AdminEnquiries from "./Enquiries";
 import AdminCustomers from "./Customers";
 import AdminContent from "./Content";
 import AdminNotifications from "./Notifications";
 
-const pages = [
-  ["overview", "Overview", LayoutDashboard],
-  ["products", "Products & stock", Boxes],
-  ["requests", "Purchase requests", ClipboardList],
-  ["enquiries", "Enquiries", Mail],
-  ["customers", "Customers", Users],
-  ["content", "Website content", PencilRuler],
-  ["notifications", "Notification log", Bell],
-  ["audit", "Activity", ShieldCheck],
+const groups = [
+  ["Overview", [["overview", "Overview", LayoutDashboard]]],
+  [
+    "Inventory",
+    [
+      ["products", "Products & stock", Boxes],
+      ["orders", "Orders", ShoppingBag],
+      ["requests", "Purchase requests", ClipboardList],
+    ],
+  ],
+  ["Customers", [["customers", "Customers", Users]]],
+  [
+    "Content",
+    [
+      ["enquiries", "Customer enquiries", Mail],
+      ["content", "Website content", PencilRuler],
+    ],
+  ],
+  [
+    "System",
+    [
+      ["notifications", "Notification log", Bell],
+      ["audit", "Admin activity", ShieldCheck],
+    ],
+  ],
 ];
+
+const labelOf = (slug) => {
+  const flat = groups.flatMap(([, items]) => items);
+  const hit = flat.find(([s]) => s === slug) || flat[flat.length - 1];
+  return hit[1];
+};
+
 export default function AdminConsole({ section = "overview" }) {
   const [user, setUser] = useState(undefined);
   const [config, setConfig] = useState(null);
+  const [collapsed, setCollapsed] = useState(false);
+
   useEffect(() => {
     fetch("/api/auth/me", { cache: "no-store" })
       .then((r) => r.json())
@@ -46,103 +76,209 @@ export default function AdminConsole({ section = "overview" }) {
       .then(setConfig)
       .catch(() => {});
   }, []);
+
   async function logout() {
     await fetch("/api/auth/logout", { method: "POST" });
     window.location.assign("/admin/login");
   }
+
   if (user === undefined)
     return (
       <p className="mx-4 my-12 rounded-xl bg-[#eff5ed] p-8 text-[13px] sm:mx-8">
         Checking secure admin session…
       </p>
     );
+
+  const initials = (user.name || "?")
+    .trim()
+    .split(/\s+/)
+    .map((w) => w[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+
   return (
-    <div className="admin-app mx-4 mb-12 mt-5 sm:mx-8">
-      <div className="rounded-[22px] bg-[#143b27] p-7 text-white sm:p-9">
-        <div className="flex flex-wrap items-start justify-between gap-5">
-          <div>
-            <span className="rounded-full border border-white/30 px-3 py-1 text-[10px] font-extrabold tracking-wide">
-              J.M. TYRES · OWNER WORKSPACE
-            </span>
-            <h1 className="mt-4 text-[35px] font-extrabold tracking-[-.07em] sm:text-[47px]">
-              Manage your shop.
-            </h1>
-            <p className="mt-2 text-[12px] text-[#d0e1d1]">
-              Signed in as {user.name} · {user.email}
-            </p>
-          </div>
-          <button
-            className="inline-flex items-center gap-2 rounded-full border border-white/40 px-4 py-2 text-[12px] font-bold hover:bg-white/10"
-            onClick={logout}
-            type="button"
-          >
-            <LogOut aria-hidden="true" size={16} />
-            Sign out
-          </button>
-        </div>
-      </div>
-      <div className="mt-5 grid gap-5 lg:grid-cols-[230px_minmax(0,1fr)]">
-        <nav
-          aria-label="Admin navigation"
-          className="flex h-fit gap-1 overflow-x-auto rounded-[18px] bg-[#eff4ed] p-3 lg:flex-col lg:p-4"
+    <div className="admin-app min-h-screen bg-[#f4f8f2]">
+      <div
+        className={`transition-all duration-200 lg:grid ${
+          collapsed
+            ? "lg:grid-cols-[72px_minmax(0,1fr)]"
+            : "lg:grid-cols-[228px_minmax(0,1fr)]"
+        }`}
+      >
+        <aside
+          className={`flex flex-col bg-[#143b27] text-white lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto ${
+            collapsed ? "p-2.5" : "p-3.5"
+          }`}
         >
-          {pages.map(([slug, label, Icon]) => (
-            <a
-              aria-current={section === slug ? "page" : undefined}
-              className={`inline-flex min-h-[42px] shrink-0 items-center gap-2 rounded-xl px-3 text-[12px] font-extrabold ${section === slug ? "bg-[#1c4930] text-white" : "text-[#395640] hover:bg-[#dcebdd]"}`}
-              href={slug === "overview" ? "/admin" : `/admin/${slug}`}
-              key={slug}
-            >
-              <Icon aria-hidden="true" size={17} />
-              {label}
-            </a>
-          ))}
-          <a
-            className="mt-1 inline-flex shrink-0 items-center gap-2 px-3 py-2 text-[11px] font-bold text-[#356546] underline"
-            href="/catalogue"
+          <div
+            className={`flex items-center gap-2 ${
+              collapsed ? "flex-col justify-center" : "justify-between"
+            }`}
           >
-            View public catalogue <ArrowUpRight aria-hidden="true" size={14} />
-          </a>
-        </nav>
-        <div className="min-w-0">
-          {config && (
-            <div className="mb-4 flex flex-wrap gap-2 text-[10px] font-bold">
-              <span className="rounded-full bg-[#eaf2e6] px-3 py-1.5">
-                Payment:{" "}
-                {config.payment.mode === "demo"
-                  ? "SIMULATED DEMO"
-                  : config.payment.liveReady
-                    ? "LIVE"
-                    : "NOT CONFIGURED"}
+            {collapsed ? (
+              <a
+                className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[13px] font-extrabold text-[#143b27]"
+                href="/admin"
+                title="J.M. Tyre Services"
+              >
+                JM
+              </a>
+            ) : (
+              <div className="min-w-0 flex-1 rounded-[14px] ">
+                <strong className="text-[20px] font-extrabold">Admin panel</strong>
+              </div>
+            )}
+            <button
+              aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+              className="hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#1c4930] text-[#b9d4c0] transition-colors hover:bg-[#265c3e] hover:text-white lg:inline-flex"
+              onClick={() => setCollapsed((c) => !c)}
+              title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+              type="button"
+            >
+              {collapsed ? (
+                <PanelLeftOpen aria-hidden="true" size={16} />
+              ) : (
+                <PanelLeftClose aria-hidden="true" size={16} />
+              )}
+            </button>
+          </div>
+
+          <nav
+            aria-label="Admin navigation"
+            className="mt-4 flex gap-1 overflow-x-auto pb-1 lg:flex-col lg:gap-3 lg:overflow-visible lg:pb-0"
+          >
+            {groups.map(([group, items]) => (
+              <div
+                className="flex shrink-0 gap-1 lg:flex-col lg:gap-0.5"
+                key={group}
+              >
+                {!collapsed && (
+                  <p className="hidden px-2.5 pb-1 pt-0.5 text-[9px] font-extrabold uppercase tracking-[.16em] text-[#7aa08a] lg:block">
+                    {group}
+                  </p>
+                )}
+                {items.map(([slug, label, Icon]) => {
+                  const active = section === slug;
+                  return (
+                    <a
+                      aria-current={active ? "page" : undefined}
+                      className={`flex min-h-[38px] shrink-0 items-center rounded-xl text-[12px] font-bold transition-colors lg:w-full ${
+                        collapsed
+                          ? "justify-center px-2"
+                          : "gap-2.5 px-2.5"
+                      } ${
+                        active
+                          ? "bg-white font-extrabold text-[#143b27] shadow-[0_4px_14px_rgba(0,0,0,.14)]"
+                          : "text-[#b6d1be] hover:bg-[#1c4930] hover:text-white"
+                      }`}
+                      href={slug === "overview" ? "/admin" : `/admin/${slug}`}
+                      key={slug}
+                      title={collapsed ? label : undefined}
+                    >
+                      <Icon
+                        aria-hidden="true"
+                        className="shrink-0"
+                        size={16}
+                      />
+                      {!collapsed && <span className="truncate">{label}</span>}
+                    </a>
+                  );
+                })}
+              </div>
+            ))}
+            <a
+              className={`flex min-h-[36px] shrink-0 items-center rounded-xl text-[11px] font-bold text-[#9bc0a6] transition-colors hover:bg-[#1c4930] hover:text-white lg:mt-1 lg:w-full ${
+                collapsed ? "justify-center px-2" : "gap-2 px-2.5"
+              }`}
+              href="/find-tyres"
+              title={collapsed ? "View public catalogue" : undefined}
+            >
+              <ArrowUpRight aria-hidden="true" className="shrink-0" size={15} />
+              {!collapsed && (
+                <span className="truncate">View public catalogue</span>
+              )}
+            </a>
+          </nav>
+
+          <div
+            className={`mt-4 flex items-center border-t border-[#24543a] pt-3 lg:mt-auto lg:pb-1 ${
+              collapsed ? "flex-col gap-2" : "gap-2.5"
+            }`}
+          >
+            <span
+              aria-hidden="true"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#1c4930] text-[10px] font-extrabold text-white ring-1 ring-white/20"
+            >
+              {initials}
+            </span>
+            {!collapsed && (
+              <span className="min-w-0 flex-1">
+                <strong className="block truncate text-[11.5px]">
+                  {user.name}
+                </strong>
+                <small className="block truncate text-[10px] text-[#8fae95]">
+                  {user.email}
+                </small>
               </span>
-              <span className="rounded-full bg-[#eaf2e6] px-3 py-1.5">
-                Email:{" "}
-                {config.notifications.email === "demo_log_only"
-                  ? "LOG ONLY"
-                  : "CONFIGURED"}
-              </span>
-              <span className="rounded-full bg-[#eaf2e6] px-3 py-1.5">
-                Images: {config.images.replace(/_/g, " ")}
+            )}
+            <button
+              aria-label="Sign out"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#a9c6b1] transition-colors hover:bg-[#1c4930] hover:text-white"
+              onClick={logout}
+              title="Sign out"
+              type="button"
+            >
+              <LogOut aria-hidden="true" size={15} />
+            </button>
+          </div>
+        </aside>
+
+        <div className="flex min-w-0 flex-col">
+          <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-[#e3eae0] bg-white/95 px-5 py-3 backdrop-blur-sm sm:px-7">
+            <div className="flex items-center gap-3">
+              <p className="truncate text-[10px] font-extrabold uppercase tracking-[.14em] text-[#3d7650]">
+                {labelOf(section)}
+              </p>
+            </div>
+            <div className="flex items-center gap-2.5">
+              <a
+                className="hidden rounded-full border border-[#d6e4d5] px-3 py-1 text-[11px] font-bold text-[#255437] hover:bg-[#f2f7f0] sm:inline-flex"
+                href="/"
+              >
+                Visit website
+              </a>
+              <span
+                aria-hidden="true"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#e7f2e5] text-[10px] font-extrabold text-[#143b27]"
+              >
+                {initials}
               </span>
             </div>
-          )}
-          {section === "overview" ? (
-            <AdminDashboard />
-          ) : section === "products" ? (
-            <AdminProducts />
-          ) : section === "requests" ? (
-            <AdminRequests />
-          ) : section === "enquiries" ? (
-            <AdminEnquiries />
-          ) : section === "customers" ? (
-            <AdminCustomers />
-          ) : section === "content" ? (
-            <AdminContent />
-          ) : section === "notifications" ? (
-            <AdminNotifications audit={false} />
-          ) : (
-            <AdminNotifications audit />
-          )}
+          </header>
+          <div className="min-w-0 px-5 py-6 sm:px-7">
+            <div className="mt-1">
+              {section === "overview" ? (
+                <AdminDashboard />
+              ) : section === "products" ? (
+                <AdminProducts />
+              ) : section === "orders" ? (
+                <AdminOrders />
+              ) : section === "requests" ? (
+                <AdminRequests />
+              ) : section === "enquiries" ? (
+                <AdminEnquiries />
+              ) : section === "customers" ? (
+                <AdminCustomers />
+              ) : section === "content" ? (
+                <AdminContent />
+              ) : section === "notifications" ? (
+                <AdminNotifications audit={false} />
+              ) : (
+                <AdminNotifications audit />
+              )}
+            </div>
+          </div>
         </div>
       </div>
     </div>

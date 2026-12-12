@@ -69,8 +69,8 @@ export default function RequestDetails({ id, admin = false }) {
           document.body.appendChild(script);
         });
       }
-      new window.Razorpay({
-        key: payment.keyId,
+      const rzp = new window.Razorpay({
+        key: payment.keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
         amount: payment.amountPaise,
         currency: "INR",
         order_id: payment.gatewayOrderId,
@@ -85,7 +85,14 @@ export default function RequestDetails({ id, admin = false }) {
               "Checkout closed. Payment is not recorded until server verification succeeds.",
             ),
         },
-      }).open();
+      });
+      rzp.on("payment.failed", (response) => {
+        setError(
+          response?.error?.description ||
+            "Payment failed. Please try again or choose another payment method.",
+        );
+      });
+      rzp.open();
     } catch (e) {
       setError(e.message);
     }
@@ -93,7 +100,7 @@ export default function RequestDetails({ id, admin = false }) {
   if (!request)
     return (
       <p
-        className="mx-4 my-12 rounded-xl bg-[#eff4ee] p-8 text-[13px] sm:mx-8"
+        className="w-full my-8 rounded-xl bg-[#eff4ee] p-8 text-[13px]"
         role={error ? "alert" : undefined}
       >
         {error || "Loading your request…"}
@@ -103,7 +110,7 @@ export default function RequestDetails({ id, admin = false }) {
     attempt || request.payments.find((p) => p.status === "pending");
   const due = request.paymentDuePaise;
   return (
-    <div className="mx-4 mb-12 mt-6 sm:mx-8">
+    <div className="w-full mb-12 mt-4">
       <a
         className="inline-flex items-center gap-1 text-[12px] font-bold text-[#2d6740] underline"
         href={admin ? "/admin" : "/account"}

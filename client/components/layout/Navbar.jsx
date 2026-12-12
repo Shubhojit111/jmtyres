@@ -1,17 +1,29 @@
 /* Navbar.jsx — five primary destinations with a structured mobile menu. */
 "use client";
-import { ArrowUpRight, MapPin, Menu, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  Heart,
+  MapPin,
+  Menu,
+  ShieldCheck,
+  ShoppingCart,
+  UserRound,
+  X,
+} from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Brand from "@/components/ui/Brand";
+import { useStore } from "@/components/store/StoreProvider";
 import { business } from "@/lib/data/business";
 import { navLinks } from "@/lib/data/nav";
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const [user, setUser] = useState(null);
   const pathname = usePathname();
   const menuRef = useRef(null);
+  const { cartCount, wishlist } = useStore();
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 8);
@@ -19,6 +31,25 @@ export default function Navbar() {
     window.addEventListener("scroll", update, { passive: true });
     return () => window.removeEventListener("scroll", update);
   }, []);
+  useEffect(() => {
+    let active = true;
+    const loadUser = () => {
+      fetch("/api/auth/me", { cache: "no-store" })
+        .then((response) => response.json())
+        .then((data) => {
+          if (active) setUser(data.user || null);
+        })
+        .catch(() => {
+          if (active) setUser(null);
+        });
+    };
+    loadUser();
+    window.addEventListener("jm-auth-changed", loadUser);
+    return () => {
+      active = false;
+      window.removeEventListener("jm-auth-changed", loadUser);
+    };
+  }, [pathname]);
   useEffect(() => {
     setOpen(false);
   }, [pathname]);
@@ -45,7 +76,7 @@ export default function Navbar() {
     <header
       className={`site-header sticky top-0 z-40 w-full h-20 bg-white transition-all duration-200 border-b border-transparent ${scrolled ? "is-scrolled bg-white/95 shadow-[0_8px_28px_rgba(20,31,22,.09)] border-[#ebeee8] backdrop-blur-[14px]" : "is-top"} max-[720px]:h-[66px]`}
     >
-      <div className="header-inner max-w-[1600px] mx-auto w-full h-full flex items-center justify-between gap-5 px-4 sm:px-6 lg:px-10 max-[720px]:gap-2">
+      <div className="header-inner max-w-[1440px] mx-auto w-full h-full flex items-center justify-between gap-5 px-5 sm:px-8 lg:px-10 max-[720px]:gap-2">
         <Brand />
         <nav
           aria-label="Primary navigation"
@@ -82,6 +113,32 @@ export default function Navbar() {
         </nav>
         <div className="header-actions [display:flex] [align-items:center] [gap:9px] [white-space:nowrap] max-[970px]:[margin-left:auto] max-[1080px]:[margin-left:auto]">
           <a
+            aria-label={`Wishlist${wishlist.length ? `, ${wishlist.length} saved` : ""}`}
+            className="header-icon [position:relative] [display:inline-flex] [align-items:center] [justify-content:center] [width:38px] [height:38px] [border:1px_solid_#c8d0c9] [border-radius:999px] [background:#fff] [color:#183e2a] [transition:background_.2s_ease] [&:hover]:[background:#eff5ed] max-[720px]:[display:none]"
+            href="/wishlist"
+            title="Wishlist"
+          >
+            <Heart aria-hidden="true" size={17} />
+            {wishlist.length > 0 && (
+              <span className="absolute -right-1 -top-1 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#173d28] px-1 text-[9px] font-extrabold text-white">
+                {wishlist.length}
+              </span>
+            )}
+          </a>
+          <a
+            aria-label={`Cart${cartCount ? `, ${cartCount} items` : ""}`}
+            className="header-icon [position:relative] [display:inline-flex] [align-items:center] [justify-content:center] [width:38px] [height:38px] [border:1px_solid_#c8d0c9] [border-radius:999px] [background:#fff] [color:#183e2a] [transition:background_.2s_ease] [&:hover]:[background:#eff5ed] max-[720px]:[width:34px] max-[720px]:[height:34px]"
+            href="/cart"
+            title="Cart"
+          >
+            <ShoppingCart aria-hidden="true" size={17} />
+            {cartCount > 0 && (
+              <span className="absolute -right-1 -top-1 flex h-[17px] min-w-[17px] items-center justify-center rounded-full bg-[#173d28] px-1 text-[9px] font-extrabold text-white">
+                {cartCount}
+              </span>
+            )}
+          </a>
+          <a
             className="header-find [display:inline-flex] [align-items:center] [justify-content:center] [gap:9px] [height:38px] [padding:0_16px] [border-radius:999px] [font-size:12px] [font-weight:750] [transition:transform_.2s_ease,_background_.2s_ease] [background:#fff] [border:1px_solid_#c8d0c9] [&:hover]:[transform:translateY(-2px)] max-[1250px]:[padding:0_11px] max-[1250px]:[font-size:10px] max-[970px]:[display:none] max-[1080px]:[display:none]"
             href={business.mapHref}
             rel="noopener noreferrer"
@@ -96,6 +153,37 @@ export default function Navbar() {
           >
             Call now{" "}
             <ArrowUpRight aria-hidden="true" size={16} strokeWidth={2} />
+          </a>
+          <a
+            aria-label={
+              user?.role === "admin"
+                ? "Open admin panel"
+                : user?.role === "customer"
+                  ? "Open my account"
+                  : "Sign in or create an account"
+            }
+            className="header-account [display:inline-flex] [align-items:center] [justify-content:center] [gap:6px] [height:38px] [padding:0_12px] [border:1px_solid_#c8d0c9] [border-radius:999px] [background:#fff] [color:#183e2a] [font-size:11px] [font-weight:800] [white-space:nowrap] [&:hover]:[background:#eff5ed] max-[720px]:[width:34px] max-[720px]:[height:34px] max-[720px]:[padding:0] max-[720px]:[gap:0]"
+            href={user?.role === "admin" ? "/admin" : "/account"}
+            title={
+              user?.role === "admin"
+                ? "Admin panel"
+                : user?.role === "customer"
+                  ? "My account"
+                  : "Sign in or create an account"
+            }
+          >
+            {user?.role === "admin" ? (
+              <ShieldCheck aria-hidden="true" size={16} />
+            ) : (
+              <UserRound aria-hidden="true" size={16} />
+            )}
+            <span className="max-[720px]:[display:none]">
+              {user?.role === "admin"
+                ? "Admin panel"
+                : user?.role === "customer"
+                  ? "My account"
+                  : "Sign in"}
+            </span>
           </a>
         </div>
         <button

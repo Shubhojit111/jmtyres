@@ -9,14 +9,14 @@ export default function ServiceBrands({ brands = [] }) {
   return (
     <section
       aria-labelledby="service-brands-heading"
-      className="page-block mx-4 mt-12 rounded-[20px] bg-[#edf4ec] px-5 py-8 sm:mx-8 sm:mt-14 sm:px-9 sm:py-10"
+      className="page-block mt-12 w-full rounded-[20px] bg-[#edf4ec] px-5 py-8 sm:mt-14 sm:px-9 sm:py-10"
       id="service-brands"
     >
       <div className="flex flex-wrap items-end justify-between gap-5">
         <div>
           <SectionTag>Brands &amp; fitment</SectionTag>
           <h2
-            className="mt-4 max-w-[690px] text-[29px] font-extrabold leading-[1.07] tracking-[-.075em] sm:text-[43px]"
+            className="mt-4 max-w-[690px] text-[28px] font-extrabold leading-[1.1] tracking-[-.035em] sm:text-[40px]"
             id="service-brands-heading"
           >
             The badge matters. The right size matters more.
@@ -30,13 +30,13 @@ export default function ServiceBrands({ brands = [] }) {
         </div>
         <a
           className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#173e29] px-5 text-[12px] font-extrabold text-white hover:bg-[#2a6540]"
-          href={brands.length ? "/catalogue" : "/contact"}
+          href={brands.length ? "/find-tyres" : "/contact"}
         >
           {brands.length ? "Browse listed tyres" : "Ask about brands"}{" "}
           <ArrowUpRight aria-hidden="true" size={16} />
         </a>
       </div>
-      <div className="mt-7 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+      <div className="mt-7 grid grid-cols-2 gap-3.5 sm:grid-cols-3 lg:grid-cols-4">
         {listed.map((item) => {
           const logo = brandLogos[item.name];
           return (
@@ -49,7 +49,7 @@ export default function ServiceBrands({ brands = [] }) {
               className="group flex min-h-[151px] min-w-0 flex-col rounded-2xl border border-[#dbe8da] bg-white p-3.5 transition-colors hover:border-[#8aa992]"
               href={
                 item.count
-                  ? `/catalogue?brand=${encodeURIComponent(item.name)}`
+                  ? `/find-tyres?brand=${encodeURIComponent(item.name)}`
                   : "/contact"
               }
               key={item.name}

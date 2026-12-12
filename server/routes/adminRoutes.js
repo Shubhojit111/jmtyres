@@ -8,6 +8,7 @@ import productRoutes from './adminProductRoutes.js';
 import requestRoutes from './adminRequestRoutes.js';
 import enquiryRoutes from './adminEnquiryRoutes.js';
 import customerRoutes from './adminCustomerRoutes.js';
+import orderRoutes from './adminOrderRoutes.js';
 
 const router=Router();
 router.use(requireAdmin);
@@ -17,6 +18,7 @@ router.get('/dashboard',asyncRoute(dashboard));
 router.use('/content',contentRoutes);
 router.use('/products',productRoutes);
 router.use('/requests',requestRoutes);
+router.use('/orders',orderRoutes);
 router.use('/enquiries',enquiryRoutes);
 router.use('/customers',customerRoutes);
 router.get('/notifications',asyncRoute(notifications));

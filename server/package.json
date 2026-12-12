@@ -4,10 +4,13 @@
   "private": true,
   "type": "module",
   "description": "Independent J.M. Tyres Express API with MongoDB, authentication, checkout and administration.",
-  "engines": { "node": ">=20.0.0" },
+  "engines": {
+    "node": ">=20.0.0"
+  },
   "scripts": {
     "dev": "node --watch server.js",
     "start": "node server.js",
+    "seed": "node seed.js",
     "db:local": "node tools/start-local-mongo.cjs",
     "db:seed-demo": "node tools/seed-demo.js",
     "admin:create": "node tools/create-admin.cjs",
@@ -26,6 +29,7 @@
     "mongodb": "^6.22.0",
     "nodemailer": "^7.0.13",
     "sharp": "0.33.5",
+    "xlsx": "^0.18.5",
     "zod": "^3.25.76"
   },
   "devDependencies": {

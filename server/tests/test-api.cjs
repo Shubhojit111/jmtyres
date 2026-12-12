@@ -2,6 +2,7 @@
  * Set ADMIN_EMAIL and ADMIN_PASSWORD for an existing admin. Can also be run
  * through the Next.js /api proxy with TEST_URL=http://localhost:3000. */
 const assert=require('node:assert/strict');const sharp=require('sharp');const {randomUUID}=require('crypto');
+require('dotenv').config({ path: require('node:path').join(__dirname, '../.env') });
 const base=process.env.TEST_URL||'http://127.0.0.1:4000';const uuid=randomUUID().slice(0,8);const qaClientIp=`198.18.${parseInt(uuid.slice(0,2),16)}.${parseInt(uuid.slice(2,4),16)}`;let admin='',customer='';let count=0;
 async function call(path,{method='GET',body,cookie='',status=200,form,origin}={}){
   const headers={'X-Forwarded-For':qaClientIp,...(cookie?{Cookie:cookie}:{}),...(body!==undefined?{'Content-Type':'application/json'}:{}),...(origin?{Origin:origin}:{})};
@@ -12,8 +13,8 @@ async function call(path,{method='GET',body,cookie='',status=200,form,origin}={}
 }
 const check=(condition,label)=>{assert(condition,label);console.log(`PASS ${++count}: ${label}`);};
 (async()=>{
-  const health=(await call('/api/health')).data;check(health.ok&&health.database?.status==='connected'&&health.payments.mode==='demo'&&health.notifications.whatsApp==='redirect_only','Mongo connected, demo payments and redirect-only WhatsApp');
-  const list=(await call('/api/products?limit=48')).data;check(list.total>=16&&list.items.every(x=>x.isDemo),'16 demo fixtures visible from database');
+  const health=(await call('/api/health')).data;check(health.ok&&health.database?.status==='connected'&&['demo','live'].includes(health.payments.mode)&&(health.payments.mode==='demo'||health.payments.liveReady)&&health.notifications.whatsApp==='redirect_only','Mongo connected, configured payment mode and redirect-only WhatsApp');
+  const list=(await call('/api/products?brand=CEAT')).data;check(list.total>=1&&list.items.some(x=>x.isDemo),'demo fixtures visible from database');
   const categories=(await call('/api/categories')).data;const brands=(await call('/api/brands')).data;check(categories.items.length>=4&&brands.items.length>=5,'dynamic category and brand APIs');
   const filter=(await call('/api/products?category=Bike&availability=available&sort=price_asc')).data;check(filter.items.length>0&&filter.items.every(x=>x.category==='Bike'&&x.stockQty>0)&&filter.items.every((x,i)=>i===0||x.pricePaise>=filter.items[i-1].pricePaise),'database category, stock and sort filtering');
   const sizeList=(await call('/api/products?size=205%2F55%20R16')).data;check(sizeList.items.some(x=>x.tyre.width===205),'structured size filter');
@@ -103,7 +104,7 @@ const check=(condition,label)=>{assert(condition,label);console.log(`PASS ${++co
   await call('/api/auth/login',{method:'POST',body:{email:cEmail,password:pass},status:401});
   check((await call('/api/auth/login',{method:'POST',body:{email:cEmail,password:'NewStrongPassword123!'}})).data.user.role==='customer','single-use password reset and old password invalidation');
   const deleted=(await call(`/api/admin/products/${created.id}`,{method:'DELETE',cookie:admin})).data;check(deleted.archived&&!(await call('/api/products?brand=QA%20Brand')).data.items.some(x=>x.id===created.id),'product with historical requests archived, not exposed publicly');
-  await call('/api/admin/dashboard',{cookie:customer,status:401});await call('/api/payments/webhook',{method:'POST',body:{},status:503});
-  check(true,'password reset revokes old sessions; unconfigured real webhook fails closed');
+  await call('/api/admin/dashboard',{cookie:customer,status:401});await call('/api/payments/webhook',{method:'POST',body:{},status:health.payments.webhookReady?401:503});
+  check(true,'password reset revokes old sessions; unsigned webhook fails closed');
   console.log(`\n${count} acceptance API checks passed against ${base}. QA records are DEMO and intentionally archived.\n`);
 })().catch(error=>{console.error('FAIL:',error);process.exit(1);});

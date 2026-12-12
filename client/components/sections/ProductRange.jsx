@@ -89,7 +89,7 @@ export default function ProductRange() {
           </label>
           <a
             className="products-view [display:inline-flex] [align-items:center] [justify-content:center] [gap:13px] [height:36px] [padding:0_15px] [border:0] [border-radius:999px] [background:#111713] [color:#fff] [font-size:11px] [font-weight:800] [white-space:nowrap] [&:hover]:[background:#315e3d] max-[720px]:[padding:0_11px] max-[720px]:[gap:4px]"
-            href="/catalogue"
+            href="/find-tyres"
           >
             View all <ArrowUpRight aria-hidden="true" size={15} />
           </a>
@@ -104,7 +104,7 @@ export default function ProductRange() {
             alt={item.alt}
             className="product-tile ![border-radius:16px] [&_.photo-tile-copy]:[left:18px] [&_.photo-tile-copy]:[bottom:17px] [&_.photo-tile-copy_strong]:[font-size:18px] [&_.photo-tile-copy_strong]:[letter-spacing:-.055em] [&_.photo-tile-copy_small]:[font-size:11px] [&_.photo-tile-copy_small]:[line-height:1.24] [&>.arrow-circle]:![right:13px] [&>.arrow-circle]:![bottom:13px] [&>.arrow-circle]:[width:34px] [&>.arrow-circle]:[height:34px] [&_.photo-tile-image]:[object-position:center] [&:nth-child(2)_.photo-tile-image]:[object-position:center_65%] [&:nth-child(3)_.photo-tile-image]:[object-position:57%_center] max-[720px]:[height:245px] max-[720px]:![border-radius:12px] max-[720px]:[&_.photo-tile-copy]:[left:11px] max-[720px]:[&_.photo-tile-copy]:[bottom:14px] max-[720px]:[&_.photo-tile-copy_strong]:[font-size:14px] max-[720px]:[&_.photo-tile-copy_small]:[font-size:9px] max-[720px]:[&>.arrow-circle]:![right:8px] max-[720px]:[&>.arrow-circle]:![bottom:9px] max-[720px]:[&>.arrow-circle]:[width:27px] max-[720px]:[&>.arrow-circle]:[height:27px]"
             copy={item.copy}
-            href={`/catalogue?category=${encodeURIComponent(item.category)}`}
+            href={`/find-tyres?category=${encodeURIComponent(item.category)}`}
             image={item.image}
             key={item.id}
             title={item.title}
@@ -122,7 +122,7 @@ export default function ProductRange() {
                 ? "Try another category or search all products."
                 : "The owner can add products from the admin panel."}
             </span>
-            <a href="/catalogue">
+            <a href="/find-tyres">
               Search the catalogue <ArrowUpRight aria-hidden="true" size={16} />
             </a>
           </div>

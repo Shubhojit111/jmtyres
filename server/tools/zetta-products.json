@@ -1,0 +1,6682 @@
+[
+  {
+    "name": "Zetta Alloys SOS-100 14\"x5.5\" (Black Machined) 4x100",
+    "sku": "ZETTA-SOS100-1455-BM-4X100-P2",
+    "slug": "zetta-sos100-14x5-5-bm-4x100-p2",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SOS-100 finished in Black Machined. Specifications: Diameter 14 inches, Width 5.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 550000,
+    "stockQty": 64,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sos100-14-bm-p2.jpeg",
+        "alt": "Zetta Alloys SOS-100 14\"x5.5\" (Black Machined) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 175,
+      "aspectRatio": 65,
+      "rimDiameter": 14,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "175/65 R14"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": true,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SOS-100 14\"x5.5\" (Silver Machined) 4x100",
+    "sku": "ZETTA-SOS100-1455-SM-4X100-P3",
+    "slug": "zetta-sos100-14x5-5-sm-4x100-p3",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SOS-100 finished in Silver Machined. Specifications: Diameter 14 inches, Width 5.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 550000,
+    "stockQty": 8,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sos100-14-sm-p3.jpeg",
+        "alt": "Zetta Alloys SOS-100 14\"x5.5\" (Silver Machined) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 175,
+      "aspectRatio": 65,
+      "rimDiameter": 14,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "175/65 R14"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SOS-100 15\"x6\" (Hyper Black) 4x100",
+    "sku": "ZETTA-SOS100-1560-HB-4X100-P4",
+    "slug": "zetta-sos100-15x6-0-hb-4x100-p4",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SOS-100 finished in Hyper Black. Specifications: Diameter 15 inches, Width 6.0J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 650000,
+    "stockQty": 104,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sos100-15-hb-p4.jpeg",
+        "alt": "Zetta Alloys SOS-100 15\"x6\" (Hyper Black) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 185,
+      "aspectRatio": 60,
+      "rimDiameter": 15,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "185/60 R15"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": true,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SOS-100 15\"x6\" (Satin Black) 4x100",
+    "sku": "ZETTA-SOS100-1560-SB-4X100-P5",
+    "slug": "zetta-sos100-15x6-0-sb-4x100-p5",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SOS-100 finished in Satin Black. Specifications: Diameter 15 inches, Width 6.0J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 650000,
+    "stockQty": 84,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sos100-15-sb-p5.jpeg",
+        "alt": "Zetta Alloys SOS-100 15\"x6\" (Satin Black) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 185,
+      "aspectRatio": 60,
+      "rimDiameter": 15,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "185/60 R15"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SOS-100 14\"x5.5\" (Matt Bronze) 4x100",
+    "sku": "ZETTA-SOS100-1455-MB-4X100-P6",
+    "slug": "zetta-sos100-14x5-5-mb-4x100-p6",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SOS-100 finished in Matt Bronze. Specifications: Diameter 14 inches, Width 5.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 550000,
+    "stockQty": 56,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sos100-14-mb-p6.jpeg",
+        "alt": "Zetta Alloys SOS-100 14\"x5.5\" (Matt Bronze) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 175,
+      "aspectRatio": 65,
+      "rimDiameter": 14,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "175/65 R14"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys S-400 14\"x5.5\" (Black Machined) 4x100",
+    "sku": "ZETTA-S400-1455-BM-4X100-P7",
+    "slug": "zetta-s400-14x5-5-bm-4x100-p7",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys S-400 finished in Black Machined. Specifications: Diameter 14 inches, Width 5.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 550000,
+    "stockQty": 104,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-s400-14-bm-p7.jpeg",
+        "alt": "Zetta Alloys S-400 14\"x5.5\" (Black Machined) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 175,
+      "aspectRatio": 65,
+      "rimDiameter": 14,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "175/65 R14"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": true,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys S-400 14\"x5.5\" (Silver Machined) 4x100",
+    "sku": "ZETTA-S400-1455-SM-4X100-P8",
+    "slug": "zetta-s400-14x5-5-sm-4x100-p8",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys S-400 finished in Silver Machined. Specifications: Diameter 14 inches, Width 5.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 550000,
+    "stockQty": 108,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-s400-14-sm-p8.jpeg",
+        "alt": "Zetta Alloys S-400 14\"x5.5\" (Silver Machined) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 175,
+      "aspectRatio": 65,
+      "rimDiameter": 14,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "175/65 R14"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys S-400 14\"x5.5\" (Hyper Black) 4x100",
+    "sku": "ZETTA-S400-1455-HB-4X100-P9",
+    "slug": "zetta-s400-14x5-5-hb-4x100-p9",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys S-400 finished in Hyper Black. Specifications: Diameter 14 inches, Width 5.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 550000,
+    "stockQty": 4,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-s400-14-hb-p9.jpeg",
+        "alt": "Zetta Alloys S-400 14\"x5.5\" (Hyper Black) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 175,
+      "aspectRatio": 65,
+      "rimDiameter": 14,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "175/65 R14"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": true,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SOS-100 15\"x6\" (Hyper Black) 4x100",
+    "sku": "ZETTA-SOS100-1560-HB-4X100-P10",
+    "slug": "zetta-sos100-15x6-0-hb-4x100-p10",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SOS-100 finished in Hyper Black. Specifications: Diameter 15 inches, Width 6.0J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 650000,
+    "stockQty": 28,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sos100-15-hb-p10.jpeg",
+        "alt": "Zetta Alloys SOS-100 15\"x6\" (Hyper Black) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 185,
+      "aspectRatio": 60,
+      "rimDiameter": 15,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "185/60 R15"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SOS-100 15\"x6\" (Satin Black) 5x114.3",
+    "sku": "ZETTA-SOS100-1560-SB-5X1143-P11",
+    "slug": "zetta-sos100-15x6-0-sb-5x1143-p11",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SOS-100 finished in Satin Black. Specifications: Diameter 15 inches, Width 6.0J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 650000,
+    "stockQty": 60,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sos100-15-sb-p11.jpeg",
+        "alt": "Zetta Alloys SOS-100 15\"x6\" (Satin Black) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 185,
+      "aspectRatio": 60,
+      "rimDiameter": 15,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "185/60 R15"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SOS-100 15\"x6\" (Candy Black Machined) 5x114.3",
+    "sku": "ZETTA-SOS100-1560-CBM-5X1143-P12",
+    "slug": "zetta-sos100-15x6-0-cbm-5x1143-p12",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SOS-100 finished in Candy Black Machined. Specifications: Diameter 15 inches, Width 6.0J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 650000,
+    "stockQty": 32,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sos100-15-cbm-p12.jpeg",
+        "alt": "Zetta Alloys SOS-100 15\"x6\" (Candy Black Machined) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 185,
+      "aspectRatio": 60,
+      "rimDiameter": 15,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "185/60 R15"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SOS-100 15\"x6\" (Satin Black) 5x114.3",
+    "sku": "ZETTA-SOS100-1560-SB-5X1143-P13",
+    "slug": "zetta-sos100-15x6-0-sb-5x1143-p13",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SOS-100 finished in Satin Black. Specifications: Diameter 15 inches, Width 6.0J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 650000,
+    "stockQty": 75,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sos100-15-sb-p13.jpeg",
+        "alt": "Zetta Alloys SOS-100 15\"x6\" (Satin Black) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 185,
+      "aspectRatio": 60,
+      "rimDiameter": 15,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "185/60 R15"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SXY-69 15\"x6.5\" (Black Machined) 5x114.3",
+    "sku": "ZETTA-SXY69-1565-BM-5X1143-P14",
+    "slug": "zetta-sxy69-15x6-5-bm-5x1143-p14",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SXY-69 finished in Black Machined. Specifications: Diameter 15 inches, Width 6.5J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 650000,
+    "stockQty": 96,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sxy69-15-bm-p14.jpeg",
+        "alt": "Zetta Alloys SXY-69 15\"x6.5\" (Black Machined) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 185,
+      "aspectRatio": 60,
+      "rimDiameter": 15,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "185/60 R15"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": true,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SXY-69 15\"x6.5\" (Black Machined) 100/108",
+    "sku": "ZETTA-SXY69-1565-BM-100108-P15",
+    "slug": "zetta-sxy69-15x6-5-bm-100108-p15",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SXY-69 finished in Black Machined. Specifications: Diameter 15 inches, Width 6.5J, PCD 100/108. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 650000,
+    "stockQty": 300,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sxy69-15-bm-p15.jpeg",
+        "alt": "Zetta Alloys SXY-69 15\"x6.5\" (Black Machined) 100/108 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 185,
+      "aspectRatio": 60,
+      "rimDiameter": 15,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "185/60 R15"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SXY-69 15\"x6.5\" (Silver Machined) 100/108",
+    "sku": "ZETTA-SXY69-1565-SM-100108-P16",
+    "slug": "zetta-sxy69-15x6-5-sm-100108-p16",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SXY-69 finished in Silver Machined. Specifications: Diameter 15 inches, Width 6.5J, PCD 100/108. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 650000,
+    "stockQty": 60,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sxy69-15-sm-p16.jpeg",
+        "alt": "Zetta Alloys SXY-69 15\"x6.5\" (Silver Machined) 100/108 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 185,
+      "aspectRatio": 60,
+      "rimDiameter": 15,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "185/60 R15"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SXY-69 15\"x6.5\" (Hyper Black) 4x100x108",
+    "sku": "ZETTA-SXY69-1565-HB-4X100X108-P17",
+    "slug": "zetta-sxy69-15x6-5-hb-4x100x108-p17",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SXY-69 finished in Hyper Black. Specifications: Diameter 15 inches, Width 6.5J, PCD 4x100x108. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 650000,
+    "stockQty": 12,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sxy69-15-hb-p17.jpeg",
+        "alt": "Zetta Alloys SXY-69 15\"x6.5\" (Hyper Black) 4x100x108 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 185,
+      "aspectRatio": 60,
+      "rimDiameter": 15,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "185/60 R15"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys B-747 15\"x6.5\" (Black Machined) 4x100",
+    "sku": "ZETTA-B747-1565-BM-4X100-P18",
+    "slug": "zetta-b747-15x6-5-bm-4x100-p18",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys B-747 finished in Black Machined. Specifications: Diameter 15 inches, Width 6.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 650000,
+    "stockQty": 92,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-b747-15-bm-p18.jpeg",
+        "alt": "Zetta Alloys B-747 15\"x6.5\" (Black Machined) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 185,
+      "aspectRatio": 60,
+      "rimDiameter": 15,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "185/60 R15"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": true,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys B-747 15\"x6.5\" (Silver Machined) 4x100",
+    "sku": "ZETTA-B747-1565-SM-4X100-P19",
+    "slug": "zetta-b747-15x6-5-sm-4x100-p19",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys B-747 finished in Silver Machined. Specifications: Diameter 15 inches, Width 6.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 650000,
+    "stockQty": 85,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-b747-15-sm-p19.jpeg",
+        "alt": "Zetta Alloys B-747 15\"x6.5\" (Silver Machined) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 185,
+      "aspectRatio": 60,
+      "rimDiameter": 15,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "185/60 R15"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys B-747 15\"x6.5\" (Hyper Black) 4x100",
+    "sku": "ZETTA-B747-1565-HB-4X100-P20",
+    "slug": "zetta-b747-15x6-5-hb-4x100-p20",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys B-747 finished in Hyper Black. Specifications: Diameter 15 inches, Width 6.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 650000,
+    "stockQty": 65,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-b747-15-hb-p20.jpeg",
+        "alt": "Zetta Alloys B-747 15\"x6.5\" (Hyper Black) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 185,
+      "aspectRatio": 60,
+      "rimDiameter": 15,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "185/60 R15"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys B-747 15\"x6.5\" (Matt Bronze) 4x100",
+    "sku": "ZETTA-B747-1565-MB-4X100-P21",
+    "slug": "zetta-b747-15x6-5-mb-4x100-p21",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys B-747 finished in Matt Bronze. Specifications: Diameter 15 inches, Width 6.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 650000,
+    "stockQty": 40,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-b747-15-mb-p21.jpeg",
+        "alt": "Zetta Alloys B-747 15\"x6.5\" (Matt Bronze) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 185,
+      "aspectRatio": 60,
+      "rimDiameter": 15,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "185/60 R15"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys B-747 15\"x6.5\" (Black Machined) 5x114.3",
+    "sku": "ZETTA-B747-1565-BM-5X1143-P22",
+    "slug": "zetta-b747-15x6-5-bm-5x1143-p22",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys B-747 finished in Black Machined. Specifications: Diameter 15 inches, Width 6.5J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 650000,
+    "stockQty": 54,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-b747-15-bm-p22.jpeg",
+        "alt": "Zetta Alloys B-747 15\"x6.5\" (Black Machined) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 185,
+      "aspectRatio": 60,
+      "rimDiameter": 15,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "185/60 R15"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": true,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys B-747 15\"x6.5\" (Silver Machined) 5x114.3",
+    "sku": "ZETTA-B747-1565-SM-5X1143-P23",
+    "slug": "zetta-b747-15x6-5-sm-5x1143-p23",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys B-747 finished in Silver Machined. Specifications: Diameter 15 inches, Width 6.5J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 650000,
+    "stockQty": 58,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-b747-15-sm-p23.jpeg",
+        "alt": "Zetta Alloys B-747 15\"x6.5\" (Silver Machined) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 185,
+      "aspectRatio": 60,
+      "rimDiameter": 15,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "185/60 R15"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys B-747 15\"x6.5\" (Hyper Black) 5x114.3",
+    "sku": "ZETTA-B747-1565-HB-5X1143-P24",
+    "slug": "zetta-b747-15x6-5-hb-5x1143-p24",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys B-747 finished in Hyper Black. Specifications: Diameter 15 inches, Width 6.5J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 650000,
+    "stockQty": 58,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-b747-15-hb-p24.jpeg",
+        "alt": "Zetta Alloys B-747 15\"x6.5\" (Hyper Black) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 185,
+      "aspectRatio": 60,
+      "rimDiameter": 15,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "185/60 R15"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SOS-100 16\"x6.5\" (Black Machined) 4x100",
+    "sku": "ZETTA-SOS100-1665-BM-4X100-P25",
+    "slug": "zetta-sos100-16x6-5-bm-4x100-p25",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SOS-100 finished in Black Machined. Specifications: Diameter 16 inches, Width 6.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 0,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sos100-16-bm-p25.jpeg",
+        "alt": "Zetta Alloys SOS-100 16\"x6.5\" (Black Machined) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SOS-100 16\"x6.5\" (Candy Black Machined) 4x100",
+    "sku": "ZETTA-SOS100-1665-CBM-4X100-P26",
+    "slug": "zetta-sos100-16x6-5-cbm-4x100-p26",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SOS-100 finished in Candy Black Machined. Specifications: Diameter 16 inches, Width 6.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 20,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sos100-16-cbm-p26.jpeg",
+        "alt": "Zetta Alloys SOS-100 16\"x6.5\" (Candy Black Machined) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SOS-100 16\"x6.5\" (Hyper Black) 4x100",
+    "sku": "ZETTA-SOS100-1665-HB-4X100-P27",
+    "slug": "zetta-sos100-16x6-5-hb-4x100-p27",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SOS-100 finished in Hyper Black. Specifications: Diameter 16 inches, Width 6.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 12,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sos100-16-hb-p27.jpeg",
+        "alt": "Zetta Alloys SOS-100 16\"x6.5\" (Hyper Black) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SOS-100 15\"x6\" (Satin Black Undercut Red) 5x114.3",
+    "sku": "ZETTA-SOS100-1560-SBUR-5X1143-P28",
+    "slug": "zetta-sos100-15x6-0-sbur-5x1143-p28",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SOS-100 finished in Satin Black Undercut Red. Specifications: Diameter 15 inches, Width 6.0J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 650000,
+    "stockQty": 36,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sos100-15-sbur-p28.jpeg",
+        "alt": "Zetta Alloys SOS-100 15\"x6\" (Satin Black Undercut Red) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 185,
+      "aspectRatio": 60,
+      "rimDiameter": 15,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "185/60 R15"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SOS-100 16\"x6.5\" (Matt Bronze) 4x100",
+    "sku": "ZETTA-SOS100-1665-MB-4X100-P29",
+    "slug": "zetta-sos100-16x6-5-mb-4x100-p29",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SOS-100 finished in Matt Bronze. Specifications: Diameter 16 inches, Width 6.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 32,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sos100-16-mb-p29.jpeg",
+        "alt": "Zetta Alloys SOS-100 16\"x6.5\" (Matt Bronze) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SOS-100 17\"x7\" (Hyper Black) 5x114.3",
+    "sku": "ZETTA-SOS100-1770-HB-5X1143-P30",
+    "slug": "zetta-sos100-17x7-0-hb-5x1143-p30",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SOS-100 finished in Hyper Black. Specifications: Diameter 17 inches, Width 7.0J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 920000,
+    "stockQty": 28,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sos100-17-hb-p30.jpeg",
+        "alt": "Zetta Alloys SOS-100 17\"x7\" (Hyper Black) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 215,
+      "aspectRatio": 50,
+      "rimDiameter": 17,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "215/50 R17"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SOS-100 16\"x6.5\" (Candy Black Machined) 5x114.3",
+    "sku": "ZETTA-SOS100-1665-CBM-5X1143-P31",
+    "slug": "zetta-sos100-16x6-5-cbm-5x1143-p31",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SOS-100 finished in Candy Black Machined. Specifications: Diameter 16 inches, Width 6.5J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 85,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sos100-16-cbm-p31.jpeg",
+        "alt": "Zetta Alloys SOS-100 16\"x6.5\" (Candy Black Machined) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SOS-100 16\"x6.5\" (Matt Bronze) 4x100",
+    "sku": "ZETTA-SOS100-1665-MB-4X100-P32",
+    "slug": "zetta-sos100-16x6-5-mb-4x100-p32",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SOS-100 finished in Matt Bronze. Specifications: Diameter 16 inches, Width 6.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 10,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sos100-16-mb-p32.jpeg",
+        "alt": "Zetta Alloys SOS-100 16\"x6.5\" (Matt Bronze) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SK-71 16\"x6.5\" (Black Machined) 5x114.3",
+    "sku": "ZETTA-SK71-1665-BM-5X1143-P33",
+    "slug": "zetta-sk71-16x6-5-bm-5x1143-p33",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SK-71 finished in Black Machined. Specifications: Diameter 16 inches, Width 6.5J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 92,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sk71-16-bm-p33.jpeg",
+        "alt": "Zetta Alloys SK-71 16\"x6.5\" (Black Machined) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": true,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SK-71 16\"x6.5\" (Candy Black Machined) 5x114.3",
+    "sku": "ZETTA-SK71-1665-CBM-5X1143-P34",
+    "slug": "zetta-sk71-16x6-5-cbm-5x1143-p34",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SK-71 finished in Candy Black Machined. Specifications: Diameter 16 inches, Width 6.5J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 8,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sk71-16-cbm-p34.jpeg",
+        "alt": "Zetta Alloys SK-71 16\"x6.5\" (Candy Black Machined) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SK-71 16\"x6.5\" (Black Machined) 100/108",
+    "sku": "ZETTA-SK71-1665-BM-100108-P35",
+    "slug": "zetta-sk71-16x6-5-bm-100108-p35",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SK-71 finished in Black Machined. Specifications: Diameter 16 inches, Width 6.5J, PCD 100/108. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 0,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sk71-16-bm-p35.jpeg",
+        "alt": "Zetta Alloys SK-71 16\"x6.5\" (Black Machined) 100/108 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys CA-911 16\"x6.5\" (Black Machined) 4x100",
+    "sku": "ZETTA-CA911-1665-BM-4X100-P36",
+    "slug": "zetta-ca911-16x6-5-bm-4x100-p36",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys CA-911 finished in Black Machined. Specifications: Diameter 16 inches, Width 6.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 56,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-ca911-16-bm-p36.jpeg",
+        "alt": "Zetta Alloys CA-911 16\"x6.5\" (Black Machined) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys CA-911 16\"x6.5\" (Candy Black Machined) 4x100",
+    "sku": "ZETTA-CA911-1665-CBM-4X100-P37",
+    "slug": "zetta-ca911-16x6-5-cbm-4x100-p37",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys CA-911 finished in Candy Black Machined. Specifications: Diameter 16 inches, Width 6.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 44,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-ca911-16-cbm-p37.jpeg",
+        "alt": "Zetta Alloys CA-911 16\"x6.5\" (Candy Black Machined) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys CA-911 16\"x6.5\" (Black Machined) 5x100",
+    "sku": "ZETTA-CA911-1665-BM-5X100-P38",
+    "slug": "zetta-ca911-16x6-5-bm-5x100-p38",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys CA-911 finished in Black Machined. Specifications: Diameter 16 inches, Width 6.5J, PCD 5x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 8,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-ca911-16-bm-p38.jpeg",
+        "alt": "Zetta Alloys CA-911 16\"x6.5\" (Black Machined) 5x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Volkswagen",
+        "model": "Polo",
+        "variant": "Highline / GT",
+        "yearFrom": 2010,
+        "yearTo": 2023
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Volkswagen",
+        "model": "Taigun",
+        "variant": "Topline / GT",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Skoda",
+        "model": "Kushaq",
+        "variant": "Ambition / Style",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Skoda",
+        "model": "Slavia",
+        "variant": "Style",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Volkswagen",
+        "model": "Virtus",
+        "variant": "Topline / GT",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys DVL-666 16\"x6.5\" (Black Machined) 5x114.3",
+    "sku": "ZETTA-DVL666-1665-BM-5X1143-P39",
+    "slug": "zetta-dvl666-16x6-5-bm-5x1143-p39",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys DVL-666 finished in Black Machined. Specifications: Diameter 16 inches, Width 6.5J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 40,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-dvl666-16-bm-p39.jpeg",
+        "alt": "Zetta Alloys DVL-666 16\"x6.5\" (Black Machined) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys DVL-666 16\"x6.5\" (Black Machined) 100/108",
+    "sku": "ZETTA-DVL666-1665-BM-100108-P40",
+    "slug": "zetta-dvl666-16x6-5-bm-100108-p40",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys DVL-666 finished in Black Machined. Specifications: Diameter 16 inches, Width 6.5J, PCD 100/108. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 0,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-dvl666-16-bm-p40.jpeg",
+        "alt": "Zetta Alloys DVL-666 16\"x6.5\" (Black Machined) 100/108 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys K-9 16\"x6.5\" (Black Machined) 4x100",
+    "sku": "ZETTA-K9-1665-BM-4X100-P41",
+    "slug": "zetta-k9-16x6-5-bm-4x100-p41",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys K-9 finished in Black Machined. Specifications: Diameter 16 inches, Width 6.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 76,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-k9-16-bm-p41.jpeg",
+        "alt": "Zetta Alloys K-9 16\"x6.5\" (Black Machined) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": true,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys K-9 16\"x6.5\" (Silver Machined) 4x100",
+    "sku": "ZETTA-K9-1665-SM-4X100-P42",
+    "slug": "zetta-k9-16x6-5-sm-4x100-p42",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys K-9 finished in Silver Machined. Specifications: Diameter 16 inches, Width 6.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 40,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-k9-16-sm-p42.jpeg",
+        "alt": "Zetta Alloys K-9 16\"x6.5\" (Silver Machined) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys K-9 16\"x6.5\" (Candy Black Machined) 4x100",
+    "sku": "ZETTA-K9-1665-CBM-4X100-P43",
+    "slug": "zetta-k9-16x6-5-cbm-4x100-p43",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys K-9 finished in Candy Black Machined. Specifications: Diameter 16 inches, Width 6.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 32,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-k9-16-cbm-p43.jpeg",
+        "alt": "Zetta Alloys K-9 16\"x6.5\" (Candy Black Machined) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys K-9 16\"x6.5\" (Silver Machined) 5x114.3",
+    "sku": "ZETTA-K9-1665-SM-5X1143-P44",
+    "slug": "zetta-k9-16x6-5-sm-5x1143-p44",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys K-9 finished in Silver Machined. Specifications: Diameter 16 inches, Width 6.5J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 72,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-k9-16-sm-p44.jpeg",
+        "alt": "Zetta Alloys K-9 16\"x6.5\" (Silver Machined) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys NH-1 16\"x6.5\" (Black Machined) 4x100",
+    "sku": "ZETTA-NH1-1665-BM-4X100-P45",
+    "slug": "zetta-nh1-16x6-5-bm-4x100-p45",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys NH-1 finished in Black Machined. Specifications: Diameter 16 inches, Width 6.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 60,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-nh1-16-bm-p45.jpeg",
+        "alt": "Zetta Alloys NH-1 16\"x6.5\" (Black Machined) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys NH-1 16\"x6.5\" (Silver Machined) 4x100",
+    "sku": "ZETTA-NH1-1665-SM-4X100-P46",
+    "slug": "zetta-nh1-16x6-5-sm-4x100-p46",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys NH-1 finished in Silver Machined. Specifications: Diameter 16 inches, Width 6.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 64,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-nh1-16-sm-p46.jpeg",
+        "alt": "Zetta Alloys NH-1 16\"x6.5\" (Silver Machined) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys NH-1 16\"x6.5\" (Candy Black Machined) 4x100",
+    "sku": "ZETTA-NH1-1665-CBM-4X100-P47",
+    "slug": "zetta-nh1-16x6-5-cbm-4x100-p47",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys NH-1 finished in Candy Black Machined. Specifications: Diameter 16 inches, Width 6.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 12,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-nh1-16-cbm-p47.jpeg",
+        "alt": "Zetta Alloys NH-1 16\"x6.5\" (Candy Black Machined) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys NH-1 16\"x6.5\" (Satin Black) 4x100",
+    "sku": "ZETTA-NH1-1665-SB-4X100-P48",
+    "slug": "zetta-nh1-16x6-5-sb-4x100-p48",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys NH-1 finished in Satin Black. Specifications: Diameter 16 inches, Width 6.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 24,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-nh1-16-sb-p48.jpeg",
+        "alt": "Zetta Alloys NH-1 16\"x6.5\" (Satin Black) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys NH-1 16\"x6.5\" (Black Machined) 5x114.3",
+    "sku": "ZETTA-NH1-1665-BM-5X1143-P49",
+    "slug": "zetta-nh1-16x6-5-bm-5x1143-p49",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys NH-1 finished in Black Machined. Specifications: Diameter 16 inches, Width 6.5J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 0,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-nh1-16-bm-p49.jpeg",
+        "alt": "Zetta Alloys NH-1 16\"x6.5\" (Black Machined) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys NH-1 16\"x6.5\" (Silver Machined) 5x114.3",
+    "sku": "ZETTA-NH1-1665-SM-5X1143-P50",
+    "slug": "zetta-nh1-16x6-5-sm-5x1143-p50",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys NH-1 finished in Silver Machined. Specifications: Diameter 16 inches, Width 6.5J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 52,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-nh1-16-sm-p50.jpeg",
+        "alt": "Zetta Alloys NH-1 16\"x6.5\" (Silver Machined) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys ZX-77 16\"x6.5\" (Black Machined) 4x100",
+    "sku": "ZETTA-ZX77-1665-BM-4X100-P51",
+    "slug": "zetta-zx77-16x6-5-bm-4x100-p51",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys ZX-77 finished in Black Machined. Specifications: Diameter 16 inches, Width 6.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 24,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-zx77-16-bm-p51.jpeg",
+        "alt": "Zetta Alloys ZX-77 16\"x6.5\" (Black Machined) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": true,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys ZX-77 16\"x6.5\" (Silver Machined) 4x100",
+    "sku": "ZETTA-ZX77-1665-SM-4X100-P52",
+    "slug": "zetta-zx77-16x6-5-sm-4x100-p52",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys ZX-77 finished in Silver Machined. Specifications: Diameter 16 inches, Width 6.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 48,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-zx77-16-sm-p52.jpeg",
+        "alt": "Zetta Alloys ZX-77 16\"x6.5\" (Silver Machined) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys ZX-77 16\"x6.5\" (Hyper Black) 4x100",
+    "sku": "ZETTA-ZX77-1665-HB-4X100-P53",
+    "slug": "zetta-zx77-16x6-5-hb-4x100-p53",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys ZX-77 finished in Hyper Black. Specifications: Diameter 16 inches, Width 6.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 4,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-zx77-16-hb-p53.jpeg",
+        "alt": "Zetta Alloys ZX-77 16\"x6.5\" (Hyper Black) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": true,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys ZX-77 16\"x6.5\" (Candy Black Machined) 4x100",
+    "sku": "ZETTA-ZX77-1665-CBM-4X100-P54",
+    "slug": "zetta-zx77-16x6-5-cbm-4x100-p54",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys ZX-77 finished in Candy Black Machined. Specifications: Diameter 16 inches, Width 6.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 4,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-zx77-16-cbm-p54.jpeg",
+        "alt": "Zetta Alloys ZX-77 16\"x6.5\" (Candy Black Machined) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": true,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys ZX-77 16\"x6.5\" (Matt Bronze) 4x100",
+    "sku": "ZETTA-ZX77-1665-MB-4X100-P55",
+    "slug": "zetta-zx77-16x6-5-mb-4x100-p55",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys ZX-77 finished in Matt Bronze. Specifications: Diameter 16 inches, Width 6.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 24,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-zx77-16-mb-p55.jpeg",
+        "alt": "Zetta Alloys ZX-77 16\"x6.5\" (Matt Bronze) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys ZX-77 16\"x6.5\" (Black Machined) 5x114.3",
+    "sku": "ZETTA-ZX77-1665-BM-5X1143-P56",
+    "slug": "zetta-zx77-16x6-5-bm-5x1143-p56",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys ZX-77 finished in Black Machined. Specifications: Diameter 16 inches, Width 6.5J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 80,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-zx77-16-bm-p56.jpeg",
+        "alt": "Zetta Alloys ZX-77 16\"x6.5\" (Black Machined) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys ZX-77 16\"x6.5\" (Silver Machined) 5x114.3",
+    "sku": "ZETTA-ZX77-1665-SM-5X1143-P57",
+    "slug": "zetta-zx77-16x6-5-sm-5x1143-p57",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys ZX-77 finished in Silver Machined. Specifications: Diameter 16 inches, Width 6.5J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 16,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-zx77-16-sm-p57.jpeg",
+        "alt": "Zetta Alloys ZX-77 16\"x6.5\" (Silver Machined) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys ZX-77 16\"x6.5\" (Hyper Black) 5x114.3",
+    "sku": "ZETTA-ZX77-1665-HB-5X1143-P58",
+    "slug": "zetta-zx77-16x6-5-hb-5x1143-p58",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys ZX-77 finished in Hyper Black. Specifications: Diameter 16 inches, Width 6.5J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 16,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-zx77-16-hb-p58.jpeg",
+        "alt": "Zetta Alloys ZX-77 16\"x6.5\" (Hyper Black) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys ZX-77 16\"x6.5\" (Matt Bronze) 5x114.3",
+    "sku": "ZETTA-ZX77-1665-MB-5X1143-P59",
+    "slug": "zetta-zx77-16x6-5-mb-5x1143-p59",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys ZX-77 finished in Matt Bronze. Specifications: Diameter 16 inches, Width 6.5J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 24,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-zx77-16-mb-p59.jpeg",
+        "alt": "Zetta Alloys ZX-77 16\"x6.5\" (Matt Bronze) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys ZX-77 16\"x6.5\" (Candy Black Machined) 5x114.3",
+    "sku": "ZETTA-ZX77-1665-CBM-5X1143-P60",
+    "slug": "zetta-zx77-16x6-5-cbm-5x1143-p60",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys ZX-77 finished in Candy Black Machined. Specifications: Diameter 16 inches, Width 6.5J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 780000,
+    "stockQty": 0,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-zx77-16-cbm-p60.jpeg",
+        "alt": "Zetta Alloys ZX-77 16\"x6.5\" (Candy Black Machined) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 205,
+      "aspectRatio": 55,
+      "rimDiameter": 16,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "205/55 R16"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SOS-100 17\"x7\" (Black Machined) 4x100",
+    "sku": "ZETTA-SOS100-1770-BM-4X100-P61",
+    "slug": "zetta-sos100-17x7-0-bm-4x100-p61",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SOS-100 finished in Black Machined. Specifications: Diameter 17 inches, Width 7.0J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 920000,
+    "stockQty": 40,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sos100-17-bm-p61.jpeg",
+        "alt": "Zetta Alloys SOS-100 17\"x7\" (Black Machined) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 215,
+      "aspectRatio": 50,
+      "rimDiameter": 17,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "215/50 R17"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SOS-100 17\"x7\" (Candy Black Machined) 4x100",
+    "sku": "ZETTA-SOS100-1770-CBM-4X100-P62",
+    "slug": "zetta-sos100-17x7-0-cbm-4x100-p62",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SOS-100 finished in Candy Black Machined. Specifications: Diameter 17 inches, Width 7.0J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 920000,
+    "stockQty": 90,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sos100-17-cbm-p62.jpeg",
+        "alt": "Zetta Alloys SOS-100 17\"x7\" (Candy Black Machined) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 215,
+      "aspectRatio": 50,
+      "rimDiameter": 17,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "215/50 R17"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SOS-100 17\"x7\" (Satin Black) 4x100",
+    "sku": "ZETTA-SOS100-1770-SB-4X100-P63",
+    "slug": "zetta-sos100-17x7-0-sb-4x100-p63",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SOS-100 finished in Satin Black. Specifications: Diameter 17 inches, Width 7.0J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 920000,
+    "stockQty": 0,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sos100-17-sb-p63.jpeg",
+        "alt": "Zetta Alloys SOS-100 17\"x7\" (Satin Black) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 215,
+      "aspectRatio": 50,
+      "rimDiameter": 17,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "215/50 R17"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SOS-100 17\"x7\" (Hyper Black) 4x100",
+    "sku": "ZETTA-SOS100-1770-HB-4X100-P64",
+    "slug": "zetta-sos100-17x7-0-hb-4x100-p64",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SOS-100 finished in Hyper Black. Specifications: Diameter 17 inches, Width 7.0J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 920000,
+    "stockQty": 4,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sos100-17-hb-p64.jpeg",
+        "alt": "Zetta Alloys SOS-100 17\"x7\" (Hyper Black) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 215,
+      "aspectRatio": 50,
+      "rimDiameter": 17,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "215/50 R17"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": true,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SOS-100 17\"x7\" (Satin Black) 4x100",
+    "sku": "ZETTA-SOS100-1770-SB-4X100-P65",
+    "slug": "zetta-sos100-17x7-0-sb-4x100-p65",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SOS-100 finished in Satin Black. Specifications: Diameter 17 inches, Width 7.0J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 920000,
+    "stockQty": 40,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sos100-17-sb-p65.jpeg",
+        "alt": "Zetta Alloys SOS-100 17\"x7\" (Satin Black) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 215,
+      "aspectRatio": 50,
+      "rimDiameter": 17,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "215/50 R17"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SOS-100 17\"x7\" (Matt Bronze) 4x100",
+    "sku": "ZETTA-SOS100-1770-MB-4X100-P66",
+    "slug": "zetta-sos100-17x7-0-mb-4x100-p66",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SOS-100 finished in Matt Bronze. Specifications: Diameter 17 inches, Width 7.0J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 920000,
+    "stockQty": 20,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sos100-17-mb-p66.jpeg",
+        "alt": "Zetta Alloys SOS-100 17\"x7\" (Matt Bronze) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 215,
+      "aspectRatio": 50,
+      "rimDiameter": 17,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "215/50 R17"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SOS-100 17\"x7\" (Hyper Black) 5x114.3",
+    "sku": "ZETTA-SOS100-1770-HB-5X1143-P67",
+    "slug": "zetta-sos100-17x7-0-hb-5x1143-p67",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SOS-100 finished in Hyper Black. Specifications: Diameter 17 inches, Width 7.0J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 920000,
+    "stockQty": 16,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sos100-17-hb-p67.jpeg",
+        "alt": "Zetta Alloys SOS-100 17\"x7\" (Hyper Black) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 215,
+      "aspectRatio": 50,
+      "rimDiameter": 17,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "215/50 R17"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SOS-100 17\"x7\" (Candy Black Machined) 5x114.3",
+    "sku": "ZETTA-SOS100-1770-CBM-5X1143-P68",
+    "slug": "zetta-sos100-17x7-0-cbm-5x1143-p68",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SOS-100 finished in Candy Black Machined. Specifications: Diameter 17 inches, Width 7.0J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 920000,
+    "stockQty": 0,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sos100-17-cbm-p68.jpeg",
+        "alt": "Zetta Alloys SOS-100 17\"x7\" (Candy Black Machined) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 215,
+      "aspectRatio": 50,
+      "rimDiameter": 17,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "215/50 R17"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SOS-100 17\"x7\" (Satin Black) 5x114.3",
+    "sku": "ZETTA-SOS100-1770-SB-5X1143-P69",
+    "slug": "zetta-sos100-17x7-0-sb-5x1143-p69",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SOS-100 finished in Satin Black. Specifications: Diameter 17 inches, Width 7.0J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 920000,
+    "stockQty": 8,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sos100-17-sb-p69.jpeg",
+        "alt": "Zetta Alloys SOS-100 17\"x7\" (Satin Black) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 215,
+      "aspectRatio": 50,
+      "rimDiameter": 17,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "215/50 R17"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SOS-100 17\"x7\" (Matt Bronze) 5x114.3",
+    "sku": "ZETTA-SOS100-1770-MB-5X1143-P70",
+    "slug": "zetta-sos100-17x7-0-mb-5x1143-p70",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SOS-100 finished in Matt Bronze. Specifications: Diameter 17 inches, Width 7.0J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 920000,
+    "stockQty": 24,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sos100-17-mb-p70.jpeg",
+        "alt": "Zetta Alloys SOS-100 17\"x7\" (Matt Bronze) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 215,
+      "aspectRatio": 50,
+      "rimDiameter": 17,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "215/50 R17"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SXY-69 17\"x7.5\" (Black Machined) 4x100",
+    "sku": "ZETTA-SXY69-1775-BM-4X100-P71",
+    "slug": "zetta-sxy69-17x7-5-bm-4x100-p71",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SXY-69 finished in Black Machined. Specifications: Diameter 17 inches, Width 7.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 920000,
+    "stockQty": 12,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sxy69-17-bm-p71.jpeg",
+        "alt": "Zetta Alloys SXY-69 17\"x7.5\" (Black Machined) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 215,
+      "aspectRatio": 50,
+      "rimDiameter": 17,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "215/50 R17"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys SXY-69 17\"x7.5\" (Silver Machined) 5x114.3",
+    "sku": "ZETTA-SXY69-1775-SM-5X1143-P72",
+    "slug": "zetta-sxy69-17x7-5-sm-5x1143-p72",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys SXY-69 finished in Silver Machined. Specifications: Diameter 17 inches, Width 7.5J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 920000,
+    "stockQty": 44,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-sxy69-17-sm-p72.jpeg",
+        "alt": "Zetta Alloys SXY-69 17\"x7.5\" (Silver Machined) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 215,
+      "aspectRatio": 50,
+      "rimDiameter": 17,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "215/50 R17"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys MS-007 17\"x7\" (Black Machined) 5x139",
+    "sku": "ZETTA-MS007-1770-BM-5X139-P73",
+    "slug": "zetta-ms007-17x7-0-bm-5x139-p73",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys MS-007 finished in Black Machined. Specifications: Diameter 17 inches, Width 7.0J, PCD 5x139. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 920000,
+    "stockQty": 52,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-ms007-17-bm-p73.jpeg",
+        "alt": "Zetta Alloys MS-007 17\"x7\" (Black Machined) 5x139 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 215,
+      "aspectRatio": 50,
+      "rimDiameter": 17,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "215/50 R17"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Thar",
+        "variant": "LX / AX(O)",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Suzuki",
+        "model": "Jimny",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2023,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Gypsy",
+        "variant": "King",
+        "yearFrom": 1995,
+        "yearTo": 2019
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Force",
+        "model": "Gurkha",
+        "variant": "4x4",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": true,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys MS-007 17\"x7\" (Black Machined) 4x100",
+    "sku": "ZETTA-MS007-1770-BM-4X100-P74",
+    "slug": "zetta-ms007-17x7-0-bm-4x100-p74",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys MS-007 finished in Black Machined. Specifications: Diameter 17 inches, Width 7.0J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 920000,
+    "stockQty": 48,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-ms007-17-bm-p74.jpeg",
+        "alt": "Zetta Alloys MS-007 17\"x7\" (Black Machined) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 215,
+      "aspectRatio": 50,
+      "rimDiameter": 17,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "215/50 R17"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys MS-007 17\"x7\" (Black Machined) 5x114.3",
+    "sku": "ZETTA-MS007-1770-BM-5X1143-P75",
+    "slug": "zetta-ms007-17x7-0-bm-5x1143-p75",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys MS-007 finished in Black Machined. Specifications: Diameter 17 inches, Width 7.0J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 920000,
+    "stockQty": 120,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-ms007-17-bm-p75.jpeg",
+        "alt": "Zetta Alloys MS-007 17\"x7\" (Black Machined) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 215,
+      "aspectRatio": 50,
+      "rimDiameter": 17,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "215/50 R17"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys MS-007 17\"x7\" (Hyper Black) 5x114.3",
+    "sku": "ZETTA-MS007-1770-HB-5X1143-P76",
+    "slug": "zetta-ms007-17x7-0-hb-5x1143-p76",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys MS-007 finished in Hyper Black. Specifications: Diameter 17 inches, Width 7.0J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 920000,
+    "stockQty": 32,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-ms007-17-hb-p76.jpeg",
+        "alt": "Zetta Alloys MS-007 17\"x7\" (Hyper Black) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 215,
+      "aspectRatio": 50,
+      "rimDiameter": 17,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "215/50 R17"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys MS-007 17\"x7\" (Black Machined) 4x100",
+    "sku": "ZETTA-MS007-1770-BM-4X100-P77",
+    "slug": "zetta-ms007-17x7-0-bm-4x100-p77",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys MS-007 finished in Black Machined. Specifications: Diameter 17 inches, Width 7.0J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 920000,
+    "stockQty": 16,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-ms007-17-bm-p77.jpeg",
+        "alt": "Zetta Alloys MS-007 17\"x7\" (Black Machined) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 215,
+      "aspectRatio": 50,
+      "rimDiameter": 17,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "215/50 R17"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys MS-007 17\"x7\" (Black Machined) 5x100",
+    "sku": "ZETTA-MS007-1770-BM-5X100-P78",
+    "slug": "zetta-ms007-17x7-0-bm-5x100-p78",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys MS-007 finished in Black Machined. Specifications: Diameter 17 inches, Width 7.0J, PCD 5x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 920000,
+    "stockQty": 18,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-ms007-17-bm-p78.jpeg",
+        "alt": "Zetta Alloys MS-007 17\"x7\" (Black Machined) 5x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 215,
+      "aspectRatio": 50,
+      "rimDiameter": 17,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "215/50 R17"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Volkswagen",
+        "model": "Polo",
+        "variant": "Highline / GT",
+        "yearFrom": 2010,
+        "yearTo": 2023
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Volkswagen",
+        "model": "Taigun",
+        "variant": "Topline / GT",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Skoda",
+        "model": "Kushaq",
+        "variant": "Ambition / Style",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Skoda",
+        "model": "Slavia",
+        "variant": "Style",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Volkswagen",
+        "model": "Virtus",
+        "variant": "Topline / GT",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys R.A.W.-5 17\"x7.5\" (Black Machined) 4x100",
+    "sku": "ZETTA-RAW5-1775-BM-4X100-P79",
+    "slug": "zetta-raw5-17x7-5-bm-4x100-p79",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys R.A.W.-5 finished in Black Machined. Specifications: Diameter 17 inches, Width 7.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 920000,
+    "stockQty": 45,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-raw5-17-bm-p79.jpeg",
+        "alt": "Zetta Alloys R.A.W.-5 17\"x7.5\" (Black Machined) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 215,
+      "aspectRatio": 50,
+      "rimDiameter": 17,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "215/50 R17"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": true,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys R.A.W.-5 17\"x7.5\" (Silver Machined) 4x100",
+    "sku": "ZETTA-RAW5-1775-SM-4X100-P80",
+    "slug": "zetta-raw5-17x7-5-sm-4x100-p80",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys R.A.W.-5 finished in Silver Machined. Specifications: Diameter 17 inches, Width 7.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 920000,
+    "stockQty": 50,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-raw5-17-sm-p80.jpeg",
+        "alt": "Zetta Alloys R.A.W.-5 17\"x7.5\" (Silver Machined) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 215,
+      "aspectRatio": 50,
+      "rimDiameter": 17,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "215/50 R17"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys R.A.W.-5 17\"x7.5\" (Black Milling) 4x100",
+    "sku": "ZETTA-RAW5-1775-BM-4X100-P81",
+    "slug": "zetta-raw5-17x7-5-bm-4x100-p81",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys R.A.W.-5 finished in Black Milling. Specifications: Diameter 17 inches, Width 7.5J, PCD 4x100. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 920000,
+    "stockQty": 20,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-raw5-17-bm-p81.jpeg",
+        "alt": "Zetta Alloys R.A.W.-5 17\"x7.5\" (Black Milling) 4x100 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 215,
+      "aspectRatio": 50,
+      "rimDiameter": 17,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "215/50 R17"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Swift",
+        "variant": "VXI / ZXI",
+        "yearFrom": 2012,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Baleno",
+        "variant": "Delta / Zeta / Alpha",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "i20",
+        "variant": "Sportz / Asta",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Honda",
+        "model": "City",
+        "variant": "V / VX / ZX",
+        "yearFrom": 2014,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Altroz",
+        "variant": "XT / XZ",
+        "yearFrom": 2020,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Punch",
+        "variant": "Adventure / Creative",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  },
+  {
+    "name": "Zetta Alloys R.A.W.-5 17\"x7.5\" (Silver Machined) 5x114.3",
+    "sku": "ZETTA-RAW5-1775-SM-5X1143-P82",
+    "slug": "zetta-raw5-17x7-5-sm-5x1143-p82",
+    "brand": "Zetta Alloys",
+    "category": "Alloy Wheels",
+    "description": "Genuine Zetta Alloys R.A.W.-5 finished in Silver Machined. Specifications: Diameter 17 inches, Width 7.5J, PCD 5x114.3. Precision engineered alloy wheel designed for enhanced vehicle aesthetics, cooling and steering feedback. Available at J.M. Tyre Services Mulund West with fitment, wheel balancing, and valve installation.",
+    "pricePaise": 920000,
+    "stockQty": 0,
+    "images": [
+      {
+        "url": "/uploads/products/zetta-raw5-17-sm-p82.jpeg",
+        "alt": "Zetta Alloys R.A.W.-5 17\"x7.5\" (Silver Machined) 5x114.3 alloy wheel"
+      }
+    ],
+    "tyre": {
+      "width": 215,
+      "aspectRatio": 50,
+      "rimDiameter": 17,
+      "loadIndex": "88",
+      "speedRating": "H",
+      "type": "Alloy Wheel",
+      "size": "215/50 R17"
+    },
+    "compatibility": [
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Hyundai",
+        "model": "Creta",
+        "variant": "SX / SX(O)",
+        "yearFrom": 2015,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Kia",
+        "model": "Seltos",
+        "variant": "HTX / GTX",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Maruti Suzuki",
+        "model": "Grand Vitara",
+        "variant": "Zeta / Alpha",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Toyota",
+        "model": "Urban Cruiser Hyryder",
+        "variant": "G / V",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "XUV700",
+        "variant": "AX5 / AX7",
+        "yearFrom": 2021,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Mahindra",
+        "model": "Scorpio-N",
+        "variant": "Z6 / Z8",
+        "yearFrom": 2022,
+        "yearTo": 2026
+      },
+      {
+        "vehicleType": "Car / SUV",
+        "make": "Tata",
+        "model": "Harrier",
+        "variant": "XZ / XZ+",
+        "yearFrom": 2019,
+        "yearTo": 2026
+      }
+    ],
+    "active": true,
+    "isDemo": false,
+    "featured": false,
+    "lowStockAlerted": false,
+    "lowStockCycle": 0
+  }
+]

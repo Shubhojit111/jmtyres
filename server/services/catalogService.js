@@ -30,6 +30,22 @@ export async function listProducts(query) {
   if (query.get('availability') === 'available') filter.stockQty = { $gt:0 };
   if (query.get('availability') === 'out') filter.stockQty = 0;
   if (query.get('featured') === 'true') filter.featured = true;
+  const vehicleType = String(query.get('vehicleType') || '').trim().slice(0, 30);
+  const make = String(query.get('make') || '').trim().slice(0, 60);
+  const model = String(query.get('model') || '').trim().slice(0, 70);
+  if (vehicleType && make && model) {
+    const variant = String(query.get('variant') || '').trim().slice(0, 70);
+    const year = Number(query.get('year'));
+    filter.compatibility = {
+      $elemMatch: {
+        vehicleType,
+        make: { $regex: `^${escapeRegex(make)}$`, $options: 'i' },
+        model: { $regex: `^${escapeRegex(model)}$`, $options: 'i' },
+        ...(variant ? { variant: { $regex: `^${escapeRegex(variant)}$`, $options: 'i' } } : {}),
+        ...(Number.isInteger(year) && year >= 1950 ? { $and: [{ $or: [{ yearFrom: null }, { yearFrom: { $lte: year } }] }, { $or: [{ yearTo: null }, { yearTo: { $gte: year } }] }] } : {}),
+      },
+    };
+  }
   const page = safeInt(query.get('page'),1,1,10000);
   const limit = safeInt(query.get('limit'),12,1,48);
   const sort = ({ newest:{createdAt:-1}, oldest:{createdAt:1}, price_asc:{pricePaise:1,_id:1}, price_desc:{pricePaise:-1,_id:1}, name:{name:1,_id:1} })[query.get('sort')] || { createdAt:-1, _id:-1 };

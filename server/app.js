@@ -12,6 +12,7 @@ import catalogRoutes from './routes/catalogRoutes.js';
 import contentRoutes from './routes/publicContentRoutes.js';
 import enquiryRoutes from './routes/enquiryRoutes.js';
 import requestRoutes from './routes/requestRoutes.js';
+import orderRoutes from './routes/orderRoutes.js';
 import paymentRoutes from './routes/paymentRoutes.js';
 import adminRoutes from './routes/adminRoutes.js';
 
@@ -31,6 +32,7 @@ app.use('/api',catalogRoutes);
 app.use('/api/content',contentRoutes);
 app.use('/api/enquiries',enquiryRoutes);
 app.use('/api/requests',requestRoutes);
+app.use('/api/orders',orderRoutes);
 app.use('/api/payments',paymentRoutes);
 app.use('/api/admin',adminRoutes);
 app.use('/api',notFound);

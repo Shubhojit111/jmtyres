@@ -9,7 +9,7 @@ import { business } from "@/lib/data/business";
 import { reviews } from "@/lib/data/reviews";
 
 const sectionClass =
-  "reviews-section section-inset [display:grid] [grid-template-columns:.68fr_2fr] [gap:20px] [height:260px] [margin-top:42px] max-[970px]:[grid-template-columns:repeat(2,minmax(0,1fr))] max-[970px]:[height:auto] max-[970px]:[gap:16px] max-[840px]:min-[721px]:[grid-template-columns:1fr] max-[840px]:min-[721px]:[gap:15px] max-[720px]:[grid-template-columns:1fr] max-[720px]:[height:auto] max-[720px]:[gap:14px] max-[720px]:[margin-top:36px] max-[1249px]:min-[971px]:[grid-template-columns:repeat(2,minmax(0,1fr))] max-[1249px]:min-[971px]:[height:auto] max-[1249px]:min-[971px]:[gap:18px] [margin-left:16px] [margin-right:16px] max-[720px]:[margin-left:9px] max-[720px]:[margin-right:9px]";
+  "reviews-section section-inset [display:grid] [grid-template-columns:.68fr_2fr] [gap:20px] [height:260px] [margin-top:42px] max-[970px]:[grid-template-columns:repeat(2,minmax(0,1fr))] max-[970px]:[height:auto] max-[970px]:[gap:16px] max-[840px]:min-[721px]:[grid-template-columns:1fr] max-[840px]:min-[721px]:[gap:15px] max-[720px]:[grid-template-columns:1fr] max-[720px]:[height:auto] max-[720px]:[gap:14px] max-[720px]:[margin-top:36px] max-[1249px]:min-[971px]:[grid-template-columns:repeat(2,minmax(0,1fr))] max-[1249px]:min-[971px]:[height:auto] max-[1249px]:min-[971px]:[gap:18px]";
 const introClass =
   "reviews-intro [display:flex] [flex-direction:column] [align-items:flex-start] [padding:0_0_4px_18px] [&_h2]:[margin:14px_0_0] [&_h2]:[font-size:34px] [&_h2]:[line-height:1.08] [&_h2]:[letter-spacing:-.077em] [&_h2]:[font-weight:800] [&>a]:[display:inline-flex] [&>a]:[align-items:center] [&>a]:[gap:5px] [&>a]:[margin-top:auto] [&>a]:[color:#3e5c40] [&>a]:[font-size:12px] [&>a]:[font-weight:800] max-[970px]:[grid-column:1/-1] max-[970px]:[min-height:104px] max-[970px]:[padding-left:7px] max-[970px]:[&_h2_br]:[display:none] max-[840px]:min-[721px]:[grid-column:1] max-[840px]:min-[721px]:[min-height:105px] max-[720px]:[min-height:155px] max-[720px]:[padding-left:8px] max-[720px]:[&_h2]:[font-size:31px] max-[720px]:[&_h2_br]:[display:none] max-[720px]:[&>a]:[margin-top:12px] max-[1249px]:min-[971px]:[grid-column:1/-1] max-[1249px]:min-[971px]:[min-height:115px] max-[1249px]:min-[971px]:[&_h2_br]:[display:none]";
 const cardClass =
@@ -42,8 +42,15 @@ function ReviewCard({ review }) {
   );
 }
 
-export default function Testimonials() {
+export default function Testimonials({ selectedIds, items } = {}) {
   const [playing, setPlaying] = useState(true);
+  const source = Array.isArray(items) && items.length ? items : reviews;
+  const visibleReviews = source.filter((review) => {
+    if (review.visible === false) return false;
+    if (Array.isArray(items) && items.length) return true;
+    return Array.isArray(selectedIds) ? selectedIds.includes(review.id) : true;
+  });
+  if (!visibleReviews.length) return null;
   return (
     <section className={sectionClass} id="reviews">
       <div className={introClass}>
@@ -84,7 +91,7 @@ export default function Testimonials() {
           className={`reviews-track flex h-full w-max ${playing ? "" : "is-paused"}`}
         >
           <div className="reviews-set flex h-full flex-none gap-5 pr-5">
-            {reviews.map((review) => (
+            {visibleReviews.map((review) => (
               <ReviewCard key={review.id} review={review} />
             ))}
           </div>
@@ -92,7 +99,7 @@ export default function Testimonials() {
             aria-hidden="true"
             className="reviews-set flex h-full flex-none gap-5 pr-5"
           >
-            {reviews.map((review) => (
+            {visibleReviews.map((review) => (
               <ReviewCard key={review.id} review={review} />
             ))}
           </div>

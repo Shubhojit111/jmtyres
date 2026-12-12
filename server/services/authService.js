@@ -1,5 +1,7 @@
 import bcrypt from 'bcryptjs';
+import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { getDb, objectId, withTransaction } from '../config/db.js';
+import { env } from '../config/env.js';
 import { ApiError, email, parse } from '../utils/validation.js';
 import { users, registrationSchema, loginSchema, profileSchema } from '../models/UserModel.js';
 import { sessions } from '../models/SessionModel.js';
@@ -52,6 +54,40 @@ export async function authenticate(input) {
   // Verify a fixed dummy hash for unknown accounts to avoid address timing leaks.
   const hash = user?.passwordHash || '$2a$12$C95kGE5dWbZjgIixYYRxhuh.9ct4cRvCLLyA.gP75.YWIOItxRRGe';
   if (!await bcrypt.compare(data.password,hash) || !user) throw new ApiError(401,'Email or password is incorrect.','INVALID_LOGIN');
+  return user;
+}
+const googleKeys = createRemoteJWKSet(new URL('https://www.googleapis.com/oauth2/v3/certs'));
+export async function authenticateGoogle(input) {
+  if (!env.googleClientId) throw new ApiError(503,'Google sign-in is not configured yet.','GOOGLE_NOT_CONFIGURED');
+  const credential = typeof input?.credential === 'string' ? input.credential : '';
+  if (!credential || credential.length > 10000) throw new ApiError(400,'A valid Google sign-in credential is required.','INVALID_GOOGLE_CREDENTIAL');
+  let claims;
+  try {
+    ({payload:claims}=await jwtVerify(credential,googleKeys,{issuer:['https://accounts.google.com','accounts.google.com'],audience:env.googleClientId}));
+  } catch {
+    throw new ApiError(401,'Google sign-in could not be verified. Please try again.','INVALID_GOOGLE_CREDENTIAL');
+  }
+  if (claims.email_verified !== true || typeof claims.sub !== 'string' || typeof claims.email !== 'string') {
+    throw new ApiError(401,'Use a Google account with a verified email address.','UNVERIFIED_GOOGLE_EMAIL');
+  }
+  const value=claims.email.trim().toLowerCase();
+  const parsed=email.safeParse(value);
+  if (!parsed.success) throw new ApiError(401,'Google did not provide a valid email address.','INVALID_GOOGLE_EMAIL');
+  const db=await getDb();
+  let user=await users(db).findOne({googleSub:claims.sub,accountStatus:'active'});
+  if (!user) {
+    user=await users(db).findOne({email:parsed.data});
+    if (user) {
+      if (user.googleSub && user.googleSub !== claims.sub) throw new ApiError(409,'This email is linked to a different Google account.','GOOGLE_ACCOUNT_CONFLICT');
+      await users(db).updateOne({_id:user._id},{$set:{googleSub:claims.sub,updatedAt:new Date()}});
+      user={...user,googleSub:claims.sub};
+    } else {
+      user={name:(typeof claims.name==='string' && claims.name.trim() ? claims.name.trim().slice(0,90) : parsed.data.split('@')[0]),email:parsed.data,phone:'',googleSub:claims.sub,role:'customer',accountStatus:'active',createdAt:new Date(),updatedAt:new Date()};
+      try {const result=await users(db).insertOne(user);user._id=result.insertedId;}
+      catch(error){if(error.code===11000)throw new ApiError(409,'An account already exists for this Google email. Try signing in again.','GOOGLE_ACCOUNT_CONFLICT');throw error;}
+    }
+  }
+  if (user.accountStatus !== 'active') throw new ApiError(403,'This account is not active.','ACCOUNT_DISABLED');
   return user;
 }
 export async function logout(req) {

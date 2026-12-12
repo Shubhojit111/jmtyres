@@ -51,9 +51,9 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusiness) }}
       />
-      <div className="mx-auto flex w-full max-w-[1600px] flex-col items-center px-4 sm:px-6 lg:px-10 py-3 sm:py-5">
+      <div className="mx-auto w-full max-w-[1440px] px-5 pt-5 sm:px-8 lg:px-10">
         <Hero content={content} />
-        <div className="w-full space-y-12 lg:space-y-16 mt-8 sm:mt-12">
+        <div className="mt-6 w-full space-y-10 sm:mt-[66px] lg:space-y-14">
           <LocalProof />
           <TyreFinder />
           <About />
@@ -65,7 +65,10 @@ export default async function HomePage() {
           <Confidence />
           <TyreCare />
           <ServicesGallery />
-          <Testimonials />
+          <Testimonials
+            items={content?.testimonials}
+            selectedIds={content?.testimonialIds}
+          />
           <PracticalGuide />
           <LocationPanel />
         </div>

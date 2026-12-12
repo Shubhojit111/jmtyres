@@ -1,5 +1,6 @@
 /* layout.js — HTML shell, SEO metadata, the persistent navigation, and the contact footer. */
 import MotionDirector from "@/components/ui/MotionDirector";
+import { StoreProvider } from "@/components/store/StoreProvider";
 import "./globals.css";
 import "@/styles/tailwind-residual.css";
 
@@ -27,8 +28,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en-IN">
       <body>
-        {children}
-        <MotionDirector />
+        <StoreProvider>
+          {children}
+          <MotionDirector />
+        </StoreProvider>
       </body>
     </html>
   );

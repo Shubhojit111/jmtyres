@@ -1,11 +1,55 @@
 "use client";
-import { useEffect, useState } from "react";
-import { ArrowUpRight, LockKeyhole, Mail, UserRound } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import {
+  ArrowRight,
+  Eye,
+  EyeOff,
+  LockKeyhole,
+  Mail,
+  Phone,
+  ShieldCheck,
+  UserRound,
+  X,
+} from "lucide-react";
 import AccountDashboard from "./AccountDashboard";
+
+const inputClass =
+  "block h-11 w-full rounded-xl border border-[#d5e2d4] bg-white pl-10 pr-3 text-[13px] text-[#152b1c] outline-none transition placeholder:text-[#8a9a8d] focus:border-[#3f7d55] focus:ring-4 focus:ring-[#3f7d55]/12";
+
+const iconClass =
+  "pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[#7d9182]";
+
+function AuthFrame({ children }) {
+  return (
+    <div className="relative flex min-h-[calc(100vh-80px)] w-full items-center justify-center overflow-hidden bg-[#eef3ec] px-4 py-10 max-[720px]:min-h-[calc(100vh-66px)] max-[720px]:py-7">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 [background:radial-gradient(60%_55%_at_50%_0%,rgba(23,61,40,.13),transparent_70%)]"
+      />
+      <div className="relative w-full max-w-[430px]">{children}</div>
+    </div>
+  );
+}
+
+function AuthCard({ children }) {
+  return (
+    <div className="relative rounded-[24px] border border-[#e0e9de] bg-white p-6 shadow-[0_30px_80px_-32px_rgba(17,45,29,.5)] sm:p-8">
+      <a
+        aria-label="Close and return to the homepage"
+        className="absolute right-4 top-4 grid h-8 w-8 place-items-center rounded-full text-[#6b7d70] transition hover:bg-[#eef3ec] hover:text-[#153c28]"
+        href="/"
+      >
+        <X aria-hidden="true" size={17} />
+      </a>
+      {children}
+    </div>
+  );
+}
 
 export default function AuthPage({ admin = false, initialMode = "login" }) {
   const [user, setUser] = useState(undefined);
   const [mode, setMode] = useState(initialMode);
+  const [showPassword, setShowPassword] = useState(false);
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -16,6 +60,9 @@ export default function AuthPage({ admin = false, initialMode = "login" }) {
   const [busy, setBusy] = useState(false);
   const [resetToken, setResetToken] = useState("");
   const [next, setNext] = useState("");
+  const googleButton = useRef(null);
+  const googleHandler = useRef(null);
+
   useEffect(() => {
     const search = new URLSearchParams(window.location.search);
     const token = search.get("reset") || "";
@@ -40,7 +87,98 @@ export default function AuthPage({ admin = false, initialMode = "login" }) {
       .then((data) => setUser(data.user))
       .catch(() => setUser(null));
   }, []);
+
+  googleHandler.current = async (credential) => {
+    setBusy(true);
+    setMessage("");
+    try {
+      const response = await fetch("/api/auth/google", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ credential }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw Error(data.error || "Google sign-in failed.");
+      if (admin && data.user.role !== "admin") {
+        await fetch("/api/auth/logout", { method: "POST" });
+        setMessage("This account is not an admin account.");
+        return;
+      }
+      setUser(data.user);
+      window.dispatchEvent(new Event("jm-auth-changed"));
+      const isAdmin = data.user.role === "admin";
+      const destination = isAdmin
+        ? next && next.startsWith("/admin")
+          ? next
+          : "/admin"
+        : next && !next.startsWith("/admin")
+          ? next
+          : "/";
+      window.location.assign(destination);
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  useEffect(() => {
+    const clientId = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
+    if (!clientId || !googleButton.current || !["login", "register"].includes(mode))
+      return;
+    let active = true;
+    const render = () => {
+      if (!active || !window.google?.accounts?.id || !googleButton.current)
+        return;
+      window.google.accounts.id.initialize({
+        client_id: clientId,
+        callback: (response) => googleHandler.current?.(response.credential),
+      });
+      window.google.accounts.id.renderButton(googleButton.current, {
+        type: "standard",
+        theme: "outline",
+        size: "large",
+        text: mode === "register" ? "signup_with" : "signin_with",
+        shape: "pill",
+        width: 320,
+      });
+    };
+    if (window.google?.accounts?.id) render();
+    else {
+      let script = document.querySelector(
+        'script[src="https://accounts.google.com/gsi/client"]',
+      );
+      if (!script) {
+        script = document.createElement("script");
+        script.src = "https://accounts.google.com/gsi/client";
+        script.async = true;
+        script.defer = true;
+        document.head.appendChild(script);
+      }
+      script.addEventListener("load", render, { once: true });
+    }
+    return () => {
+      active = false;
+      if (googleButton.current) googleButton.current.replaceChildren();
+    };
+  }, [admin, mode]);
+
   const change = (key, value) => setForm((prev) => ({ ...prev, [key]: value }));
+
+  function switchMode(nextMode) {
+    setMode(nextMode);
+    setMessage("");
+  }
+
+  function backToLogin() {
+    setMode("login");
+    setResetToken("");
+    setMessage("");
+    setForm((prev) => ({ ...prev, password: "" }));
+    if (typeof window !== "undefined")
+      window.history.replaceState({}, "", window.location.pathname);
+  }
+
   async function submit(event) {
     event.preventDefault();
     setBusy(true);
@@ -86,196 +224,350 @@ export default function AuthPage({ admin = false, initialMode = "login" }) {
         setMessage("This account is not an admin account.");
         return;
       }
-      setUser(data.user);
-      if (next && !admin) {
-        window.location.assign(next);
-        return;
-      }
-      if (admin) {
-        window.location.assign(
-          next && next.startsWith("/admin") ? next : "/admin",
-        );
-        return;
-      }
+      window.dispatchEvent(new Event("jm-auth-changed"));
+      const isAdmin = data.user.role === "admin";
+      const destination = isAdmin
+        ? next && next.startsWith("/admin")
+          ? next
+          : "/admin"
+        : next && !next.startsWith("/admin")
+          ? next
+          : "/";
+      window.location.assign(destination);
+      return;
     } catch (e) {
       setMessage(e.message);
     } finally {
       setBusy(false);
     }
   }
+
   if (user === undefined)
     return (
-      <div className="mx-4 my-12 rounded-2xl bg-[#eff4ee] p-10 text-[13px] sm:mx-8">
-        Checking your account…
+      <AuthFrame>
+        <AuthCard>
+          <div className="py-6 text-center">
+            <span className="mx-auto block h-8 w-8 animate-spin rounded-full border-2 border-[#d5e2d4] border-t-[#2f6b45]" />
+            <p className="mt-4 text-[13px] font-semibold text-[#516554]">
+              Checking your account…
+            </p>
+          </div>
+        </AuthCard>
+      </AuthFrame>
+    );
+
+  if (user?.role === "customer" && !admin && mode !== "reset")
+    return (
+      <div className="mx-auto w-full max-w-[1440px] px-5 py-4 pb-12 sm:px-8 sm:py-6 lg:px-10">
+        <AccountDashboard user={user} onLogout={() => setUser(null)} />
       </div>
     );
-  if (user?.role === "customer" && !admin && mode !== "reset")
-    return <AccountDashboard user={user} onLogout={() => setUser(null)} />;
-  if (user?.role === "admin" && admin && mode !== "reset") {
+
+  if (user?.role === "customer" && admin && mode !== "reset")
+    return (
+      <AuthFrame>
+        <AuthCard>
+          <span className="inline-flex rounded-full bg-[#e0ebe0] px-3 py-1 text-[10px] font-extrabold uppercase text-[#2d6541]">
+            Owner workspace
+          </span>
+          <h1 className="mt-4 text-[24px] font-extrabold leading-tight tracking-[-.04em] text-[#112418]">
+            Customer account active.
+          </h1>
+          <p className="mt-2 text-[13px] leading-relaxed text-[#516554]">
+            You are signed in as <strong>{user.email}</strong> (customer).
+            Accessing the owner workspace requires an administrator account.
+          </p>
+          <div className="mt-6 flex flex-col gap-2 sm:flex-row">
+            <button
+              className="inline-flex min-h-[41px] items-center justify-center rounded-full bg-[#153c28] px-5 text-[12px] font-extrabold text-white transition hover:bg-[#1d5136]"
+              onClick={async () => {
+                await fetch("/api/auth/logout", { method: "POST" });
+                setUser(null);
+              }}
+              type="button"
+            >
+              Sign out &amp; switch account
+            </button>
+            <a
+              className="inline-flex min-h-[41px] items-center justify-center rounded-full border border-[#cbdfcd] bg-white px-5 text-[12px] font-extrabold text-[#153c28] transition hover:bg-[#f3f8f2]"
+              href="/"
+            >
+              Go to homepage
+            </a>
+          </div>
+        </AuthCard>
+      </AuthFrame>
+    );
+
+  if (user?.role === "admin" && mode !== "reset") {
     if (typeof window !== "undefined")
       setTimeout(() => window.location.assign("/admin"), 0);
-    return <p className="mx-4 my-12 text-sm">Opening admin panel…</p>;
+    return (
+      <AuthFrame>
+        <AuthCard>
+          <p className="py-6 text-center text-[13px] font-semibold text-[#516554]">
+            Opening admin panel…
+          </p>
+        </AuthCard>
+      </AuthFrame>
+    );
   }
+
+  const isRegister = mode === "register";
+  const isForgot = mode === "forgot";
+  const isReset = mode === "reset";
+  const showTabs = !admin && !isForgot && !isReset;
+
+  const heading = isReset
+    ? "Set a new password"
+    : isForgot
+      ? "Reset your password"
+      : isRegister
+        ? "Create your account"
+        : admin
+          ? "Owner sign in"
+          : "Welcome back";
+
+  const subheading = isReset
+    ? "Choose a strong password for your account."
+    : isForgot
+      ? "Enter the email on your account and we will send reset instructions."
+      : isRegister
+        ? "Save your details once, then track orders and requests."
+        : admin
+          ? "Sign in to manage products, orders and customers."
+          : "Sign in to check out faster and follow your orders.";
+
+  const submitLabel = isReset
+    ? "Set new password"
+    : isForgot
+      ? "Request reset"
+      : isRegister
+        ? "Create account"
+        : "Sign in";
+
   return (
-    <div className="mx-4 mb-12 mt-6 grid overflow-hidden rounded-[22px] bg-[#eff4ee] sm:mx-8 lg:grid-cols-2">
-      <div className="flex min-h-[340px] flex-col justify-end bg-[#153c28] p-8 text-white sm:p-12">
-        <span className="mb-auto inline-flex w-fit items-center gap-2 rounded-full border border-white/40 px-3 py-1 text-[11px] font-extrabold">
-          <LockKeyhole aria-hidden="true" size={14} />{" "}
-          {admin ? "OWNER ACCESS" : "YOUR ACCOUNT"}
-        </span>
-        <h1 className="text-[40px] font-extrabold leading-[1.05] tracking-[-.075em] sm:text-[53px]">
-          {admin ? "Manage your shop." : "Your tyres, your requests."}
+    <AuthFrame>
+      <AuthCard>
+        <div className="flex items-center gap-2 pr-10 text-[10px] font-extrabold uppercase tracking-[.14em] text-[#2f6b45]">
+          <ShieldCheck aria-hidden="true" size={14} />
+          {admin ? "Owner access" : "J.M. Tyres account"}
+        </div>
+
+        <h1 className="mt-3 text-[26px] font-extrabold leading-tight tracking-[-.04em] text-[#112418] sm:text-[29px]">
+          {heading}
         </h1>
-        <p className="mt-4 max-w-[460px] text-[13px] leading-relaxed text-[#d5e9d7]">
-          {admin
-            ? "Products, stock, customer requests, enquiries and demo payments in one protected workspace."
-            : "Browse openly. Sign in only when you want to request a tyre and track the owner’s decision."}
+        <p className="mt-2 text-[12.5px] leading-relaxed text-[#5b6f60]">
+          {subheading}
         </p>
-        <a
-          className="mt-8 inline-flex items-center gap-2 text-[12px] font-extrabold underline"
-          href="/catalogue"
-        >
-          Browse tyre catalogue <ArrowUpRight aria-hidden="true" size={15} />
-        </a>
-      </div>
-      <div className="p-7 sm:p-12">
-        <span className="rounded-full bg-[#e0ebe0] px-3 py-1 text-[10px] font-extrabold uppercase text-[#2d6541]">
-          {mode === "login"
-            ? "Welcome back"
-            : mode === "register"
-              ? "Create an account"
-              : mode === "forgot"
-                ? "Account recovery"
-                : "Choose a new password"}
-        </span>
-        <h2 className="mt-5 text-[31px] font-extrabold tracking-[-.07em]">
-          {mode === "login"
-            ? "Sign in"
-            : mode === "register"
-              ? "Register"
-              : mode === "forgot"
-                ? "Forgot password?"
-                : "Reset password"}
-        </h2>
-        <form className="mt-6 space-y-4" onSubmit={submit}>
-          {mode === "register" && (
-            <label className="block text-[12px] font-bold">
-              Full name{" "}
-              <input
-                autoComplete="name"
-                className="mt-1.5 block h-12 w-full rounded-xl border border-[#d5e2d4] bg-white px-4 text-[13px]"
-                onChange={(e) => change("name", e.target.value)}
-                required
-                value={form.name}
-              />
+
+        {showTabs && (
+          <div
+            aria-label="Account action"
+            className="mt-5 grid grid-cols-2 gap-1 rounded-full bg-[#eef3ec] p-1"
+            role="tablist"
+          >
+            <button
+              aria-selected={mode === "login"}
+              className={`min-h-[36px] rounded-full text-[12px] font-extrabold transition ${
+                mode === "login"
+                  ? "bg-white text-[#153c28] shadow-[0_2px_8px_rgba(17,45,29,.12)]"
+                  : "text-[#5b6f60] hover:text-[#153c28]"
+              }`}
+              onClick={() => switchMode("login")}
+              role="tab"
+              type="button"
+            >
+              Sign in
+            </button>
+            <button
+              aria-selected={mode === "register"}
+              className={`min-h-[36px] rounded-full text-[12px] font-extrabold transition ${
+                mode === "register"
+                  ? "bg-white text-[#153c28] shadow-[0_2px_8px_rgba(17,45,29,.12)]"
+                  : "text-[#5b6f60] hover:text-[#153c28]"
+              }`}
+              onClick={() => switchMode("register")}
+              role="tab"
+              type="button"
+            >
+              Create account
+            </button>
+          </div>
+        )}
+
+        <form className="mt-5 space-y-3.5" onSubmit={submit}>
+          {isRegister && (
+            <label className="block text-[11px] font-bold text-[#22402d]">
+              Full name
+              <div className="relative mt-1.5">
+                <UserRound aria-hidden="true" className={iconClass} size={16} />
+                <input
+                  autoComplete="name"
+                  className={inputClass}
+                  onChange={(e) => change("name", e.target.value)}
+                  placeholder="e.g. Arun Kumar"
+                  required
+                  value={form.name}
+                />
+              </div>
             </label>
           )}
-          {mode !== "reset" && (
-            <label className="block text-[12px] font-bold">
-              Email address{" "}
-              <input
-                autoComplete="email"
-                className="mt-1.5 block h-12 w-full rounded-xl border border-[#d5e2d4] bg-white px-4 text-[13px]"
-                onChange={(e) => change("email", e.target.value)}
-                required
-                type="email"
-                value={form.email}
-              />
+
+          {!isReset && (
+            <label className="block text-[11px] font-bold text-[#22402d]">
+              Email address
+              <div className="relative mt-1.5">
+                <Mail aria-hidden="true" className={iconClass} size={16} />
+                <input
+                  autoComplete="email"
+                  className={inputClass}
+                  onChange={(e) => change("email", e.target.value)}
+                  placeholder="you@example.com"
+                  required
+                  type="email"
+                  value={form.email}
+                />
+              </div>
             </label>
           )}
-          {mode === "register" && (
-            <label className="block text-[12px] font-bold">
-              Phone number{" "}
-              <input
-                autoComplete="tel"
-                className="mt-1.5 block h-12 w-full rounded-xl border border-[#d5e2d4] bg-white px-4 text-[13px]"
-                onChange={(e) => change("phone", e.target.value)}
-                required
-                type="tel"
-                value={form.phone}
-              />
+
+          {isRegister && (
+            <label className="block text-[11px] font-bold text-[#22402d]">
+              Phone number
+              <div className="relative mt-1.5">
+                <Phone aria-hidden="true" className={iconClass} size={16} />
+                <input
+                  autoComplete="tel"
+                  className={inputClass}
+                  onChange={(e) => change("phone", e.target.value)}
+                  placeholder="10-digit mobile number"
+                  required
+                  type="tel"
+                  value={form.phone}
+                />
+              </div>
             </label>
           )}
-          {mode !== "forgot" && (
-            <label className="block text-[12px] font-bold">
-              {mode === "reset" ? "New password" : "Password"}{" "}
-              <input
-                autoComplete={
-                  mode === "login" ? "current-password" : "new-password"
-                }
-                className="mt-1.5 block h-12 w-full rounded-xl border border-[#d5e2d4] bg-white px-4 text-[13px]"
-                minLength={mode === "login" ? 1 : 12}
-                onChange={(e) => change("password", e.target.value)}
-                required
-                type="password"
-                value={form.password}
-              />
-              {mode !== "login" && (
-                <small className="mt-1 block text-[#607565]">
+
+          {!isForgot && (
+            <label className="block text-[11px] font-bold text-[#22402d]">
+              {isReset ? "New password" : "Password"}
+              <div className="relative mt-1.5">
+                <LockKeyhole aria-hidden="true" className={iconClass} size={16} />
+                <input
+                  autoComplete={mode === "login" ? "current-password" : "new-password"}
+                  className={`${inputClass} pr-11`}
+                  minLength={mode === "login" ? 1 : 12}
+                  onChange={(e) => change("password", e.target.value)}
+                  placeholder={
+                    mode === "login"
+                      ? "Enter your password"
+                      : "At least 12 characters"
+                  }
+                  required
+                  type={showPassword ? "text" : "password"}
+                  value={form.password}
+                />
+                <button
+                  aria-label={showPassword ? "Hide password" : "Show password"}
+                  className="absolute right-2.5 top-1/2 grid h-8 w-8 -translate-y-1/2 place-items-center rounded-full text-[#607565] transition hover:bg-[#eef4ed] hover:text-[#153c28]"
+                  onClick={() => setShowPassword((v) => !v)}
+                  type="button"
+                >
+                  {showPassword ? <EyeOff size={17} /> : <Eye size={17} />}
+                </button>
+              </div>
+              {!isReset && mode !== "login" && (
+                <small className="mt-1 block text-[10.5px] font-medium text-[#607565]">
                   At least 12 characters, up to 72 UTF-8 bytes.
                 </small>
               )}
             </label>
           )}
+
           {message && (
             <p
               aria-live="polite"
-              className="rounded-lg bg-[#e4eee2] p-3 text-[12px] text-[#285135]"
+              className="rounded-lg bg-[#e4eee2] p-3 text-[12px] leading-relaxed text-[#285135]"
               role="status"
             >
               {message}
             </p>
           )}
+
           <button
-            className="flex min-h-[47px] w-full items-center justify-center gap-2 rounded-full bg-[#153c28] px-5 text-[13px] font-extrabold text-white disabled:opacity-60"
+            className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-[#153c28] px-5 text-[12.5px] font-extrabold text-white shadow-[0_12px_26px_-14px_rgba(21,60,40,.9)] transition hover:bg-[#1d5136] disabled:cursor-not-allowed disabled:opacity-60"
             disabled={busy}
             type="submit"
           >
-            {busy
-              ? "Working…"
-              : mode === "login"
-                ? "Sign in"
-                : mode === "register"
-                  ? "Create account"
-                  : mode === "forgot"
-                    ? "Request reset"
-                    : "Set new password"}{" "}
-            <ArrowUpRight aria-hidden="true" size={16} />
+            {busy ? "Working…" : submitLabel}
+            <ArrowRight aria-hidden="true" size={15} />
           </button>
         </form>
-        <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-[12px] font-bold text-[#2c6740]">
-          {mode === "forgot" || mode === "reset" ? (
-            <a href="/login">Back to sign in</a>
-          ) : mode === "register" ? (
-            <a href="/login">Already have an account? Sign in</a>
+
+        {(mode === "login" || mode === "register") && !admin && (
+          <div className="mt-4">
+            <div className="mb-3 flex items-center gap-3 text-[9.5px] font-bold uppercase tracking-wide text-[#718174]">
+              <span className="h-px flex-1 bg-[#d5e2d4]" />
+              or continue with Google
+              <span className="h-px flex-1 bg-[#d5e2d4]" />
+            </div>
+            {process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID ? (
+              <div className="min-h-[40px]" ref={googleButton} />
+            ) : (
+              <p className="text-[11px] text-[#657b68]">
+                Google sign-in is not configured yet.
+              </p>
+            )}
+          </div>
+        )}
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[11.5px] font-bold text-[#2c6740]">
+          {isForgot || isReset ? (
+            <button
+              className="underline-offset-4 hover:underline"
+              onClick={backToLogin}
+              type="button"
+            >
+              Back to sign in
+            </button>
           ) : (
-            <>
-              <button
-                onClick={() => {
-                  setMode("forgot");
-                  setMessage("");
-                }}
-                type="button"
-              >
-                Forgot password?
-              </button>
-              {!admin && <a href="/register">New here? Register</a>}
-            </>
+            <button
+              className="underline-offset-4 hover:underline"
+              onClick={() => switchMode("forgot")}
+              type="button"
+            >
+              Forgot password?
+            </button>
+          )}
+          {!admin && !isForgot && !isReset && (
+            <a className="underline-offset-4 hover:underline" href="/find-tyres">
+              Browse tyres
+            </a>
           )}
         </div>
-        {mode === "forgot" && (
-          <p className="mt-4 text-[11px] leading-relaxed text-[#5f7465]">
+
+        {isForgot && (
+          <p className="mt-4 text-[10.5px] leading-relaxed text-[#5f7465]">
             Without SMTP, reset instructions are recorded in the protected admin
             demo outbox rather than emailed. A phone number alone cannot deliver
             email.
           </p>
         )}
-        <p className="mt-9 flex items-center gap-2 text-[11px] text-[#657b68]">
-          <Mail size={14} aria-hidden="true" />
-          <UserRound size={14} aria-hidden="true" /> Your session uses an
-          HTTP-only cookie. Purchases require owner approval.
+
+        <p className="mt-5 flex items-start gap-2 border-t border-[#edf1ec] pt-4 text-[10.5px] leading-relaxed text-[#6b7d70]">
+          <LockKeyhole
+            aria-hidden="true"
+            className="mt-0.5 shrink-0"
+            size={13}
+          />
+          Your session uses an HTTP-only cookie.{" "}
+          {admin
+            ? "Owner tools are restricted to administrator accounts."
+            : "You can browse without signing in."}
         </p>
-      </div>
-    </div>
+      </AuthCard>
+    </AuthFrame>
   );
 }

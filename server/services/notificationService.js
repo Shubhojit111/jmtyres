@@ -45,6 +45,26 @@ export async function notifyRequestStatus(request, customer, event) {
   };
   return notify({ key:`request:${request.requestId}:${event}`, recipient:customer.email, subject:`Request ${event}`, message:messages[event] || `Your request status changed: ${event}.`, link:`${site()}/account` });
 }
+export async function notifyOrderPlaced(order, customer) {
+  const items = (order.items || []).map(item => `${item.name} × ${item.quantity}`).join('\n');
+  const url = `${site()}/admin/orders?order=${encodeURIComponent(order.orderId)}`;
+  const description = `${order.orderId}\n${order.address.name} · ${order.address.phone}\n${items}\nTotal ₹${(order.totalPaise / 100).toLocaleString('en-IN')}\nPayment: ${order.paymentMethod.toUpperCase()} · ${order.paymentStatus}\n${url}`;
+  return Promise.all([
+    notify({ key: `order:${order.orderId}:owner`, recipient: ownerEmail(), subject: `New order ${order.orderId}`, message: description, link: url }),
+    notify({ key: `order:${order.orderId}:customer`, recipient: customer.email, subject: 'Order received', message: `Thanks ${customer.name}. Your order ${order.orderId} has been saved.\n\n${items}\nTotal ₹${(order.totalPaise / 100).toLocaleString('en-IN')}\n\nTrack it in your account.`, link: `${site()}/account` }),
+  ]);
+}
+export async function notifyOrderStatus(order, customer, event) {
+  const messages = {
+    paid: `Payment for order ${order.orderId} was recorded successfully.`,
+    confirmed: `Order ${order.orderId} has been confirmed by the shop.`,
+    packed: `Order ${order.orderId} is packed and ready for dispatch.`,
+    shipped: `Order ${order.orderId} is on its way.`,
+    delivered: `Order ${order.orderId} was delivered. Thank you for choosing J.M. Tyres.`,
+    cancelled: `Order ${order.orderId} was cancelled. Any reserved stock has been released.`,
+  };
+  return notify({ key: `order:${order.orderId}:${event}`, recipient: customer.email, subject: `Order ${event}`, message: messages[event] || `Order ${order.orderId} status changed: ${event}.`, link: `${site()}/account` });
+}
 export async function notifyLowStock(product, remaining) {
   const link = `${site()}/admin/products?product=${encodeURIComponent(product.sku)}`;
   return notify({ key:`low-stock:${product._id}:${product.lowStockCycle || 0}`, recipient:ownerEmail(), subject:`Low stock · ${product.name}`, message:`${product.name}\nSKU: ${product.sku}\nRemaining: ${remaining}\n${link}`, link });

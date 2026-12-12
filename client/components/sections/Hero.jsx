@@ -33,7 +33,7 @@ export default function Hero({ content }) {
   return (
     <section
       aria-label="J.M. Tyre Services introduction"
-      className="hero-section relative w-full h-[624px] overflow-hidden rounded-[22px] bg-[#26352a] text-white isolate max-[720px]:h-[590px] max-[720px]:rounded-[15px]"
+      className="hero-section relative isolate flex h-[624px] w-full flex-col items-center overflow-hidden rounded-[22px] bg-[#26352a] text-white max-[720px]:h-[560px] max-[720px]:rounded-[15px]"
       id="hero"
     >
       <img

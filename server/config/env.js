@@ -12,6 +12,7 @@ export const env = Object.freeze({
   mongoUri: process.env.MONGODB_URI || (production ? '' : 'mongodb://127.0.0.1:27017/jmtyres'),
   mongoDb: process.env.MONGODB_DB || 'jmtyres',
   authSecret: process.env.AUTH_SECRET || (production ? '' : globalThis.__jmDevSecret),
+  googleClientId: process.env.GOOGLE_CLIENT_ID || '',
   frontendOrigin: process.env.FRONTEND_ORIGIN || '',
   trustedOrigins: (process.env.TRUSTED_ORIGINS || '').split(',').map(x => x.trim()).filter(Boolean),
   siteUrl: process.env.SITE_URL || '',

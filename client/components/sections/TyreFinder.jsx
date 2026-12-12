@@ -149,10 +149,10 @@ export default function TyreFinder({ dedicated = false }) {
   return (
     <section
       aria-labelledby="finder-heading"
-      className={`finder-section section-inset [display:grid] [grid-template-columns:minmax(0,.83fr)_minmax(0,1fr)] [align-items:stretch] [gap:clamp(22px,3vw,48px)] [margin-top:24px] [padding:clamp(26px,3.5vw,52px)] [border-radius:22px] [background:#eff4ee] max-[970px]:[grid-template-columns:1fr] max-[970px]:[gap:28px] max-[720px]:[display:flex] max-[720px]:[flex-direction:column] max-[720px]:[gap:21px] max-[720px]:[margin-top:16px] max-[720px]:[padding:20px_14px] max-[720px]:[border-radius:17px] [margin-left:16px] [margin-right:16px] max-[720px]:[margin-left:9px] max-[720px]:[margin-right:9px] ${dedicated ? "finder-dedicated" : ""}`}
+      className={`finder-section section-inset [display:grid] [grid-template-columns:minmax(0,.83fr)_minmax(0,1fr)] [align-items:stretch] [gap:clamp(22px,3vw,48px)] [margin-top:24px] [padding:clamp(26px,3.5vw,52px)] [border-radius:22px] [background:#eff4ee] max-[970px]:[grid-template-columns:1fr] max-[970px]:[gap:28px] max-[720px]:[display:flex] max-[720px]:[flex-direction:column] max-[720px]:[gap:21px] max-[720px]:[margin-top:16px] max-[720px]:[padding:20px_14px] max-[720px]:[border-radius:17px] ${dedicated ? "finder-dedicated" : ""}`}
       id="find-tyres"
     >
-      <div className="finder-story [display:flex] [flex-direction:column] [align-items:flex-start] [min-width:0] [padding:8px_0_1px] [&_h2]:[margin:25px_0_0] [&_h2]:[font-size:clamp(39px,4.2vw,66px)] [&_h2]:[line-height:1.01] [&_h2]:[letter-spacing:-.081em] [&_h2]:[font-weight:800] [&_h2_em]:[color:#386746] [&_h2_em]:[font-style:normal] [&>p]:[max-width:485px] [&>p]:[margin:19px_0_25px] [&>p]:[color:#394d3f] [&>p]:[font-size:15px] [&>p]:[line-height:1.55] [&>p]:[font-weight:570] max-[970px]:[&>p]:[max-width:700px] max-[720px]:[padding:3px_2px_0] max-[720px]:[&_h2]:[margin-top:15px] max-[720px]:[&_h2]:[font-size:clamp(33px,9vw,45px)] max-[720px]:[&>p]:[margin:13px_0_0] max-[720px]:[&>p]:[font-size:12.5px]">
+      <div className="finder-story [display:flex] [flex-direction:column] [align-items:flex-start] [min-width:0] [padding:8px_0_1px] [&_h2]:[margin:25px_0_0] [&_h2]:[font-size:clamp(36px,3.8vw,56px)] [&_h2]:[line-height:1.06] [&_h2]:[letter-spacing:-.035em] [&_h2]:[font-weight:800] [&_h2_em]:[color:#386746] [&_h2_em]:[font-style:normal] [&>p]:[max-width:485px] [&>p]:[margin:19px_0_25px] [&>p]:[color:#394d3f] [&>p]:[font-size:15px] [&>p]:[line-height:1.55] [&>p]:[font-weight:570] max-[970px]:[&>p]:[max-width:700px] max-[720px]:[padding:3px_2px_0] max-[720px]:[&_h2]:[margin-top:15px] max-[720px]:[&_h2]:[font-size:clamp(31px,8.5vw,42px)] max-[720px]:[&>p]:[margin:13px_0_0] max-[720px]:[&>p]:[font-size:12.5px]">
         <SectionTag>Find tyres</SectionTag>
         <h2 id="finder-heading">
           The right tyre
@@ -193,7 +193,7 @@ export default function TyreFinder({ dedicated = false }) {
           </a>
         )}
       </div>
-      <div className="finder-panel [min-width:0] [padding:clamp(22px,2.6vw,37px)] [border:1px_solid_#e0e8de] [border-radius:19px] [background:#fff] [box-shadow:0_18px_46px_rgba(23,57,31,.055)] [&_h3]:[margin:24px_0_0] [&_h3]:[font-size:clamp(28px,2.6vw,38px)] [&_h3]:[line-height:1.04] [&_h3]:[letter-spacing:-.075em] [&_h3]:[font-weight:800] max-[720px]:[padding:20px_16px] max-[720px]:[border-radius:14px] max-[720px]:[&_h3]:[margin-top:17px] max-[720px]:[&_h3]:[font-size:29px]">
+      <div className="finder-panel [min-width:0] [padding:clamp(22px,2.6vw,37px)] [border:1px_solid_#e0e8de] [border-radius:19px] [background:#fff] [box-shadow:0_18px_46px_rgba(23,57,31,.055)] [&_h3]:[margin:24px_0_0] [&_h3]:[font-size:clamp(26px,2.4vw,35px)] [&_h3]:[line-height:1.08] [&_h3]:[letter-spacing:-.035em] [&_h3]:[font-weight:800] max-[720px]:[padding:20px_16px] max-[720px]:[border-radius:14px] max-[720px]:[&_h3]:[margin-top:17px] max-[720px]:[&_h3]:[font-size:27px]">
         <div className="finder-panel-head [display:flex] [justify-content:space-between] [flex-wrap:wrap] [gap:6px] [color:#4c7055] [font-size:9px] [letter-spacing:.12em] [font-weight:800] max-[720px]:[font-size:8px] max-[390px]:[&>span:last-child]:[display:none]">
           <span>01 / A BETTER START</span>
           <span>J.M. TYRE SERVICES · MULUND WEST</span>

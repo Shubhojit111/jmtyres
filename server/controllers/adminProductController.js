@@ -4,8 +4,9 @@ import { purchaseRequests } from '../models/PurchaseRequestModel.js';
 import { auditLogs } from '../models/AuditLogModel.js';
 import { publicProduct, getProduct, formatSize } from '../services/catalogService.js';
 import { updateStock } from '../services/commerceService.js';
-import { ApiError, escapeRegex, parse, safeInt } from '../utils/validation.js';
+import { ApiError, escapeRegex, parse, safeInt, slugify } from '../utils/validation.js';
 import { searchParams, send } from '../utils/http.js';
+import * as XLSX from 'xlsx';
 
 export async function list(req,res) {
   const q=searchParams(req);
@@ -44,6 +45,129 @@ export async function update(req,res) {
   await auditLogs(db).insertOne({type:'edit_product',actorId:req.actor._id,productId:id,createdAt:new Date()});
   send(res,{product:await getProduct(req.params.id,true)});
 }
+const BULK_ALIASES = {
+  name: ['name', 'productname', 'product', 'title', 'tyrename'],
+  sku: ['sku', 'productcode', 'code', 'skucode'],
+  brand: ['brand', 'make', 'manufacturer'],
+  category: ['category', 'type', 'vehicletype'],
+  description: ['description', 'desc', 'details'],
+  price: ['price', 'priceinr', 'sellingprice', 'amount', 'mrp', 'rate'],
+  stock: ['stock', 'stockqty', 'quantity', 'qty', 'available'],
+  width: ['width', 'widthmm', 'sectionwidth'],
+  aspectRatio: ['aspectratio', 'profile', 'ratio'],
+  rimDiameter: ['rimdiameter', 'rim', 'rimsize', 'diameter'],
+  loadIndex: ['loadindex', 'load', 'li'],
+  speedRating: ['speedrating', 'speed', 'sr'],
+  tyreType: ['tyretype', 'tyretype', 'construction', 'tubeless'],
+  imageUrl: ['imageurl', 'image', 'photo', 'picture', 'img'],
+  active: ['active', 'published', 'status'],
+  featured: ['featured', 'homepage'],
+  isDemo: ['isdemo', 'demo', 'sample'],
+};
+const cleanKey = value => String(value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+const pick = (row, key) => {
+  const aliases = BULK_ALIASES[key] || [key];
+  for (const [rawKey, value] of Object.entries(row)) {
+    if (aliases.includes(cleanKey(rawKey))) return value;
+  }
+  return '';
+};
+const boolValue = (value, fallback = false) => {
+  if (value === '' || value === null || value === undefined) return fallback;
+  return ['true', '1', 'yes', 'y', 'active', 'published', 'show'].includes(String(value).trim().toLowerCase());
+};
+const numberValue = value => Number(String(value ?? '').replace(/[^0-9.]/g, ''));
+const integerValue = value => Math.round(numberValue(value));
+
+export async function bulkUpload(req, res) {
+  const file = req.imageFile;
+  if (!file || typeof file.arrayBuffer !== 'function') throw new ApiError(400, 'Choose an Excel (.xlsx/.xls) or CSV file.');
+  if (file.size > 6 * 1024 * 1024) throw new ApiError(413, 'The spreadsheet must be 6 MB or smaller.');
+  if (!/\.(xlsx|xls|csv)$/i.test(file.name || '')) throw new ApiError(400, 'Use an .xlsx, .xls or .csv file.');
+  let rows;
+  try {
+    const workbook = XLSX.read(Buffer.from(await file.arrayBuffer()), { type: 'buffer' });
+    const sheet = workbook.Sheets[workbook.SheetNames[0]];
+    if (!sheet) throw Error('The workbook has no sheets.');
+    rows = XLSX.utils.sheet_to_json(sheet, { defval: '', raw: false });
+  } catch (error) {
+    throw new ApiError(400, `Could not read the spreadsheet: ${String(error.message || error).slice(0, 160)}`);
+  }
+  if (!rows.length) throw new ApiError(400, 'The first sheet has no data rows.');
+  if (rows.length > 1000) throw new ApiError(400, 'Import at most 1,000 rows at a time.');
+  const db = await getDb();
+  const timestamp = new Date();
+  const existingSkus = new Set((await products(db).find({}, { projection: { sku: 1 } }).toArray()).map(item => item.sku));
+  const existingSlugs = new Set((await products(db).find({}, { projection: { slug: 1 } }).toArray()).map(item => item.slug));
+  const errors = [];
+  let inserted = 0;
+  let skipped = 0;
+  for (let index = 0; index < rows.length; index += 1) {
+    const rowNumber = index + 2;
+    const row = rows[index];
+    try {
+      const name = String(pick(row, 'name')).trim().slice(0, 120);
+      const brand = String(pick(row, 'brand')).trim().slice(0, 60);
+      const rawSku = String(pick(row, 'sku')).trim().replace(/\s+/g, '-').replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 64);
+      const sku = rawSku || `BULK-${timestamp.getTime()}-${rowNumber}`;
+      if (existingSkus.has(sku)) { skipped += 1; errors.push({ row: rowNumber, message: `SKU ${sku} already exists; row skipped.` }); continue; }
+      const width = integerValue(pick(row, 'width'));
+      const aspectRatio = integerValue(pick(row, 'aspectRatio'));
+      const rimDiameter = integerValue(pick(row, 'rimDiameter'));
+      const price = numberValue(pick(row, 'price'));
+      const stockQty = integerValue(pick(row, 'stock'));
+      const category = String(pick(row, 'category') || 'Car').trim().slice(0, 60);
+      const tyreType = String(pick(row, 'tyreType') || 'Tubeless radial').trim().slice(0, 50);
+      const description = String(pick(row, 'description') || `${brand} ${name} in ${width}/${aspectRatio} R${rimDiameter} ${tyreType}. Confirm final fitment and price with the shop.`).trim().slice(0, 3500);
+      const imageUrl = String(pick(row, 'imageUrl')).trim().slice(0, 1000);
+      const candidate = {
+        name, sku, brand, category, description,
+        pricePaise: Math.round(price * 100), stockQty,
+        images: imageUrl ? [{ url: imageUrl, alt: `${name} tyre` }] : [],
+        tyre: {
+          width, aspectRatio, rimDiameter,
+          loadIndex: String(pick(row, 'loadIndex')).trim().slice(0, 12),
+          speedRating: String(pick(row, 'speedRating')).trim().slice(0, 12),
+          type: tyreType,
+        },
+        compatibility: [],
+        active: boolValue(pick(row, 'active'), true),
+        isDemo: boolValue(pick(row, 'isDemo'), false),
+        featured: boolValue(pick(row, 'featured'), false),
+      };
+      const parsed = productSchema.safeParse(candidate);
+      if (!parsed.success) throw Error(parsed.error.issues.map(issue => `${issue.path.join('.')}: ${issue.message}`).slice(0, 3).join('; '));
+      let slug = `${slugify(name)}-${slugify(sku)}`.slice(0, 120);
+      let suffix = 1;
+      while (existingSlugs.has(slug)) { slug = `${slugify(name)}-${slugify(sku)}-${suffix}`.slice(0, 120); suffix += 1; }
+      const product = {
+        ...parsed.data,
+        slug,
+        tyre: { ...parsed.data.tyre, size: formatSize(parsed.data.tyre) },
+        lowStockAlerted: parsed.data.stockQty > 0 && parsed.data.stockQty < 5,
+        lowStockCycle: 0,
+        createdAt: timestamp,
+        updatedAt: timestamp,
+      };
+      const result = await products(db).insertOne(product);
+      existingSkus.add(sku);
+      existingSlugs.add(slug);
+      inserted += 1;
+      await auditLogs(db).insertOne({ type: 'bulk_create_product', actorId: req.actor._id, productId: result.insertedId, sku, createdAt: timestamp });
+    } catch (error) {
+      errors.push({ row: rowNumber, message: String(error.message || error).slice(0, 220) });
+    }
+  }
+  send(res, {
+    inserted,
+    skipped,
+    failed: errors.filter(error => !/skipped/i.test(error.message)).length,
+    total: rows.length,
+    errors: errors.slice(0, 40),
+    message: `${inserted} product${inserted === 1 ? '' : 's'} added. ${skipped ? `${skipped} duplicate SKU row${skipped === 1 ? '' : 's'} skipped. ` : ''}${errors.length && !skipped ? 'Check the row errors below.' : ''}`.trim(),
+  });
+}
+
 export async function remove(req,res) {
   const id=objectId(req.params.id);if(!id)throw new ApiError(400,'Invalid product ID.');
   const db=await getDb();

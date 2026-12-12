@@ -2,11 +2,14 @@
 import { useEffect, useState } from "react";
 import {
   ArrowUpRight,
+  Download,
+  FileSpreadsheet,
   ImagePlus,
   Pencil,
   Plus,
   Search,
   Trash2,
+  Upload,
 } from "lucide-react";
 import { formatINR } from "@/lib/data/money";
 import { api, buttonClass, inputClass } from "./api";
@@ -52,6 +55,10 @@ export default function AdminProducts() {
   const [busy, setBusy] = useState(false),
     [notice, setNotice] = useState(""),
     [error, setError] = useState(""),
+    [bulkOpen, setBulkOpen] = useState(false),
+    [bulkBusy, setBulkBusy] = useState(false),
+    [bulkResult, setBulkResult] = useState(null),
+    [bulkError, setBulkError] = useState(""),
     [options, setOptions] = useState({ brands: [], categories: [] });
   async function load(nextPage = page, search = query) {
     try {
@@ -75,7 +82,6 @@ export default function AdminProducts() {
     setShowForm(true);
     setError("");
     setNotice("");
-    window.scrollTo({ top: 0, behavior: "smooth" });
   };
   const field = (key, value) => setForm((prev) => ({ ...prev, [key]: value }));
   const tyreField = (key, value) =>
@@ -211,6 +217,41 @@ export default function AdminProducts() {
       setBusy(false);
     }
   }
+  async function bulkUpload(event) {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    setBulkBusy(true);
+    setBulkError("");
+    setBulkResult(null);
+    try {
+      const fd = new FormData();
+      fd.append("file", file);
+      const response = await fetch("/api/admin/products/bulk", { method: "POST", body: fd });
+      const result = await response.json();
+      if (!response.ok) throw Error(result.error || "Bulk upload failed.");
+      setBulkResult(result);
+      setNotice(result.message);
+      await load(1, query);
+    } catch (e) {
+      setBulkError(e.message);
+    } finally {
+      setBulkBusy(false);
+      event.target.value = "";
+    }
+  }
+  function downloadTemplate() {
+    const rows = [
+      ["name", "sku", "brand", "category", "price", "stock", "width", "aspectRatio", "rimDiameter", "loadIndex", "speedRating", "tyreType", "description", "imageUrl", "active", "featured", "isDemo"],
+      ["MRF Perfinza 205/55 R16", "MRF-PF-20555R16", "MRF", "Car", "8450", "12", "205", "55", "16", "91", "V", "Tubeless radial", "Premium comfort tyre for sedans.", "", "true", "false", "false"],
+    ];
+    const csv = rows.map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(",")).join("\r\n");
+    const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = "jm-tyres-product-template.csv";
+    link.click();
+    URL.revokeObjectURL(url);
+  }
   const label = "block text-[11px] font-bold text-[#3f5946]";
   return (
     <div>
@@ -224,13 +265,9 @@ export default function AdminProducts() {
           </h2>
         </div>
         <div className="flex flex-wrap gap-2">
-          <button
-            className="min-h-[40px] rounded-full border border-[#b6cbb8] px-4 text-[11px] font-bold"
-            disabled={busy}
-            onClick={seed}
-            type="button"
-          >
-            Load 16 DEMO products
+          <button className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full border border-[#bcd0bc] bg-white px-4 text-[12px] font-extrabold text-[#254b33] hover:bg-[#f0f6ee]" onClick={() => { setBulkOpen(true); setBulkResult(null); setBulkError(""); }} type="button">
+            <FileSpreadsheet aria-hidden="true" size={16} />
+            Bulk import
           </button>
           <button className={buttonClass} onClick={() => open()} type="button">
             <Plus aria-hidden="true" size={16} />
@@ -238,9 +275,9 @@ export default function AdminProducts() {
           </button>
         </div>
       </div>
-      <p className="mt-3 text-[12px] leading-relaxed text-[#5d7261]">
-        Prices and stock on customer pages come from these records. Demo items
-        are labelled prominently; only enter verified vehicle compatibility.
+      <p className="mt-2 text-[12px] leading-relaxed text-[#5d7261]">
+        Prices and stock on customer pages come from these records. Only enter
+        verified vehicle compatibility.
       </p>
       {notice && (
         <p
@@ -260,26 +297,37 @@ export default function AdminProducts() {
         </p>
       )}
       {showForm && (
-        <form
-          className="mt-5 rounded-[19px] border border-[#cfe1cf] bg-[#f7faf5] p-5 sm:p-7"
-          onSubmit={save}
+        <div
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex justify-end bg-black/40 backdrop-blur-[2px]"
+          role="dialog"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-[22px] font-extrabold tracking-[-.05em]">
-              {edit ? "Edit product" : "New product"}
-            </h3>
-            <button
-              className="text-[12px] font-bold text-[#355f41] underline"
-              onClick={() => {
-                setEdit(null);
-                setForm(empty());
-                setShowForm(false);
-              }}
-              type="button"
-            >
-              Close form
-            </button>
-          </div>
+          <form
+            className="flex h-full w-full max-w-[680px] flex-col bg-white shadow-2xl"
+            onSubmit={save}
+          >
+            <div className="flex items-center justify-between gap-3 border-b border-[#e3eae0] bg-[#f7faf5] px-6 py-4">
+              <div>
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#39754d]">
+                  {edit ? "Update inventory item" : "Create inventory item"}
+                </span>
+                <h3 className="text-[20px] font-extrabold tracking-[-.05em] text-[#142b1c]">
+                  {edit ? "Edit product" : "New product"}
+                </h3>
+              </div>
+              <button
+                className="rounded-full border border-[#c6d8c6] bg-white px-3.5 py-1.5 text-[11px] font-bold text-[#254b33] hover:bg-[#eff5ee]"
+                onClick={() => {
+                  setEdit(null);
+                  setForm(empty());
+                  setShowForm(false);
+                }}
+                type="button"
+              >
+                Close
+              </button>
+            </div>
+            <div className="flex-1 overflow-y-auto px-6 py-5">
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <label className={label}>
               Product name
@@ -565,48 +613,133 @@ export default function AdminProducts() {
               </label>
             ))}
           </div>
-          <div className="mt-6 flex flex-wrap items-center gap-4">
-            <button className={buttonClass} disabled={busy} type="submit">
-              {busy ? "Saving…" : edit ? "Save changes" : "Create product"}{" "}
-              <ArrowUpRight aria-hidden="true" size={14} />
-            </button>
-            <p className="text-[11px] text-[#617767]">
-              Low-stock emails trigger when stock crosses from 5 or more to
-              below 5.
-            </p>
-          </div>
-        </form>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#e3eae0] bg-[#f7faf5] px-6 py-4">
+              <p className="text-[11px] text-[#617767]">
+                Low-stock alerts trigger when stock drops below 5 units.
+              </p>
+              <div className="flex items-center gap-2">
+                <button
+                  className="min-h-[40px] rounded-full border border-[#c4d6c4] bg-white px-4 text-[12px] font-bold text-[#2b4c37]"
+                  onClick={() => {
+                    setEdit(null);
+                    setForm(empty());
+                    setShowForm(false);
+                  }}
+                  type="button"
+                >
+                  Cancel
+                </button>
+                <button className={buttonClass} disabled={busy} type="submit">
+                  {busy ? "Saving…" : edit ? "Save changes" : "Create product"}{" "}
+                  <ArrowUpRight aria-hidden="true" size={14} />
+                </button>
+              </div>
+            </div>
+          </form>
+        </div>
       )}
-      <div className="mt-6 flex flex-wrap items-end justify-between gap-3">
-        <label className="text-[12px] font-bold">
-          Search products{" "}
-          <span className="relative mt-1 flex items-center">
-            <Search
-              className="absolute left-3 text-[#66816c]"
-              size={16}
-              aria-hidden="true"
-            />
-            <input
-              className={`${inputClass} mt-0 w-[230px] pl-9`}
-              onChange={(e) => {
-                setQuery(e.target.value);
-                setPage(1);
-              }}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") load(1, e.currentTarget.value);
-              }}
-              placeholder="Name or SKU"
-              value={query}
-            />
-          </span>
-        </label>
+      {bulkOpen && (
+        <div aria-modal="true" className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-[2px]" role="dialog">
+          <div className="flex max-h-[90vh] w-full max-w-[680px] flex-col overflow-hidden rounded-[20px] bg-white shadow-2xl">
+            <div className="flex items-center justify-between gap-3 border-b border-[#e3eae0] bg-[#f7faf5] px-6 py-4">
+              <div>
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#39754d]">Excel / CSV import</span>
+                <h3 className="text-[20px] font-extrabold tracking-[-.05em] text-[#142b1c]">Bulk add products</h3>
+              </div>
+              <button className="rounded-full border border-[#c6d8c6] bg-white px-3.5 py-1.5 text-[11px] font-bold text-[#254b33] hover:bg-[#eff5ee]" onClick={() => setBulkOpen(false)} type="button">Close</button>
+            </div>
+            <div className="flex-1 overflow-y-auto px-6 py-5">
+              <p className="text-[12px] leading-relaxed text-[#4f6555]">
+                Upload an <strong>.xlsx</strong>, <strong>.xls</strong> or <strong>.csv</strong> file. The first sheet is read, with column headers in row 1. Duplicate SKUs are skipped; invalid rows are reported and the rest are still imported.
+              </p>
+              <div className="mt-4 rounded-xl bg-[#f3f8f1] p-4">
+                <strong className="text-[11.5px] font-extrabold text-[#24452f]">Supported columns</strong>
+                <p className="mt-1.5 text-[11px] leading-relaxed text-[#546c5a]">
+                  name, sku, brand, category, price, stock, width, aspectRatio, rimDiameter, loadIndex, speedRating, tyreType, description, imageUrl, active, featured, isDemo
+                </p>
+                <p className="mt-2 text-[10.5px] leading-relaxed text-[#6a7f6e]">
+                  Required: name, brand, price, stock, width, aspectRatio, rimDiameter. Price is entered in rupees. Active defaults to true.
+                </p>
+                <button className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-extrabold text-[#245b38] underline" onClick={downloadTemplate} type="button">
+                  <Download size={13} /> Download CSV template
+                </button>
+              </div>
+              <label className="mt-5 flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-[#bcd3bd] bg-[#fafcf8] px-5 py-8 text-center transition hover:bg-[#f2f8ef]">
+                <Upload aria-hidden="true" className="text-[#3d7650]" size={26} />
+                <strong className="mt-2 text-[13px] font-extrabold text-[#1d3b29]">{bulkBusy ? "Importing…" : "Choose spreadsheet"}</strong>
+                <span className="mt-1 text-[11px] text-[#63796a]">Up to 1,000 rows and 6 MB</span>
+                <input accept=".xlsx,.xls,.csv" className="sr-only" disabled={bulkBusy} onChange={bulkUpload} type="file" />
+              </label>
+              {bulkError && <p className="mt-4 rounded-xl bg-red-50 p-3.5 text-[12px] font-semibold text-red-800" role="alert">{bulkError}</p>}
+              {bulkResult && (
+                <div className="mt-4 rounded-xl border border-[#cfe2cf] bg-[#f4faf2] p-4">
+                  <p className="text-[12.5px] font-extrabold text-[#1f5735]">{bulkResult.message}</p>
+                  <div className="mt-3 grid grid-cols-3 gap-2 text-center">
+                    {[["Added", bulkResult.inserted], ["Skipped", bulkResult.skipped], ["Failed", bulkResult.failed]].map(([name, value]) => (
+                      <div className="rounded-lg bg-white p-2.5" key={name}>
+                        <span className="block text-[10px] font-bold text-[#64796a]">{name}</span>
+                        <strong className="text-[18px] font-extrabold text-[#173021]">{value}</strong>
+                      </div>
+                    ))}
+                  </div>
+                  {bulkResult.errors?.length > 0 && (
+                    <ul className="mt-3 max-h-40 space-y-1.5 overflow-y-auto text-[11px] text-[#7a3b30]">
+                      {bulkResult.errors.map((item, index) => (
+                        <li className="rounded-md bg-[#fbeeeb] px-2.5 py-1.5" key={`${item.row}-${index}`}><strong>Row {item.row}:</strong> {item.message}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
+            </div>
+            <div className="flex justify-end border-t border-[#e3eae0] bg-[#f7faf5] px-6 py-4">
+              <button className="min-h-[40px] rounded-full border border-[#c4d6c4] bg-white px-4 text-[12px] font-bold text-[#2b4c37]" onClick={() => setBulkOpen(false)} type="button">Done</button>
+            </div>
+          </div>
+        </div>
+      )}
+      <div className="mt-6 flex flex-wrap items-center gap-3 rounded-2xl border border-[#e0eae0] bg-white p-3.5">
+        <div className="relative min-w-[220px] flex-1">
+          <Search
+            aria-hidden="true"
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#66816c]"
+            size={16}
+          />
+          <input
+            aria-label="Search products by name, SKU or brand"
+            className="h-[42px] w-full rounded-xl border border-[#d6e2d5] bg-[#f9fbf8] pl-10 pr-4 text-[12.5px] font-semibold text-[#173020] focus:border-[#39754d] focus:bg-white focus:outline-none"
+            onChange={(e) => {
+              setQuery(e.target.value);
+              setPage(1);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") load(1, e.currentTarget.value);
+            }}
+            placeholder="Search products by name, SKU, brand or tyre size…"
+            value={query}
+          />
+        </div>
         <button
-          className="text-[11px] font-bold text-[#356e46] underline"
+          className={`${buttonClass} h-[42px]`}
           onClick={() => load(1, query)}
           type="button"
         >
-          Apply search
+          Search
         </button>
+        {query && (
+          <button
+            className="h-[42px] rounded-full border border-[#cadac9] px-4 text-[11px] font-bold text-[#355a41]"
+            onClick={() => {
+              setQuery("");
+              setPage(1);
+              load(1, "");
+            }}
+            type="button"
+          >
+            Clear
+          </button>
+        )}
       </div>
       <div className="mt-4 grid gap-3">
         {data?.items?.map((p) => (

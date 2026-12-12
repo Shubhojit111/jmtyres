@@ -49,7 +49,7 @@ function LogoCard({ item, decorative = false }) {
       className="flex h-[88px] w-[178px] flex-none flex-col justify-center gap-1.5 rounded-xl border border-[#dde9dd] bg-[#f7faf5] px-4 transition-colors hover:border-[#93b19b] hover:bg-white"
       href={
         item.count
-          ? `/catalogue?brand=${encodeURIComponent(item.name)}`
+          ? `/find-tyres?brand=${encodeURIComponent(item.name)}`
           : "/contact"
       }
     >
@@ -153,7 +153,7 @@ export default function BrandMarquees({ brands = [] }) {
         {brandNote(brands)}{" "}
         <a
           className="font-extrabold text-[#285d3b] underline underline-offset-2"
-          href={current.length ? "/catalogue" : "/contact"}
+          href={current.length ? "/find-tyres" : "/contact"}
         >
           {current.length
             ? "Check listed sizes and availability without signing in."

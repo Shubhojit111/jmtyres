@@ -3,6 +3,7 @@
 export const servicePages = [
   {
     slug: 'new-tyres', topic: 'new-tyres',
+    shortTitle: 'New tyres & fitting',
     eyebrow: 'Tyres & fitting · Mulund West',
     title: 'New tyres for your next drive.',
     metaTitle: 'New Tyres & Fitting in Mulund West | J.M. Tyre Services',
@@ -30,6 +31,7 @@ export const servicePages = [
   },
   {
     slug: 'puncture-repair', topic: 'puncture',
+    shortTitle: 'Puncture help',
     eyebrow: 'Puncture help · Mulund West',
     title: 'Puncture help, without guesswork.',
     metaTitle: 'Puncture Repair Enquiries in Mulund West | J.M. Tyre Services',
@@ -57,6 +59,7 @@ export const servicePages = [
   },
   {
     slug: 'wheel-alignment', topic: 'alignment',
+    shortTitle: 'Wheel alignment',
     eyebrow: 'Wheel alignment · Mulund West',
     title: 'Ask about a straighter drive.',
     metaTitle: 'Wheel Alignment Enquiries in Mulund West | J.M. Tyre Services',
@@ -84,6 +87,7 @@ export const servicePages = [
   },
   {
     slug: 'wheel-balancing', topic: 'balancing',
+    shortTitle: 'Wheel balancing',
     eyebrow: 'Wheel balancing · Mulund West',
     title: 'A smoother journey starts with a check.',
     metaTitle: 'Wheel Balancing Enquiries in Mulund West | J.M. Tyre Services',

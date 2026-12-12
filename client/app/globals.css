@@ -229,53 +229,42 @@
     @apply w-full min-h-screen bg-white flex flex-col;
   }
 
-  .page-container {
-    @apply mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10;
+  .page-container,
+  .page-shell,
+  .content-page,
+  .secondary-content {
+    @apply mx-auto w-full max-w-[1440px] min-w-0 px-5 sm:px-8 lg:px-10 py-4 sm:py-6 pb-12;
   }
 
-  .page-shell {
-    @apply mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10;
-  }
-
-  .content-page {
-    @apply mx-auto w-full max-w-[1600px] min-w-0;
-  }
-
-  .content-page > .page-block {
-    @apply mt-10 sm:mt-14 mx-0;
+  .content-page > .page-block,
+  .content-page > section {
+    @apply mt-12 sm:mt-16 w-full !mx-0;
   }
 
   .content-page > .page-block:first-of-type {
-    @apply mt-8 sm:mt-12;
+    @apply mt-10 sm:mt-14 w-full !mx-0;
   }
 
   .content-page > .page-hero,
   .content-page > header.page-hero {
-    @apply mx-8 w-[calc(100%-4rem)];
-  }
-
-  .content-page > .page-block,
-  .content-page > .page-bottom-cta,
-  .content-page > aside.page-bottom-cta,
-  .content-page > .page-disclaimer {
-    @apply mx-8;
+    @apply !mx-0 w-full;
   }
 
   .content-page > .page-bottom-cta,
   .content-page > aside.page-bottom-cta {
-    @apply mt-10 sm:mt-14 w-[calc(100%-4rem)];
+    @apply mt-12 sm:mt-16 w-full max-w-[1120px] !mx-auto;
+  }
+
+  .content-page > .page-centered {
+    @apply mt-12 sm:mt-14 w-full !mx-0;
   }
 
   .content-page .page-disclaimer {
-    @apply mt-4 text-[#657568] text-[11px] leading-relaxed;
+    @apply mt-6 !mx-0 text-[#657568] text-[11px] leading-relaxed;
   }
 
   .catalogue-page {
-    @apply w-full mx-0;
-  }
-
-  .secondary-content {
-    @apply mx-auto w-full max-w-[1600px] px-4 sm:px-6 lg:px-10;
+    @apply mx-auto w-full max-w-[1440px] px-5 sm:px-8 lg:px-10;
   }
 
   .local-proof-item {
@@ -356,13 +345,7 @@
   }
   .content-page > .page-hero,
   .content-page > header.page-hero {
-    @apply mx-4 w-[calc(100%-2rem)];
-  }
-  .content-page > .page-block,
-  .content-page > .page-bottom-cta,
-  .content-page > aside.page-bottom-cta,
-  .content-page > .page-disclaimer {
-    @apply mx-4;
+    @apply mx-0 w-full;
   }
 }
 

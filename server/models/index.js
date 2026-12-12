@@ -3,6 +3,7 @@ import { sessions, sessionIndexes } from './SessionModel.js';
 import { passwordResets, passwordResetIndexes } from './PasswordResetModel.js';
 import { products, productIndexes } from './ProductModel.js';
 import { purchaseRequests, purchaseRequestIndexes } from './PurchaseRequestModel.js';
+import { orders, orderIndexes } from './OrderModel.js';
 import { payments, paymentIndexes } from './PaymentModel.js';
 import { paymentWebhooks, paymentWebhookIndex } from './PaymentWebhookModel.js';
 import { enquiries, enquiryIndex } from './EnquiryModel.js';
@@ -19,6 +20,7 @@ export async function ensureIndexes(db) {
     passwordResets(db).createIndexes(passwordResetIndexes),
     products(db).createIndexes(productIndexes),
     purchaseRequests(db).createIndexes(purchaseRequestIndexes),
+    orders(db).createIndexes(orderIndexes),
     payments(db).createIndexes(paymentIndexes),
     paymentWebhooks(db).createIndex(paymentWebhookIndex,{unique:true}),
     enquiries(db).createIndex(enquiryIndex),

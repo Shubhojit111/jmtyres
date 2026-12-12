@@ -18,8 +18,15 @@ export async function apiGet(path, { session = false } = {}) {
   return response.json();
 }
 
-export async function getSessionUser() { return (await apiGet('auth/me', {session:true})).user; }
+export async function getSessionUser() {
+  try {
+    return (await apiGet('auth/me', { session: true })).user;
+  } catch {
+    return null;
+  }
+}
 export async function getProduct(slug) { return (await apiGet(`products/${encodeURIComponent(slug)}`)).product; }
+export async function getOrder(id) { return (await apiGet(`orders/${encodeURIComponent(id)}`, { session: true })).order; }
 export async function getBrands() {
   try { return (await apiGet('brands')).items; }
   catch { return []; }

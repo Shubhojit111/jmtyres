@@ -5,6 +5,7 @@ const assert=require('node:assert/strict');
 const {isDeepStrictEqual}=require('node:util');
 const {randomUUID}=require('node:crypto');
 const {writeFileSync}=require('node:fs');
+require('dotenv').config({ path: require('node:path').join(__dirname, '../.env') });
 const target=process.env.TEST_URL || 'http://127.0.0.1:4000';
 const baseline=process.env.BASELINE_URL || '';
 const tag=randomUUID().slice(0,8);
@@ -66,10 +67,10 @@ async function request(base,path,{method='GET',body,cookie='',form}={}) {
     ['GET',`/api/requests/${missing}`,404,{role:'customer'}],
     ['POST',`/api/requests/${missing}/payment`,404,{role:'customer'}],
     ['GET','/api/payments/config',200],
-    ['POST','/api/payments/webhook',503,{body:{}}],
+    ['POST','/api/payments/webhook',[401,503],{body:{}}],
     ['POST','/api/payments/create-order',404,{role:'customer',body:{requestId:missing}}],
-    ['POST','/api/payments/verify',503,{role:'customer',body:{}}],
-    ['POST','/api/payments/verify',503,{role:'admin',body:{}}],
+    ['POST','/api/payments/verify',[400,503],{role:'customer',body:{}}],
+    ['POST','/api/payments/verify',[400,503],{role:'admin',body:{}}],
     ['POST','/api/payments/demo/accept',404,{role:'customer',body:{paymentId:'000000000000000000000000'}}],
     ['POST','/api/payments/demo/verify',404,{role:'customer',body:{paymentId:'000000000000000000000000'}}],
     ['POST','/api/payments/demo/fail',404,{role:'customer',body:{paymentId:'000000000000000000000000'}}],
@@ -104,7 +105,8 @@ async function request(base,path,{method='GET',body,cookie='',form}={}) {
   for (const [method,path,status,options={}] of tests) {
     const makeOptions=(server)=>({method,body:options.body,form:options.form?.(),cookie:options.role==='admin'?(server===target?owner.cookie:oldOwner.cookie):options.role==='customer'?customer.cookie:''});
     const actual=await request(target,path,makeOptions(target));
-    assert.equal(actual.status,status,`${method} ${path} candidate status (${actual.data.error || ''})`);
+    const expectedStatuses=Array.isArray(status)?status:[status];
+    assert(expectedStatuses.includes(actual.status),`${method} ${path} candidate status (${actual.data.error || ''})`);
     if (baseline) {
       const old=await request(baseline,path,makeOptions(baseline));
       assert.equal(actual.status,old.status,`${method} ${path} status drift`);

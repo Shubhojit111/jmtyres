@@ -16,7 +16,7 @@ export default function MotionDirector() {
         "/brands",
         "/gallery",
         "/offers",
-        "/catalogue",
+        "/find-tyres",
       ].some(
         (route) =>
           pathname === route ||

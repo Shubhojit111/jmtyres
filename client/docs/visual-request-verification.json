@@ -1,20 +1,14 @@
 {
-  "checkedAt": "2026-11-18T21:05:56.035Z",
+  "checkedAt": "2026-12-12T19:58:54.548Z",
   "base": "http://127.0.0.1:3000",
   "checks": [
-    "Engineering stays inside its allocated section at 16 widths (320–1920px), with five primary links and two brand bands",
-    "About image is compact and four main subpages have useful new sections without overflow at 320/390/768/1440px",
-    "Service brands have locally served, loaded logo images and an explicit demo disclaimer",
-    "Anonymous visitors can check catalogue availability and exact-size finder results without sign-in",
-    "Headings enter from both sides and a lazy workshop image reveals after loading",
-    "Bands run in opposite directions, reviews move left and both animations can be paused",
-    "Reduced-motion users receive non-moving, readable brand and review content"
+    "Engineering stays inside its allocated section at 16 widths (320–1920px), with five primary links and two brand bands"
   ],
   "widths": [
     {
       "width": 320,
       "documentWidth": 320,
-      "gap": 48,
+      "gap": 40,
       "overflow": 0,
       "nav": [
         "Home",
@@ -34,7 +28,7 @@
     {
       "width": 360,
       "documentWidth": 360,
-      "gap": 48,
+      "gap": 40,
       "overflow": 0,
       "nav": [
         "Home",
@@ -54,7 +48,7 @@
     {
       "width": 390,
       "documentWidth": 390,
-      "gap": 48,
+      "gap": 40,
       "overflow": 0,
       "nav": [
         "Home",
@@ -74,7 +68,7 @@
     {
       "width": 720,
       "documentWidth": 720,
-      "gap": 48,
+      "gap": 40,
       "overflow": 0,
       "nav": [
         "Home",
@@ -94,7 +88,7 @@
     {
       "width": 721,
       "documentWidth": 721,
-      "gap": 48,
+      "gap": 40,
       "overflow": 0,
       "nav": [
         "Home",
@@ -114,7 +108,7 @@
     {
       "width": 768,
       "documentWidth": 768,
-      "gap": 48,
+      "gap": 40,
       "overflow": 0,
       "nav": [
         "Home",
@@ -134,7 +128,7 @@
     {
       "width": 970,
       "documentWidth": 970,
-      "gap": 48,
+      "gap": 40,
       "overflow": 0,
       "nav": [
         "Home",
@@ -154,7 +148,7 @@
     {
       "width": 971,
       "documentWidth": 971,
-      "gap": 48,
+      "gap": 40,
       "overflow": 0,
       "nav": [
         "Home",
@@ -174,7 +168,7 @@
     {
       "width": 1080,
       "documentWidth": 1080,
-      "gap": 64,
+      "gap": 56,
       "overflow": 0,
       "nav": [
         "Home",
@@ -194,7 +188,7 @@
     {
       "width": 1200,
       "documentWidth": 1200,
-      "gap": 64,
+      "gap": 56,
       "overflow": 0,
       "nav": [
         "Home",
@@ -214,7 +208,7 @@
     {
       "width": 1250,
       "documentWidth": 1250,
-      "gap": 64,
+      "gap": 56,
       "overflow": 0,
       "nav": [
         "Home",
@@ -234,7 +228,7 @@
     {
       "width": 1280,
       "documentWidth": 1280,
-      "gap": 64,
+      "gap": 56,
       "overflow": 0,
       "nav": [
         "Home",
@@ -254,7 +248,7 @@
     {
       "width": 1357,
       "documentWidth": 1357,
-      "gap": 64,
+      "gap": 56,
       "overflow": 0,
       "nav": [
         "Home",
@@ -274,7 +268,7 @@
     {
       "width": 1440,
       "documentWidth": 1440,
-      "gap": 64,
+      "gap": 56,
       "overflow": 0,
       "nav": [
         "Home",
@@ -294,7 +288,7 @@
     {
       "width": 1600,
       "documentWidth": 1600,
-      "gap": 64,
+      "gap": 56,
       "overflow": 0,
       "nav": [
         "Home",
@@ -314,7 +308,7 @@
     {
       "width": 1920,
       "documentWidth": 1920,
-      "gap": 64,
+      "gap": 56,
       "overflow": 0,
       "nav": [
         "Home",
@@ -332,5 +326,6 @@
       ]
     }
   ],
-  "result": "passed"
+  "result": "failed",
+  "error": "AssertionError [ERR_ASSERTION]: Oversized About image at 1440px"
 }

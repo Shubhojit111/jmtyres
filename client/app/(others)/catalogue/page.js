@@ -1,18 +1,15 @@
-import CatalogueClient from "@/components/catalogue/CatalogueClient";
+import { redirect } from "next/navigation";
+
 export const metadata = {
-  title: "Tyre Catalogue | J.M. Tyre Services Mulund West",
-  description:
-    "Browse tyres and search by brand, category, tyre size, price and stock availability. The owner confirms compatibility before purchase.",
+  title: "Find Tyres | J.M. Tyre Services Mulund West",
 };
+
 export default function CataloguePage({ searchParams }) {
-  return (
-    <CatalogueClient
-      initialBrand={
-        typeof searchParams?.brand === "string" ? searchParams.brand : ""
-      }
-      initialCategory={
-        typeof searchParams?.category === "string" ? searchParams.category : ""
-      }
-    />
-  );
+  const params = new URLSearchParams();
+  for (const key of ["q", "brand", "category", "size", "minPrice", "maxPrice", "availability", "sort"]) {
+    const value = searchParams?.[key];
+    if (typeof value === "string" && value) params.set(key, value);
+  }
+  const query = params.toString();
+  redirect(`/find-tyres${query ? `?${query}` : ""}`);
 }
