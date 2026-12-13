@@ -1,8 +1,6 @@
-/* The original two public Google reviews scroll inside the original testimonial area.
- * Duplicates are decorative and the pause button meets moving-content accessibility. */
-"use client";
-import { useState } from "react";
-import { ArrowUpRight, Pause, Play } from "lucide-react";
+/* The original two public Google reviews auto-scroll inside the original testimonial area.
+ * Duplicates are decorative; the track pauses on hover/focus for accessibility. */
+import { ArrowUpRight } from "lucide-react";
 import Stars from "@/components/ui/Stars";
 import SectionTag from "@/components/ui/SectionTag";
 import { business } from "@/lib/data/business";
@@ -43,7 +41,6 @@ function ReviewCard({ review }) {
 }
 
 export default function Testimonials({ selectedIds, items } = {}) {
-  const [playing, setPlaying] = useState(true);
   const source = Array.isArray(items) && items.length ? items : reviews;
   const visibleReviews = source.filter((review) => {
     if (review.visible === false) return false;
@@ -68,28 +65,13 @@ export default function Testimonials({ selectedIds, items } = {}) {
           Snapshot: {business.rating} / 5 · {business.reviewCount} reviews ·{" "}
           {business.verifiedAt}
         </small>
-        <button
-          aria-pressed={!playing}
-          className="mt-2 inline-flex items-center gap-1 rounded-full border border-[#d5e4d3] px-3 py-1 text-[10px] font-extrabold text-[#315c3d] hover:bg-[#eff5ee] motion-reduce:hidden"
-          onClick={() => setPlaying((value) => !value)}
-          type="button"
-        >
-          {playing ? (
-            <Pause aria-hidden="true" size={11} />
-          ) : (
-            <Play aria-hidden="true" size={11} />
-          )}
-          {playing ? "Pause moving reviews" : "Resume moving reviews"}
-        </button>
       </div>
       <div
         aria-label="Customer review excerpts"
         className="reviews-viewport [grid-column:2] [height:260px] [min-width:0] [overflow:hidden] [container-type:inline-size] max-[1249px]:[grid-column:1/-1] max-[1249px]:[height:285px] max-[840px]:[height:225px] max-[720px]:[grid-column:1] max-[720px]:[height:300px]"
         role="group"
       >
-        <div
-          className={`reviews-track flex h-full w-max ${playing ? "" : "is-paused"}`}
-        >
+        <div className="reviews-track flex h-full w-max">
           <div className="reviews-set flex h-full flex-none gap-5 pr-5">
             {visibleReviews.map((review) => (
               <ReviewCard key={review.id} review={review} />

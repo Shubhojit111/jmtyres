@@ -1,4 +1,5 @@
 import bcrypt from 'bcryptjs';
+import { randomBytes, randomInt } from 'node:crypto';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { getDb, objectId, withTransaction } from '../config/db.js';
 import { env } from '../config/env.js';
@@ -6,7 +7,9 @@ import { ApiError, email, parse } from '../utils/validation.js';
 import { users, registrationSchema, loginSchema, profileSchema } from '../models/UserModel.js';
 import { sessions } from '../models/SessionModel.js';
 import { passwordResets, resetSchema } from '../models/PasswordResetModel.js';
+import { otpCodes, otpRequestSchema, otpVerifySchema } from '../models/OtpModel.js';
 import { newSessionId, newResetToken, signSession, verifySession, readSessionToken, tokenHash } from '../utils/token.js';
+import { notify } from './notificationService.js';
 
 export async function createSession(user) {
   const db = await getDb();
@@ -89,6 +92,53 @@ export async function authenticateGoogle(input) {
   }
   if (user.accountStatus !== 'active') throw new ApiError(403,'This account is not active.','ACCOUNT_DISABLED');
   return user;
+}
+const normalizePhone = value => {
+  const trimmed = value.trim();
+  return (trimmed.startsWith('+') ? '+' : '') + trimmed.replace(/\D/g, '');
+};
+export async function requestOtp(input) {
+  const data = parse(otpRequestSchema,input);
+  const phone = normalizePhone(data.phone);
+  const code = String(randomInt(0,1000000)).padStart(6,'0');
+  const db = await getDb();
+  await otpCodes(db).deleteMany({phone});
+  await otpCodes(db).insertOne({phone,codeHash:tokenHash(code),attempts:0,expiresAt:new Date(Date.now()+5*60000),createdAt:new Date()});
+  await notify({
+    key:`otp:${phone}:${Date.now()}`,channel:'sms',recipient:phone,
+    subject:'Your J.M. Tyres login code',
+    message:`Your one-time login code is ${code}. It expires in 5 minutes. Never share it.`,
+  });
+  return {sent:true,phone,devCode:env.production ? undefined : code};
+}
+export async function authenticateOtp(input) {
+  const data = parse(otpVerifySchema,input);
+  const phone = normalizePhone(data.phone);
+  const db = await getDb();
+  const otp = await otpCodes(db).findOne({phone});
+  if (!otp || otp.expiresAt <= new Date()) throw new ApiError(400,'This code has expired. Request a new one.','OTP_EXPIRED');
+  if (otp.attempts >= 5) throw new ApiError(429,'Too many incorrect attempts. Request a new code.','OTP_LOCKED');
+  if (tokenHash(data.code) !== otp.codeHash) {
+    await otpCodes(db).updateOne({_id:otp._id},{$inc:{attempts:1}});
+    throw new ApiError(401,'That code is incorrect.','OTP_INVALID');
+  }
+  await otpCodes(db).deleteMany({phone});
+  const user = await users(db).findOne({phone,accountStatus:'active'});
+  if (user) return user;
+  if (await users(db).findOne({phone})) throw new ApiError(403,'This account is not active.','ACCOUNT_DISABLED');
+  const base = String(phone).replace(/\D/g,'');
+  let email = `${base}@otp.jmtyres.local`;
+  if (await users(db).findOne({email})) email = `${base}.${randomBytes(4).toString('hex')}@otp.jmtyres.local`;
+  const created = {name:'Customer',email,phone,phoneVerified:true,role:'customer',accountStatus:'active',createdAt:new Date(),updatedAt:new Date()};
+  try {const result=await users(db).insertOne(created);created._id=result.insertedId;}
+  catch(error){
+    if(error.code===11000){
+      const existing = await users(db).findOne({email});
+      if (existing) {if (existing.accountStatus !== 'active') throw new ApiError(403,'This account is not active.','ACCOUNT_DISABLED'); return existing;}
+    }
+    throw error;
+  }
+  return created;
 }
 export async function logout(req) {
   const token = readSessionToken(req);

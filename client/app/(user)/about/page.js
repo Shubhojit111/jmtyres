@@ -2,16 +2,17 @@ import {
   ArrowUpRight,
   MapPin,
   MessageCircle,
+  Phone,
   ScanSearch,
   Wrench,
 } from "lucide-react";
 import Assets from "@/assets/Assets";
 import Testimonials from "@/components/sections/Testimonials";
-import PageIntro from "@/components/ui/PageIntro";
 import PageEnd from "@/components/ui/PageEnd";
 import InfoSteps from "@/components/ui/InfoSteps";
 import SectionTag from "@/components/ui/SectionTag";
 import { business } from "@/lib/data/business";
+import { formatEnquiry, whatsappLink } from "@/lib/data/enquiry";
 import { getHomeContent } from "@/lib/backend";
 
 export const metadata = {
@@ -22,18 +23,58 @@ export const metadata = {
 
 export default async function AboutPage() {
   const content = await getHomeContent();
+  const messageHref = whatsappLink(formatEnquiry({ topic: "new-tyres" }));
   return (
     <div className="content-page">
-      <PageIntro
-        eyebrow="A real local shop"
-        title="Here for the miles ahead."
-        description="J.M. Tyre Services is a neighbourhood tyre and wheel-care shop in Mulund West. Call us, share your vehicle details and ask the local team what makes sense for your journey."
-        image="AboutAdventure"
-        imageAlt="Illustrative SUV road image, not a J.M. customer vehicle"
-        action="Find our location"
-        actionHref={business.mapHref}
-        compact
-      />
+      <header className="relative isolate overflow-hidden rounded-[26px] bg-[#12271a] text-white">
+        <img
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover opacity-45"
+          height="900"
+          loading="eager"
+          src={Assets.AboutAdventure}
+          width="1600"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#0a1a10] via-[#0a1a10]/88 to-[#0a1a10]/25"
+        />
+        <div className="relative z-10 flex min-h-[430px] flex-col justify-center p-7 sm:p-10 lg:p-14">
+          <div className="max-w-[700px]">
+            <SectionTag>A real local shop</SectionTag>
+            <h1 className="mt-4 text-[clamp(36px,5vw,60px)] font-extrabold leading-[1.02] tracking-[-.05em] [text-wrap:balance]">
+              Here for the
+              <br />
+              miles ahead.
+            </h1>
+            <p className="mt-4 max-w-[540px] text-[14px] leading-relaxed text-[#d6e6d8] sm:text-[15px]">
+              J.M. Tyre Services is a neighbourhood tyre and wheel-care shop in
+              Mulund West. Call us, share your vehicle details and ask the local
+              team what makes sense for your journey.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-2.5">
+              <a
+                className="inline-flex min-h-[43px] items-center justify-center gap-2 rounded-full bg-white px-5 text-[12px] font-extrabold text-[#12251a] transition hover:-translate-y-0.5 hover:bg-[#eaf3e7]"
+                href={messageHref}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <MessageCircle aria-hidden="true" size={17} />
+                Ask on WhatsApp
+                <ArrowUpRight aria-hidden="true" size={15} />
+              </a>
+              <a
+                className="inline-flex min-h-[43px] items-center justify-center gap-2 rounded-full border border-white/35 bg-white/5 px-5 text-[12px] font-extrabold text-white backdrop-blur-sm transition hover:bg-white/15"
+                href={business.phoneHref}
+              >
+                <Phone aria-hidden="true" size={16} />
+                Call the shop
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
 
       <section
         className="page-block grid items-center gap-7 rounded-[22px] border border-[#e0eae0] bg-[#f4f8f3] p-5 sm:p-7 lg:grid-cols-[1.05fr_.95fr] lg:gap-12"

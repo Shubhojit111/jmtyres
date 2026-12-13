@@ -6,14 +6,21 @@ import {
   ArrowLeft,
   BadgeCheck,
   Banknote,
+  CircleCheck,
   CreditCard,
   Landmark,
   Loader2,
   LockKeyhole,
   MapPin,
+  Minus,
+  Plus,
+  RotateCcw,
   ShieldCheck,
   Smartphone,
+  Trash2,
   Truck,
+  X,
+  XCircle,
 } from "lucide-react";
 import { useStore } from "@/components/store/StoreProvider";
 import { formatINR } from "@/lib/data/money";
@@ -43,7 +50,7 @@ const label = "block text-[11.5px] font-bold text-[#365440]";
 
 export default function CheckoutClient() {
   const router = useRouter();
-  const { cart, cartTotalPaise, cartCount, clearCart, ready } = useStore();
+  const { cart, cartTotalPaise, cartCount, clearCart, updateQty, removeFromCart, ready } = useStore();
   const [user, setUser] = useState(undefined);
   const [address, setAddress] = useState(emptyAddress);
   const [saveAddress, setSaveAddress] = useState(true);
@@ -51,6 +58,8 @@ export default function CheckoutClient() {
   const [notes, setNotes] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [pendingOrder, setPendingOrder] = useState(null);
+  const [paymentNotice, setPaymentNotice] = useState(null);
 
   useEffect(() => {
     fetch("/api/auth/me", { cache: "no-store" })
@@ -109,14 +118,26 @@ export default function CheckoutClient() {
         try { localStorage.setItem(ADDRESS_KEY, JSON.stringify(address)); } catch { /* ignore */ }
       }
       const order = created.order;
-      // The order now exists and its stock is reserved. Clear the cart before
-      // handing off to the gateway so a dismissed payment cannot create a
-      // duplicate order from the same cart.
-      clearCart();
+      setPendingOrder(order);
       if (cod) {
-        router.push(`/order/${encodeURIComponent(order.orderId)}`);
+        // Cash on delivery: the order is confirmed and no gateway is involved.
+        clearCart();
+        router.push(`/order/${encodeURIComponent(order.orderId)}?placed=1`);
         return;
       }
+      // Online payment: keep the cart until the gateway confirms success so a
+      // cancelled or failed attempt never leaves the customer with an empty cart.
+      await startPayment(order);
+    } catch (e) {
+      setError(e.message);
+      setBusy(false);
+    }
+  }
+
+  async function startPayment(order) {
+    setBusy(true);
+    setError("");
+    try {
       const payResponse = await fetch(`/api/orders/${encodeURIComponent(order.orderId)}/payment`, { method: "POST" });
       const payData = await payResponse.json();
       if (!payResponse.ok) throw Error(payData.error || "Could not start online payment.");
@@ -128,7 +149,8 @@ export default function CheckoutClient() {
         });
         const demoData = await demo.json();
         if (!demo.ok) throw Error(demoData.error || "Demo payment failed.");
-        router.push(`/order/${encodeURIComponent(order.orderId)}`);
+        clearCart();
+        router.push(`/order/${encodeURIComponent(order.orderId)}?paid=1`);
         return;
       }
       await openRazorpay(order, payData.payment);
@@ -148,7 +170,7 @@ export default function CheckoutClient() {
         document.body.appendChild(script);
       });
     }
-    let settled = false;
+    let outcome = "";
     const rzp = new window.Razorpay({
       key: payment.keyId,
       amount: payment.amountPaise,
@@ -159,7 +181,7 @@ export default function CheckoutClient() {
       prefill: { name: address.name, email: address.email, contact: address.phone },
       theme: { color: "#173d28" },
       handler: async (proof) => {
-        settled = true;
+        outcome = "success";
         try {
           const verify = await fetch(`/api/orders/${encodeURIComponent(order.orderId)}/payment/verify`, {
             method: "POST",
@@ -168,22 +190,33 @@ export default function CheckoutClient() {
           });
           const verified = await verify.json();
           if (!verify.ok) throw Error(verified.error || "Payment verification failed.");
-          router.push(`/order/${encodeURIComponent(order.orderId)}`);
+          // Paid: only now is it safe to empty the cart.
+          clearCart();
+          router.push(`/order/${encodeURIComponent(order.orderId)}?paid=1`);
         } catch (e) {
           setError(e.message);
           setBusy(false);
-          router.push(`/order/${encodeURIComponent(order.orderId)}`);
+          setPaymentNotice({ tone: "failed", orderId: order.orderId, message: e.message });
         }
       },
       modal: {
         ondismiss: () => {
-          if (settled) return;
-          router.push(`/order/${encodeURIComponent(order.orderId)}`);
+          if (outcome) return;
+          outcome = "dismissed";
+          setBusy(false);
+          setPaymentNotice({ tone: "cancelled", orderId: order.orderId });
         },
       },
     });
     rzp.on("payment.failed", (response) => {
-      setError(response?.error?.description || "Payment failed. Try again from your order page.");
+      if (outcome) return;
+      outcome = "failed";
+      setBusy(false);
+      setPaymentNotice({
+        tone: "failed",
+        orderId: order.orderId,
+        message: response?.error?.description || "The payment was declined by your bank.",
+      });
     });
     rzp.open();
   }
@@ -275,7 +308,15 @@ export default function CheckoutClient() {
                 </span>
                 <span className="min-w-0 flex-1">
                   <strong className="block truncate text-[11.5px] font-extrabold">{item.name}</strong>
-                  <small className="block text-[10.5px] text-[#5f7564]">Qty {item.qty} · {item.size}</small>
+                  <small className="block text-[10.5px] text-[#5f7564]">{item.size}</small>
+                  <span className="mt-1.5 flex flex-wrap items-center gap-2">
+                    <span className="inline-flex h-[30px] items-center rounded-full border border-[#cfddce] bg-white">
+                      <button aria-label="Decrease quantity" className="grid h-full w-7 place-items-center text-[#2b5a3c] transition hover:bg-[#eef4ec] disabled:opacity-40" disabled={item.qty <= 1} onClick={() => updateQty(item.id, item.qty - 1)} type="button"><Minus size={12} /></button>
+                      <span className="min-w-[24px] text-center text-[11.5px] font-extrabold">{item.qty}</span>
+                      <button aria-label="Increase quantity" className="grid h-full w-7 place-items-center text-[#2b5a3c] transition hover:bg-[#eef4ec] disabled:opacity-40" disabled={item.qty >= Math.min(item.stockQty || 20, 20)} onClick={() => updateQty(item.id, item.qty + 1)} type="button"><Plus size={12} /></button>
+                    </span>
+                    <button className="inline-flex items-center gap-1 text-[10.5px] font-bold text-[#9a3f34] transition hover:text-[#7c2e25]" onClick={() => removeFromCart(item.id)} type="button"><Trash2 size={12} /> Remove</button>
+                  </span>
                 </span>
                 <strong className="shrink-0 text-[11.5px]">{formatINR(item.pricePaise * item.qty)}</strong>
               </li>
@@ -297,6 +338,65 @@ export default function CheckoutClient() {
           </div>
         </aside>
       </form>
+
+      {paymentNotice && (
+        <div
+          aria-modal="true"
+          className="fixed inset-0 z-[130] flex items-center justify-center bg-[#0d1f14]/55 px-4 backdrop-blur-sm [animation:jm-fade_.18s_ease]"
+          onClick={() => setPaymentNotice(null)}
+          role="dialog"
+        >
+          <div
+            className="relative w-full max-w-[420px] rounded-[22px] border border-[#e0e9de] bg-white p-6 shadow-[0_40px_90px_-30px_rgba(11,32,20,.7)] [animation:jm-pop_.24s_cubic-bezier(.2,.8,.25,1)]"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              aria-label="Close"
+              className="absolute right-3.5 top-3.5 grid h-8 w-8 place-items-center rounded-full text-[#6b7d70] transition hover:bg-[#eef3ec] hover:text-[#153c28]"
+              onClick={() => setPaymentNotice(null)}
+              type="button"
+            >
+              <X size={17} />
+            </button>
+            <span className={`grid h-12 w-12 place-items-center rounded-full ${paymentNotice.tone === "cancelled" ? "bg-[#fdf3e2] text-[#8a5713]" : "bg-[#fbe9e8] text-[#8c2f27]"}`}>
+              {paymentNotice.tone === "cancelled" ? <RotateCcw size={22} /> : <XCircle size={22} />}
+            </span>
+            <h2 className="mt-4 text-[21px] font-extrabold tracking-[-.05em] text-[#112418]">
+              {paymentNotice.tone === "cancelled" ? "Payment cancelled" : "Payment failed"}
+            </h2>
+            <p className="mt-2 text-[12.5px] leading-relaxed text-[#5b6f60]">
+              {paymentNotice.tone === "cancelled"
+                ? "No payment was taken and nothing was charged. Your items are still in your cart."
+                : paymentNotice.message || "No payment was taken and nothing was charged. Your items are still in your cart."}
+            </p>
+            <p className="mt-2 text-[11.5px] text-[#6b7d70]">
+              Order <strong className="text-[#263c2c]">{paymentNotice.orderId}</strong> is saved as unpaid — you can pay later from your orders.
+            </p>
+            <div className="mt-5 flex flex-col gap-2">
+              <button
+                className="flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#153c28] px-5 text-[12.5px] font-extrabold text-white transition hover:bg-[#1d5136]"
+                onClick={() => { const order = pendingOrder; setPaymentNotice(null); if (order) startPayment(order); }}
+                type="button"
+              >
+                <RotateCcw size={15} /> Retry payment
+              </button>
+              <Link
+                className="flex min-h-[44px] items-center justify-center rounded-full border border-[#cbdfcd] bg-white px-5 text-[12.5px] font-extrabold text-[#153c28] transition hover:bg-[#f3f8f2]"
+                href={`/order/${encodeURIComponent(paymentNotice.orderId)}`}
+              >
+                View order
+              </Link>
+              <button
+                className="flex min-h-[44px] items-center justify-center rounded-full px-5 text-[12.5px] font-extrabold text-[#5b6f60] transition hover:text-[#153c28]"
+                onClick={() => setPaymentNotice(null)}
+                type="button"
+              >
+                Keep shopping
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

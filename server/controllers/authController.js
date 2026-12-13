@@ -1,4 +1,4 @@
-import { getActor, authenticate, authenticateGoogle, createSession, issueReset, logout as revokeSession, publicUser, register as registerUser, resetPassword, updateProfile } from '../services/authService.js';
+import { getActor, authenticate, authenticateGoogle, authenticateOtp, createSession, issueReset, logout as revokeSession, publicUser, register as registerUser, requestOtp, resetPassword, updateProfile } from '../services/authService.js';
 import { notify } from '../services/notificationService.js';
 import { site } from '../utils/links.js';
 import { setSessionCookie, clearSessionCookie } from '../utils/token.js';
@@ -22,6 +22,15 @@ export async function login(req,res) {
 }
 export async function google(req,res) {
   const user=await authenticateGoogle(req.body);
+  const session=await createSession(user);
+  setSessionCookie(res,session);
+  send(res,{user:publicUser(user)});
+}
+export async function otpRequest(req,res) {
+  send(res,await requestOtp(req.body));
+}
+export async function otpVerify(req,res) {
+  const user=await authenticateOtp(req.body);
   const session=await createSession(user);
   setSessionCookie(res,session);
   send(res,{user:publicUser(user)});

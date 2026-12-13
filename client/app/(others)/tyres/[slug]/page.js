@@ -1,16 +1,22 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import {
+  ArrowUpRight,
   BadgeCheck,
   ChevronRight,
   CircleCheck,
   MapPin,
+  MessageCircle,
+  Phone,
   ShieldCheck,
   Truck,
   Wrench,
 } from "lucide-react";
-import { getProduct } from "@/lib/backend";
+import { apiGet, getProduct } from "@/lib/backend";
+import { business } from "@/lib/data/business";
+import { formatEnquiry, whatsappLink } from "@/lib/data/enquiry";
 import { formatINR } from "@/lib/data/money";
+import ProductCard from "@/components/catalogue/ProductCard";
 import ProductGallery from "@/components/catalogue/ProductGallery";
 import ProductBuyBox from "@/components/catalogue/ProductBuyBox";
 
@@ -45,6 +51,22 @@ export default async function ProductPage({ params }) {
     ["SKU", product.sku],
   ];
   const inStock = Number(product.stockQty) > 0;
+  let similar = [];
+  try {
+    const byCategory = await apiGet(
+      `products?category=${encodeURIComponent(product.category)}&limit=9&sort=newest`,
+    );
+    similar = (byCategory.items || []).filter((item) => item.id !== product.id);
+  } catch {}
+  if (!similar.length) {
+    try {
+      const bySize = await apiGet(
+        `products?size=${encodeURIComponent(product.tyre.size)}&limit=9&sort=newest`,
+      );
+      similar = (bySize.items || []).filter((item) => item.id !== product.id);
+    } catch {}
+  }
+  similar = similar.slice(0, 8);
   return (
     <article className="mx-auto w-full max-w-[1440px] px-5 pb-14 pt-3 sm:px-8 sm:pt-5 lg:px-10">
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-[11px] font-semibold text-[#64796a]">
@@ -138,6 +160,53 @@ export default async function ProductPage({ params }) {
           </Link>
         </section>
       </div>
+
+      <section aria-labelledby="similar-heading" className="mt-12">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span className="text-[10px] font-extrabold uppercase tracking-[.16em] text-[#3d7650]">You may also like</span>
+            <h2 className="mt-1.5 text-[26px] font-extrabold tracking-[-.06em] sm:text-[32px]" id="similar-heading">Similar tyres</h2>
+          </div>
+          <Link className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#c5d8c5] bg-white px-4 text-[12px] font-bold text-[#173d28] hover:bg-[#f2f7f0]" href={`/find-tyres?category=${encodeURIComponent(product.category)}`}>
+            See all {product.category} tyres <ChevronRight aria-hidden="true" size={15} />
+          </Link>
+        </div>
+        {similar.length ? (
+          <div aria-label="Similar products" className="mt-5 flex snap-x snap-mandatory gap-4 overflow-x-auto pb-3 [scrollbar-width:thin]">
+            {similar.map((item) => (
+              <div className="w-[264px] shrink-0 snap-start max-[420px]:w-[78%]" key={item.id}>
+                <ProductCard product={item} />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <p className="mt-5 rounded-2xl border border-[#e3ebe0] bg-[#f9fbf8] p-6 text-[13px] leading-relaxed text-[#526857]">
+            No similar tyres are listed right now. <Link className="font-extrabold text-[#285d3b] underline" href="/find-tyres">Browse all tyres</Link> to compare the full catalogue.
+          </p>
+        )}
+      </section>
+
+      <section aria-label="Contact us for other tyres" className="mt-12 flex flex-col justify-between gap-6 rounded-[22px] bg-[#eef4ed] px-6 py-8 sm:flex-row sm:items-center sm:px-9 sm:py-9">
+        <div className="max-w-[620px]">
+          <h2 className="text-[24px] font-extrabold leading-[1.08] tracking-[-.05em] text-[#13281a] sm:text-[28px]">Need something else? Contact us.</h2>
+          <p className="mt-2 text-[13px] leading-relaxed text-[#4b6452]">
+            Can&rsquo;t find the exact size or brand? Tell the Mulund West team what you drive or the size on your sidewall and we&rsquo;ll check options and fitted pricing.
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <Link className="inline-flex min-h-[45px] items-center justify-center gap-2 rounded-full bg-[#173d28] px-5 text-[12.5px] font-extrabold text-white transition hover:bg-[#2b6542]" href="/contact">
+            Contact us <ArrowUpRight aria-hidden="true" size={16} />
+          </Link>
+          <a className="inline-flex min-h-[45px] items-center justify-center gap-2 rounded-full border border-[#c5d8c5] bg-white px-5 text-[12.5px] font-extrabold text-[#173d28] transition hover:bg-[#f2f7f0]" href={business.phoneHref}>
+            <Phone aria-hidden="true" size={16} />
+            Call {business.phoneDisplay}
+          </a>
+          <a className="inline-flex min-h-[45px] items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 text-[12.5px] font-extrabold text-[#0b3d1e] transition hover:brightness-95" href={whatsappLink(formatEnquiry())} rel="noopener noreferrer" target="_blank">
+            <MessageCircle aria-hidden="true" size={16} />
+            WhatsApp
+          </a>
+        </div>
+      </section>
     </article>
   );
 }

@@ -1,5 +1,5 @@
 import { ArrowUpRight, Clock, MapPin, MessageCircle, Phone } from "lucide-react";
-import PageIntro from "@/components/ui/PageIntro";
+import Assets from "@/assets/Assets";
 import QuoteEnquiry from "@/components/sections/QuoteEnquiry";
 import InfoSteps from "@/components/ui/InfoSteps";
 import LocationPanel from "@/components/sections/LocationPanel";
@@ -48,43 +48,85 @@ export default function ContactPage() {
     },
   ];
 
+  const messageHref = whatsappLink(formatEnquiry());
+
   return (
     <div className="content-page">
-      <PageIntro
-        eyebrow="Contact & directions"
-        title="Around the corner. Here to help."
-        description="Tell the Mulund West team what you drive or what you need help with. For urgent issues, call; for current opening hours, check the Maps listing before travelling."
-        image="Storefront"
-        imageAlt="Photograph of J.M. Tyre Services signboard in Mulund West"
-        action="Get directions"
-        actionHref={business.mapHref}
-      />
+      <header className="relative isolate overflow-hidden rounded-[26px] bg-[#12271a] text-white">
+        <img
+          alt=""
+          aria-hidden="true"
+          className="absolute inset-0 h-full w-full object-cover object-center opacity-45"
+          height="900"
+          loading="eager"
+          src={Assets.Storefront}
+          width="1600"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-r from-[#0a1a10] via-[#0a1a10]/88 to-[#0a1a10]/25"
+        />
+        <div className="relative z-10 flex min-h-[430px] flex-col justify-center p-7 sm:p-10 lg:p-14">
+          <div className="max-w-[700px]">
+            <SectionTag>Contact &amp; directions</SectionTag>
+            <h1 className="mt-4 text-[clamp(36px,5vw,60px)] font-extrabold leading-[1.02] tracking-[-.05em] [text-wrap:balance]">
+              Around the corner.
+              <br />
+              Here to help.
+            </h1>
+            <p className="mt-4 max-w-[540px] text-[14px] leading-relaxed text-[#d6e6d8] sm:text-[15px]">
+              Tell the Mulund West team what you drive or what you need help
+              with. For urgent issues, call; for current opening hours, check
+              the Maps listing before travelling.
+            </p>
+            <div className="mt-7 flex flex-wrap items-center gap-2.5">
+              <a
+                className="inline-flex min-h-[43px] items-center justify-center gap-2 rounded-full bg-white px-5 text-[12px] font-extrabold text-[#12251a] transition hover:-translate-y-0.5 hover:bg-[#eaf3e7]"
+                href={messageHref}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <MessageCircle aria-hidden="true" size={17} />
+                Ask on WhatsApp
+                <ArrowUpRight aria-hidden="true" size={15} />
+              </a>
+              <a
+                className="inline-flex min-h-[43px] items-center justify-center gap-2 rounded-full border border-white/35 bg-white/5 px-5 text-[12px] font-extrabold text-white backdrop-blur-sm transition hover:bg-white/15"
+                href={business.phoneHref}
+              >
+                <Phone aria-hidden="true" size={16} />
+                Call the shop
+              </a>
+            </div>
+          </div>
+        </div>
+      </header>
 
       <section
         aria-label="Ways to reach J.M. Tyre Services"
-        className="page-block grid gap-5 md:grid-cols-2"
+        className="page-block grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
       >
         {cards.map(({ Icon, title, copy, href, label, external }) => (
           <div
-            className="flex min-h-[225px] flex-col rounded-[20px] border border-[#e0eae0] bg-[#f8faf7] p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-[#9eb9a1] hover:shadow-[0_12px_30px_rgba(20,45,28,0.06)] sm:p-7"
+            className="group flex h-full flex-col rounded-2xl border border-[#e2ebe0] bg-[#f8faf7] p-5 transition-all duration-200 hover:-translate-y-1 hover:border-[#9eb9a1] hover:bg-white hover:shadow-[0_18px_36px_-24px_rgba(20,45,28,.5)]"
             key={title}
           >
-            <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-[#e5f0e4] text-[#245e3b]">
-              <Icon aria-hidden="true" size={22} />
+            <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-[#e5f0e4] text-[#245e3b] transition-colors duration-200 group-hover:bg-[#173e29] group-hover:text-white">
+              <Icon aria-hidden="true" size={19} />
             </span>
-            <h2 className="mt-4 text-[22px] font-extrabold tracking-[-.03em] text-[#13281a]">
+            <h2 className="mt-3.5 text-[16px] font-extrabold leading-tight tracking-[-.025em] text-[#13281a]">
               {title}
             </h2>
-            <p className="mt-2 max-w-[490px] text-[13.5px] leading-relaxed text-[#536657]">
+            <p className="mt-2 text-[12.5px] leading-relaxed text-[#536657]">
               {copy}
             </p>
             <a
-              className="mt-auto inline-flex w-fit items-center gap-1.5 pt-5 text-[13px] font-extrabold text-[#1e5233] underline decoration-[#8cb398] underline-offset-4 hover:text-[#11351f]"
+              className="mt-auto inline-flex w-fit items-center gap-1.5 pt-4 text-[12px] font-extrabold text-[#1e5233] underline decoration-[#8cb398] underline-offset-4 hover:text-[#11351f]"
               href={href}
               rel={external ? "noopener noreferrer" : undefined}
               target={external ? "_blank" : undefined}
             >
-              {label} <ArrowUpRight aria-hidden="true" size={15} />
+              {label} <ArrowUpRight aria-hidden="true" size={14} />
             </a>
           </div>
         ))}
@@ -115,14 +157,14 @@ export default function ContactPage() {
 
       <QuoteEnquiry />
 
-      <section className="page-block page-centered grid gap-7 border-y border-[#e1e9e0] py-9 lg:grid-cols-[.55fr_1fr]">
+      <section className="page-block page-centered grid gap-7  py-9 lg:grid-cols-[.55fr_1fr]">
         <div>
           <SectionTag>Before visiting</SectionTag>
           <h2 className="mt-4 text-[32px] font-extrabold leading-[1.08] tracking-[-.035em] text-[#112418] sm:text-[36px]">
             Good to know.
           </h2>
         </div>
-        <div className="divide-y divide-[#dfe8de] border-y border-[#dfe8de]">
+        <div className="divide-y divide-[#dfe8de] ">
           <details className="py-4">
             <summary className="cursor-pointer px-1 text-[15px] font-extrabold text-[#152d1d]">
               Is my WhatsApp message sent from this page?

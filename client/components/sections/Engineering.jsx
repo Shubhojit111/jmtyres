@@ -1,31 +1,74 @@
 /* Engineering.jsx — interactive service tabs and the reference's one-large/two-small workshop layout. */
 "use client";
 import { CircleCheck, Layers3, ShieldCheck } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Assets from "@/assets/Assets";
 import PillLink from "@/components/ui/PillLink";
 import { serviceTabs } from "@/lib/data/services";
 
 export default function Engineering() {
   const [activeId, setActiveId] = useState(serviceTabs[0].id);
+  const [servicesOpen, setServicesOpen] = useState(null);
+  const sectionRef = useRef(null);
   const active = serviceTabs.find((item) => item.id === activeId);
+  const servicesCollapsed = servicesOpen === false;
+
+  // Progressive enhancement: the icon button stays a visible, focusable trigger
+  // without JavaScript. Once mounted, the three service buttons arm themselves
+  // hidden and reveal, staggered, when the section scrolls into view.
+  useEffect(() => {
+    const node = sectionRef.current;
+    if (!node) return;
+    if (
+      typeof IntersectionObserver === "undefined" ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      setServicesOpen(true);
+      return;
+    }
+    if (node.getBoundingClientRect().top < window.innerHeight * 0.9) {
+      setServicesOpen(true);
+      return;
+    }
+    setServicesOpen(false);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setServicesOpen(true);
+            observer.disconnect();
+          }
+        }
+      },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <section
-      className="engineering-section section-inset [margin-top:48px] [padding-top:24px] [border-top:1px_solid_#e9eae8] max-[720px]:[margin-top:30px] max-[720px]:[padding-top:23px] [margin-left:16px] [margin-right:16px] max-[720px]:[margin-left:9px] max-[720px]:[margin-right:9px]"
+      className="engineering-section section-inset [margin-top:48px] [padding-top:24px] max-[720px]:[margin-top:30px] max-[720px]:[padding-top:23px] [margin-left:16px] [margin-right:16px] max-[720px]:[margin-left:9px] max-[720px]:[margin-right:9px]"
       id="technology"
+      ref={sectionRef}
     >
       <div className="engineering-heading [display:flex] [justify-content:space-between] [align-items:flex-start] [height:170px] [&_h2]:[width:438px] [&_h2]:[margin:0] [&_h2]:[font-size:44px] [&_h2]:[font-weight:800] [&_h2]:[letter-spacing:-.083em] [&_h2]:[line-height:.99] max-[1250px]:[&_h2]:[width:39%] max-[970px]:[&_h2]:[font-size:39px] max-[720px]:[display:flex] max-[720px]:[flex-direction:column] max-[720px]:[height:auto] max-[720px]:[gap:21px] max-[720px]:[&_h2]:[width:100%] max-[720px]:[&_h2]:[font-size:38px]">
         <div className="engineering-heading-left [display:flex] [align-items:flex-start] [justify-content:space-between] [gap:42px] [width:58%] [padding:14px_12px_0_12px] max-[1250px]:[width:60%] max-[720px]:[width:100%] max-[720px]:[align-items:center] max-[720px]:[gap:8px] max-[720px]:[padding:0_3px]">
-          <span
-            aria-hidden="true"
-            className="engineering-emblem [display:inline-flex] [align-items:center] [justify-content:center] [width:56px] [height:56px] [border-radius:50%] [background:#0d3220] [color:#fff] [flex:0_0_auto] max-[720px]:[width:45px] max-[720px]:[height:45px]"
+          <button
+            aria-controls="engineering-tabs"
+            aria-expanded={servicesOpen !== false}
+            aria-label="Toggle our wheel-care services"
+            className="engineering-emblem [display:inline-flex] [align-items:center] [justify-content:center] [width:56px] [height:56px] [padding:0] [border:0] [border-radius:50%] [background:#0d3220] [color:#fff] [flex:0_0_auto] [transition:background_.2s_ease] [&:hover]:[background:#173d28] max-[720px]:[width:45px] max-[720px]:[height:45px]"
+            onClick={() => setServicesOpen((value) => value !== true)}
+            type="button"
           >
-            <Layers3 size={23} strokeWidth={1.6} />
-          </span>
+            <Layers3 aria-hidden="true" size={23} strokeWidth={1.6} />
+          </button>
           <div
+            aria-hidden={servicesCollapsed || undefined}
             aria-label="Explore our services"
-            className="engineering-tabs [display:flex] [align-items:center] [gap:6px] [padding-top:16px] [&_button]:[height:31px] [&_button]:[padding:0_13px] [&_button]:[border:1px_solid_#cfd5cb] [&_button]:[border-radius:999px] [&_button]:[background:#fff] [&_button]:[color:#1c251d] [&_button]:[font-size:11px] [&_button]:[font-weight:750] [&_button]:[white-space:nowrap] [&_button]:[transition:color_.2s_ease,_background_.2s_ease] [&_button:hover]:[background:#edf3e9] [&_button.active]:[background:#476a47] [&_button.active]:[color:#fff] [&_button.active]:[border-color:#476a47] max-[970px]:[gap:3px] max-[970px]:[&_button]:[padding:0_8px] max-[970px]:[&_button]:[font-size:10px] max-[720px]:[padding-top:0] max-[720px]:[gap:3px] max-[720px]:[&_button]:[font-size:9px] max-[720px]:[&_button]:[padding:0_7px] max-[720px]:[&_button]:[height:27px] max-[375px]:[&_button]:[font-size:8px] max-[375px]:[&_button]:[padding:0_5px]"
+            className={`engineering-tabs [display:flex] [align-items:center] [gap:6px] [padding-top:16px] [&_button]:[height:31px] [&_button]:[padding:0_13px] [&_button]:[border:1px_solid_#cfd5cb] [&_button]:[border-radius:999px] [&_button]:[background:#fff] [&_button]:[color:#1c251d] [&_button]:[font-size:11px] [&_button]:[font-weight:750] [&_button]:[white-space:nowrap] [&_button]:[transition:color_.2s_ease,_background_.2s_ease,_opacity_.5s_ease,_transform_.55s_cubic-bezier(.2,.7,.25,1)] [&_button:hover]:[background:#edf3e9] [&_button.active]:[background:#476a47] [&_button.active]:[color:#fff] [&_button.active]:[border-color:#476a47] max-[970px]:[gap:3px] max-[970px]:[&_button]:[padding:0_8px] max-[970px]:[&_button]:[font-size:10px] max-[720px]:[padding-top:0] max-[720px]:[gap:3px] max-[720px]:[&_button]:[font-size:9px] max-[720px]:[&_button]:[padding:0_7px] max-[720px]:[&_button]:[height:27px] max-[375px]:[&_button]:[font-size:8px] max-[375px]:[&_button]:[padding:0_5px] ${servicesCollapsed ? "[&_button]:[opacity:0] [&_button]:[pointer-events:none] [&_button]:[transform:translateX(-18px)]" : "[&_button]:[opacity:1] [&_button]:[transform:translateX(0)]"}`}
+            id="engineering-tabs"
             role="tablist"
           >
             {serviceTabs.map((item, index) => (
@@ -53,6 +96,8 @@ export default function Engineering() {
                   document.getElementById(`service-tab-${next.id}`)?.focus();
                 }}
                 role="tab"
+                style={{ transitionDelay: servicesOpen ? `${index * 110}ms` : "0ms" }}
+                tabIndex={servicesCollapsed ? -1 : undefined}
                 type="button"
               >
                 {item.label}

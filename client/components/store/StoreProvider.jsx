@@ -1,9 +1,12 @@
 "use client";
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
+import { AlertTriangle, Heart, Lock, MessageCircle, ShoppingCart, X } from "lucide-react";
+import { business } from "@/lib/data/business";
 
 const StoreContext = createContext(null);
 const CART_KEY = "jm_cart_v1";
 const WISHLIST_KEY = "jm_wishlist_v1";
+const MAX_QTY = 20;
 
 function productSummary(product) {
   return {
@@ -20,10 +23,29 @@ function productSummary(product) {
   };
 }
 
+function stockCap(item) {
+  const stock = Number(item?.stockQty) || 0;
+  return stock > 0 ? Math.min(stock, MAX_QTY) : MAX_QTY;
+}
+
+function sameOriginPath() {
+  if (typeof window === "undefined") return "/";
+  return `${window.location.pathname}${window.location.search}${window.location.hash}`;
+}
+
+function loginHref(next) {
+  return `/account?next=${encodeURIComponent(next)}`;
+}
+
 export function StoreProvider({ children }) {
   const [cart, setCart] = useState([]);
   const [wishlist, setWishlist] = useState([]);
   const [ready, setReady] = useState(false);
+  const [user, setUser] = useState(undefined);
+  const [loginPrompt, setLoginPrompt] = useState(null);
+  const [limitNotice, setLimitNotice] = useState(null);
+  const [stockNotice, setStockNotice] = useState(null);
+  const cartRef = useRef([]);
 
   useEffect(() => {
     try {
@@ -37,6 +59,21 @@ export function StoreProvider({ children }) {
     setReady(true);
   }, []);
 
+  useEffect(() => { cartRef.current = cart; }, [cart]);
+
+  useEffect(() => {
+    let alive = true;
+    const load = () => {
+      fetch("/api/auth/me", { cache: "no-store" })
+        .then(r => r.json())
+        .then(data => { if (alive) setUser(data.user || null); })
+        .catch(() => { if (alive) setUser(null); });
+    };
+    load();
+    window.addEventListener("jm-auth-changed", load);
+    return () => { alive = false; window.removeEventListener("jm-auth-changed", load); };
+  }, []);
+
   useEffect(() => {
     if (!ready) return;
     try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch { /* storage may be unavailable */ }
@@ -46,51 +83,237 @@ export function StoreProvider({ children }) {
     try { localStorage.setItem(WISHLIST_KEY, JSON.stringify(wishlist)); } catch { /* storage may be unavailable */ }
   }, [wishlist, ready]);
 
+  useEffect(() => {
+    if (!loginPrompt && !limitNotice && !stockNotice) return;
+    const onKey = event => { if (event.key === "Escape") { setLoginPrompt(null); setLimitNotice(null); setStockNotice(null); } };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [loginPrompt, limitNotice, stockNotice]);
+
+  const requireAuth = useCallback(kind => {
+    if (!ready) return false;
+    setLoginPrompt({ kind });
+    return false;
+  }, [ready]);
+
+  // A signed-out visitor may browse, but cart/wishlist actions are gated here so
+  // every caller (home cards, product page, wishlist page) is covered.
+  const gate = useCallback(kind => {
+    if (user) return true;
+    if (user === undefined) return true; // Auth still resolving; let the action proceed.
+    return requireAuth(kind);
+  }, [user, requireAuth]);
+
   const addToCart = useCallback((product, quantity = 1) => {
-    const qty = Math.max(1, Math.min(20, Number(quantity) || 1));
+    if (!gate("cart")) return { blocked: true };
+    const qty = Math.max(1, Math.min(MAX_QTY, Number(quantity) || 1));
     const summary = productSummary(product);
+    const cap = stockCap(summary);
+    const existing = cartRef.current.find(item => item.id === summary.id);
+    const desired = (existing ? existing.qty : 0) + qty;
     setCart(current => {
-      const existing = current.find(item => item.id === summary.id);
-      if (existing) {
-        const stock = Number(summary.stockQty) || 0;
-        const nextQty = Math.min(stock || existing.qty + qty, existing.qty + qty, 20);
-        return current.map(item => item.id === summary.id ? { ...item, qty: nextQty } : item);
-      }
-      return [...current, { ...summary, qty: Math.min(qty, Number(summary.stockQty) || qty) }];
+      const found = current.find(item => item.id === summary.id);
+      const base = found ? found.qty : 0;
+      const capped = Math.min(base + qty, cap);
+      return found
+        ? current.map(item => item.id === summary.id ? { ...item, qty: capped } : item)
+        : [...current, { ...summary, qty: capped }];
     });
+    if (desired > cap) setLimitNotice({ name: summary.name, max: cap });
     return summary;
-  }, []);
+  }, [gate]);
 
   const updateQty = useCallback((id, quantity) => {
     setCart(current => current.map(item => {
       if (item.id !== id) return item;
-      const max = Number(item.stockQty) || 20;
-      return { ...item, qty: Math.max(1, Math.min(max, Number(quantity) || 1)) };
+      return { ...item, qty: Math.max(1, Math.min(stockCap(item), Number(quantity) || 1)) };
     }));
   }, []);
 
   const removeFromCart = useCallback(id => setCart(current => current.filter(item => item.id !== id)), []);
   const clearCart = useCallback(() => setCart([]), []);
 
+  // Out-of-stock tyres cannot be bought online; the shop arranges them by chat.
+  const notifyOutOfStock = useCallback(product => setStockNotice({
+    name: product.name,
+    brand: product.brand || "",
+    size: product.tyre?.size || "",
+  }), []);
+
   const toggleWishlist = useCallback(product => {
+    if (!gate("wishlist")) return { blocked: true };
     const summary = productSummary(product);
     setWishlist(current => current.some(item => item.id === summary.id)
       ? current.filter(item => item.id !== summary.id)
       : [...current, summary]);
     return summary;
-  }, []);
+  }, [gate]);
 
   const value = useMemo(() => {
     const cartCount = cart.reduce((sum, item) => sum + item.qty, 0);
     const cartTotalPaise = cart.reduce((sum, item) => sum + item.pricePaise * item.qty, 0);
     return {
-      ready, cart, wishlist, cartCount, cartTotalPaise,
-      addToCart, updateQty, removeFromCart, clearCart, toggleWishlist,
+      ready, cart, wishlist, cartCount, cartTotalPaise, user,
+      addToCart, updateQty, removeFromCart, clearCart, toggleWishlist, notifyOutOfStock,
       isWishlisted: id => wishlist.some(item => item.id === id),
     };
-  }, [ready, cart, wishlist, addToCart, updateQty, removeFromCart, clearCart, toggleWishlist]);
+  }, [ready, cart, wishlist, user, addToCart, updateQty, removeFromCart, clearCart, toggleWishlist, notifyOutOfStock]);
 
-  return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>;
+  const next = sameOriginPath();
+  const cartCopy = "Sign in to add tyres to your cart and check out in a couple of taps.";
+  const wishlistCopy = "Sign in to save tyres to your wishlist and compare them later.";
+  const promptCopy = loginPrompt?.kind === "wishlist" ? wishlistCopy : cartCopy;
+  const PromptIcon = loginPrompt?.kind === "wishlist" ? Heart : ShoppingCart;
+
+  const waMessage = limitNotice
+    ? `Hello J.M. Tyre Services. I need more than ${limitNotice.max} of "${limitNotice.name}". Please check availability.`
+    : "";
+
+  const stockMessage = stockNotice
+    ? `Hello J.M. Tyre Services. "${stockNotice.name}"${stockNotice.size ? ` (${stockNotice.size})` : ""} is showing as out of stock on the website. Please tell me when it is available.`
+    : "";
+
+  return (
+    <StoreContext.Provider value={value}>
+      {children}
+
+      {loginPrompt && (
+        <div
+          aria-modal="true"
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-[#0d1f14]/55 px-4 backdrop-blur-sm [animation:jm-fade_.18s_ease]"
+          onClick={() => setLoginPrompt(null)}
+          role="dialog"
+        >
+          <div
+            className="relative w-full max-w-[400px] rounded-[22px] border border-[#e0e9de] bg-white p-6 shadow-[0_40px_90px_-30px_rgba(11,32,20,.7)] [animation:jm-pop_.24s_cubic-bezier(.2,.8,.25,1)]"
+            onClick={event => event.stopPropagation()}
+          >
+            <button
+              aria-label="Close"
+              className="absolute right-3.5 top-3.5 grid h-8 w-8 place-items-center rounded-full text-[#6b7d70] transition hover:bg-[#eef3ec] hover:text-[#153c28]"
+              onClick={() => setLoginPrompt(null)}
+              type="button"
+            >
+              <X size={17} />
+            </button>
+            <span className="grid h-12 w-12 place-items-center rounded-full bg-[#eaf3e8] text-[#235c38]">
+              <PromptIcon size={22} />
+            </span>
+            <h2 className="mt-4 flex items-center gap-2 text-[21px] font-extrabold tracking-[-.05em] text-[#112418]">
+              <Lock className="text-[#2f6b45]" size={17} /> Sign in to continue
+            </h2>
+            <p className="mt-2 text-[12.5px] leading-relaxed text-[#5b6f60]">{promptCopy}</p>
+            <div className="mt-5 flex flex-col gap-2">
+              <a className="flex min-h-[44px] items-center justify-center rounded-full bg-[#153c28] px-5 text-[12.5px] font-extrabold text-white transition hover:bg-[#1d5136]" href={loginHref(next)}>
+                Sign in
+              </a>
+              <a className="flex min-h-[44px] items-center justify-center rounded-full border border-[#cbdfcd] bg-white px-5 text-[12.5px] font-extrabold text-[#153c28] transition hover:bg-[#f3f8f2]" href={loginHref(next)}>
+                Create an account
+              </a>
+            </div>
+            <p className="mt-3 text-center text-[10.5px] text-[#6b7d70]">Use email, mobile OTP or Google — whichever is easiest.</p>
+          </div>
+        </div>
+      )}
+
+      {limitNotice && (
+        <div
+          aria-modal="true"
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-[#0d1f14]/55 px-4 backdrop-blur-sm [animation:jm-fade_.18s_ease]"
+          onClick={() => setLimitNotice(null)}
+          role="dialog"
+        >
+          <div
+            className="relative w-full max-w-[400px] rounded-[22px] border border-[#e6e0cf] bg-white p-6 shadow-[0_40px_90px_-30px_rgba(11,32,20,.7)] [animation:jm-pop_.24s_cubic-bezier(.2,.8,.25,1)]"
+            onClick={event => event.stopPropagation()}
+          >
+            <button
+              aria-label="Close"
+              className="absolute right-3.5 top-3.5 grid h-8 w-8 place-items-center rounded-full text-[#6b7d70] transition hover:bg-[#f3efe4] hover:text-[#153c28]"
+              onClick={() => setLimitNotice(null)}
+              type="button"
+            >
+              <X size={17} />
+            </button>
+            <span className="grid h-12 w-12 place-items-center rounded-full bg-[#fdf3e2] text-[#8a5713]">
+              <AlertTriangle size={22} />
+            </span>
+            <h2 className="mt-4 text-[21px] font-extrabold tracking-[-.05em] text-[#112418]">Stock limit reached</h2>
+            <p className="mt-2 text-[12.5px] leading-relaxed text-[#5b6f60]">
+              You&apos;ve reached the maximum available quantity ({limitNotice.max}) for <strong className="text-[#263c2c]">{limitNotice.name}</strong>.
+            </p>
+            <p className="mt-2 text-[12.5px] leading-relaxed text-[#5b6f60]">Need more than that? Our team can arrange it.</p>
+            <div className="mt-5 flex flex-col gap-2">
+              <a
+                className="flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 text-[12.5px] font-extrabold text-[#0b2e17] transition hover:brightness-95"
+                href={`https://wa.me/${business.whatsappNumber}?text=${encodeURIComponent(waMessage)}`}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                Contact us on WhatsApp
+              </a>
+              <button
+                className="flex min-h-[44px] items-center justify-center rounded-full border border-[#dbe6d9] bg-white px-5 text-[12.5px] font-extrabold text-[#153c28] transition hover:bg-[#f3f8f2]"
+                onClick={() => setLimitNotice(null)}
+                type="button"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {stockNotice && (
+        <div
+          aria-modal="true"
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-[#0d1f14]/55 px-4 backdrop-blur-sm [animation:jm-fade_.18s_ease]"
+          onClick={() => setStockNotice(null)}
+          role="dialog"
+        >
+          <div
+            className="relative w-full max-w-[400px] rounded-[22px] border border-[#e6e0cf] bg-white p-6 shadow-[0_40px_90px_-30px_rgba(11,32,20,.7)] [animation:jm-pop_.24s_cubic-bezier(.2,.8,.25,1)]"
+            onClick={event => event.stopPropagation()}
+          >
+            <button
+              aria-label="Close"
+              className="absolute right-3.5 top-3.5 grid h-8 w-8 place-items-center rounded-full text-[#6b7d70] transition hover:bg-[#f3efe4] hover:text-[#153c28]"
+              onClick={() => setStockNotice(null)}
+              type="button"
+            >
+              <X size={17} />
+            </button>
+            <span className="grid h-12 w-12 place-items-center rounded-full bg-[#fdf3e2] text-[#8a5713]">
+              <AlertTriangle size={22} />
+            </span>
+            <h2 className="mt-4 text-[21px] font-extrabold tracking-[-.05em] text-[#112418]">Out of stock</h2>
+            <p className="mt-2 text-[12.5px] leading-relaxed text-[#5b6f60]">
+              <strong className="text-[#263c2c]">{stockNotice.name}</strong>
+              {stockNotice.size ? ` (${stockNotice.size})` : ""} is not available right now. Message us on WhatsApp and
+              our team will tell you the moment it is back in stock.
+            </p>
+            <div className="mt-5 flex flex-col gap-2">
+              <a
+                className="flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 text-[12.5px] font-extrabold text-[#0b2e17] transition hover:brightness-95"
+                href={`https://wa.me/${business.whatsappNumber}?text=${encodeURIComponent(stockMessage)}`}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <MessageCircle size={15} /> Contact us on WhatsApp
+              </a>
+              <button
+                className="flex min-h-[44px] items-center justify-center rounded-full border border-[#dbe6d9] bg-white px-5 text-[12.5px] font-extrabold text-[#153c28] transition hover:bg-[#f3f8f2]"
+                onClick={() => setStockNotice(null)}
+                type="button"
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+    </StoreContext.Provider>
+  );
 }
 
 export function useStore() {

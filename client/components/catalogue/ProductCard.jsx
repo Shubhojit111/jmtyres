@@ -1,22 +1,14 @@
 "use client";
-import { useState } from "react";
-import { ArrowUpRight, Check, Heart, ShoppingCart, ShieldCheck } from "lucide-react";
+import { ArrowUpRight, Heart, ShieldCheck } from "lucide-react";
+import AddToCartButton from "@/components/store/AddToCartButton";
 import { useStore } from "@/components/store/StoreProvider";
 import { formatINR } from "@/lib/data/money";
 
 export default function ProductCard({ product }) {
-  const { addToCart, toggleWishlist, isWishlisted } = useStore();
-  const [added, setAdded] = useState(false);
+  const { toggleWishlist, isWishlisted } = useStore();
   const photo = product.images?.[0];
   const inStock = Number(product.stockQty) > 0;
   const saved = isWishlisted(product.id);
-
-  const add = () => {
-    if (!inStock) return;
-    addToCart(product, 1);
-    setAdded(true);
-    window.setTimeout(() => setAdded(false), 1400);
-  };
 
   return (
     <article className="group flex min-w-0 flex-col overflow-hidden rounded-[18px] border border-[#e2ebe1] bg-white transition-shadow hover:shadow-[0_14px_38px_rgba(19,42,27,.09)]">
@@ -31,11 +23,16 @@ export default function ProductCard({ product }) {
         <button
           aria-label={saved ? "Remove from wishlist" : "Add to wishlist"}
           aria-pressed={saved}
-          className={`absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur transition ${saved ? "border-[#173d28] bg-[#173d28] text-white" : "border-white/70 bg-white/90 text-[#1c3a26] hover:bg-white"}`}
+          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/70 bg-white/90 backdrop-blur transition duration-200 hover:bg-white"
           onClick={() => toggleWishlist(product)}
           type="button"
         >
-          <Heart aria-hidden="true" fill={saved ? "currentColor" : "none"} size={16} />
+          <Heart
+            aria-hidden="true"
+            className={`transition-all duration-200 ${saved ? "scale-110 text-[#c2384a]" : "text-[#1c3a26]"}`}
+            fill={saved ? "currentColor" : "none"}
+            size={16}
+          />
         </button>
         {product.isDemo && <span className="absolute left-3 top-3 rounded-full bg-[#102c1d] px-2.5 py-1 text-[9px] font-extrabold tracking-wide text-white">DEMO</span>}
         {!inStock && <span className="absolute bottom-3 left-3 rounded-full bg-[#7b2f27] px-2.5 py-1 text-[9.5px] font-extrabold text-white">Out of stock</span>}
@@ -58,14 +55,7 @@ export default function ProductCard({ product }) {
         </div>
 
         <div className="mt-3.5 grid grid-cols-[minmax(0,1fr)_auto] gap-2">
-          <button
-            className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full px-3 text-[11.5px] font-extrabold transition ${inStock ? "bg-[#163b27] text-white hover:bg-[#286246]" : "cursor-not-allowed bg-[#eef1ed] text-[#7b8a7d]"}`}
-            disabled={!inStock}
-            onClick={add}
-            type="button"
-          >
-            {added ? <><Check aria-hidden="true" size={14} /> Added</> : <><ShoppingCart aria-hidden="true" size={14} /> Add to cart</>}
-          </button>
+          <AddToCartButton className="w-full" product={product} variant="card" />
           <a aria-label={`View ${product.name}`} className="inline-flex h-[40px] w-[40px] items-center justify-center rounded-full border border-[#c7d7c7] text-[#1c4a2f] hover:bg-[#eef5ec]" href={`/tyres/${product.slug}`}>
             <ArrowUpRight aria-hidden="true" size={15} />
           </a>

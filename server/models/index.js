@@ -1,6 +1,7 @@
 import { users, userIndexes } from './UserModel.js';
 import { sessions, sessionIndexes } from './SessionModel.js';
 import { passwordResets, passwordResetIndexes } from './PasswordResetModel.js';
+import { otpCodes, otpIndexes } from './OtpModel.js';
 import { products, productIndexes } from './ProductModel.js';
 import { purchaseRequests, purchaseRequestIndexes } from './PurchaseRequestModel.js';
 import { orders, orderIndexes } from './OrderModel.js';
@@ -18,6 +19,7 @@ export async function ensureIndexes(db) {
     users(db).createIndexes(userIndexes),
     sessions(db).createIndexes(sessionIndexes),
     passwordResets(db).createIndexes(passwordResetIndexes),
+    otpCodes(db).createIndexes(otpIndexes),
     products(db).createIndexes(productIndexes),
     purchaseRequests(db).createIndexes(purchaseRequestIndexes),
     orders(db).createIndexes(orderIndexes),

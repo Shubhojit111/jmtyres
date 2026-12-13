@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -12,6 +12,7 @@ import {
   PackageCheck,
   ShieldCheck,
   Truck,
+  X,
   XCircle,
 } from "lucide-react";
 import { formatDate, formatINR, statusLabel } from "@/lib/data/money";
@@ -30,7 +31,20 @@ export default function OrderDetailsClient({ initialOrder }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [popup, setPopup] = useState(null);
   const router = useRouter();
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const flag = params.get("paid") ? "paid" : params.get("placed") ? "placed" : "";
+    if (!flag) return;
+    setPopup(
+      flag === "paid"
+        ? { tone: "success", title: "Payment successful", message: "Your payment was received and the order is confirmed. We will update you as it moves through fitting and delivery." }
+        : { tone: "success", title: "Order placed", message: "Your cash-on-delivery order is confirmed. Pay when your tyres arrive or are fitted." },
+    );
+    window.history.replaceState({}, "", window.location.pathname);
+  }, []);
 
   const online = order.paymentMethod !== "cod";
   const paid = order.paymentStatus === "paid";
@@ -62,7 +76,7 @@ export default function OrderDetailsClient({ initialOrder }) {
         const demoData = await demo.json();
         if (!demo.ok) throw Error(demoData.error || "Demo payment failed.");
         setOrder(demoData.order);
-        setNotice("Demo payment recorded. No real money moved.");
+        setPopup({ tone: "success", title: "Payment successful", message: "Demo payment recorded. No real money moved, but this order is now marked paid." });
         router.refresh();
         return;
       }
@@ -105,10 +119,13 @@ export default function OrderDetailsClient({ initialOrder }) {
           return;
         }
         setOrder(data.order);
-        setNotice("Payment verified. Your order is confirmed.");
+        setPopup({ tone: "success", title: "Payment successful", message: "Your payment was verified and the order is confirmed." });
         router.refresh();
       },
-      modal: { ondismiss: () => setNotice("Checkout closed. Your order is saved; you can pay later from this page.") },
+      modal: { ondismiss: () => setPopup({ tone: "cancelled", title: "Payment cancelled", message: "No payment was taken and nothing was charged. Your order is saved and you can pay later from this page." }) },
+    });
+    rzp.on("payment.failed", (response) => {
+      setPopup({ tone: "failed", title: "Payment failed", message: response?.error?.description || "The payment was declined by your bank. You can try again from this page." });
     });
     rzp.open();
   }
@@ -251,6 +268,53 @@ export default function OrderDetailsClient({ initialOrder }) {
           )}
         </aside>
       </div>
+
+      {popup && (
+        <div
+          aria-modal="true"
+          className="fixed inset-0 z-[130] flex items-center justify-center bg-[#0d1f14]/55 px-4 backdrop-blur-sm [animation:jm-fade_.18s_ease]"
+          onClick={() => setPopup(null)}
+          role="dialog"
+        >
+          <div
+            className="relative w-full max-w-[420px] rounded-[22px] border border-[#e0e9de] bg-white p-6 shadow-[0_40px_90px_-30px_rgba(11,32,20,.7)] [animation:jm-pop_.24s_cubic-bezier(.2,.8,.25,1)]"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <button
+              aria-label="Close"
+              className="absolute right-3.5 top-3.5 grid h-8 w-8 place-items-center rounded-full text-[#6b7d70] transition hover:bg-[#eef3ec] hover:text-[#153c28]"
+              onClick={() => setPopup(null)}
+              type="button"
+            >
+              <X size={17} />
+            </button>
+            <span className={`grid h-12 w-12 place-items-center rounded-full ${popup.tone === "success" ? "bg-[#e5f4ea] text-[#1d6338]" : popup.tone === "cancelled" ? "bg-[#fdf3e2] text-[#8a5713]" : "bg-[#fbe9e8] text-[#8c2f27]"}`}>
+              {popup.tone === "success" ? <CircleCheck size={22} /> : <XCircle size={22} />}
+            </span>
+            <h2 className="mt-4 text-[21px] font-extrabold tracking-[-.05em] text-[#112418]">{popup.title}</h2>
+            <p className="mt-2 text-[12.5px] leading-relaxed text-[#5b6f60]">{popup.message}</p>
+            <div className="mt-5 flex flex-col gap-2">
+              {popup.tone !== "success" && payable && (
+                <button
+                  className="flex min-h-[44px] items-center justify-center gap-2 rounded-full bg-[#153c28] px-5 text-[12.5px] font-extrabold text-white transition hover:bg-[#1d5136] disabled:opacity-55"
+                  disabled={busy}
+                  onClick={() => { setPopup(null); payNow(); }}
+                  type="button"
+                >
+                  <Banknote size={15} /> Retry payment
+                </button>
+              )}
+              <button
+                className="flex min-h-[44px] items-center justify-center rounded-full border border-[#cbdfcd] bg-white px-5 text-[12.5px] font-extrabold text-[#153c28] transition hover:bg-[#f3f8f2]"
+                onClick={() => setPopup(null)}
+                type="button"
+              >
+                {popup.tone === "success" ? "Done" : "Close"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

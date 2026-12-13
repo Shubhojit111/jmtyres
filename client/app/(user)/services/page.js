@@ -1,12 +1,8 @@
 import {
   ArrowUpRight,
-  CircleGauge,
-  MapPin,
   MessageCircle,
   Phone,
   ShieldCheck,
-  Sparkles,
-  Wrench,
 } from "lucide-react";
 import Assets from "@/assets/Assets";
 import SectionTag from "@/components/ui/SectionTag";
@@ -24,13 +20,6 @@ export const metadata = {
   description:
     "Explore tyre fitting, puncture help, wheel alignment and balancing at J.M. Tyre Services in Mulund West. Confirm services, pricing and visit timing directly with the shop.",
 };
-
-const serviceHighlights = [
-  { label: "Fitting & balancing", Icon: Wrench },
-  { label: "Puncture help", Icon: CircleGauge },
-  { label: "Alignment checks", Icon: Sparkles },
-  { label: "Local advice", Icon: MapPin },
-];
 
 const visitSteps = [
   {
@@ -99,7 +88,7 @@ export default async function ServicesIndex() {
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-r from-[#0a1a10] via-[#0a1a10]/88 to-[#0a1a10]/25"
         />
-        <div className="relative z-10 flex min-h-[430px] flex-col justify-between p-7 sm:p-10 lg:p-14">
+        <div className="relative z-10 flex min-h-[430px] flex-col justify-center p-7 sm:p-10 lg:p-14">
           <div className="max-w-[700px]">
             <SectionTag>The J.M. service desk</SectionTag>
             <h1 className="mt-4 text-[clamp(36px,5vw,60px)] font-extrabold leading-[1.02] tracking-[-.05em] [text-wrap:balance]">
@@ -131,18 +120,6 @@ export default async function ServicesIndex() {
                 Call the shop
               </a>
             </div>
-          </div>
-
-          <div className="mt-10 grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-            {serviceHighlights.map(({ label, Icon }) => (
-              <span
-                className="inline-flex items-center gap-2.5 rounded-xl border border-white/15 bg-white/[.07] px-3 py-2.5 text-[11px] font-bold text-[#e3efe4] backdrop-blur-sm"
-                key={label}
-              >
-                <Icon aria-hidden="true" className="shrink-0 text-[#bfe0c3]" size={17} />
-                {label}
-              </span>
-            ))}
           </div>
         </div>
       </header>

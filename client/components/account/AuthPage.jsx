@@ -8,6 +8,7 @@ import {
   Mail,
   Phone,
   ShieldCheck,
+  Smartphone,
   UserRound,
   X,
 } from "lucide-react";
@@ -60,6 +61,10 @@ export default function AuthPage({ admin = false, initialMode = "login" }) {
   const [busy, setBusy] = useState(false);
   const [resetToken, setResetToken] = useState("");
   const [next, setNext] = useState("");
+  const [otpSent, setOtpSent] = useState(false);
+  const [otpPhone, setOtpPhone] = useState("");
+  const [otpCode, setOtpCode] = useState("");
+  const [otpDevCode, setOtpDevCode] = useState("");
   const googleButton = useRef(null);
   const googleHandler = useRef(null);
 
@@ -168,15 +173,85 @@ export default function AuthPage({ admin = false, initialMode = "login" }) {
   function switchMode(nextMode) {
     setMode(nextMode);
     setMessage("");
+    setOtpSent(false);
+    setOtpCode("");
+    setOtpDevCode("");
   }
 
   function backToLogin() {
     setMode("login");
     setResetToken("");
     setMessage("");
+    setOtpSent(false);
+    setOtpCode("");
+    setOtpDevCode("");
     setForm((prev) => ({ ...prev, password: "" }));
     if (typeof window !== "undefined")
       window.history.replaceState({}, "", window.location.pathname);
+  }
+
+  async function sendOtp(resend = false) {
+    setBusy(true);
+    setMessage("");
+    try {
+      const response = await fetch("/api/auth/otp/request", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone: otpPhone }),
+      });
+      const data = await response.json();
+      if (!response.ok)
+        throw Error(data.error || "Could not send the code. Please try again.");
+      setOtpSent(true);
+      setOtpDevCode(data.devCode || "");
+      setMessage(
+        resend
+          ? "A new code has been sent."
+          : "We sent a 6-digit code to your mobile number.",
+      );
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  function changeNumber() {
+    setOtpSent(false);
+    setOtpCode("");
+    setOtpDevCode("");
+    setMessage("");
+  }
+
+  async function submitOtp(event) {
+    event.preventDefault();
+    if (!otpSent) return sendOtp();
+    setBusy(true);
+    setMessage("");
+    try {
+      const response = await fetch("/api/auth/otp/verify", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ phone: otpPhone, code: otpCode }),
+      });
+      const data = await response.json();
+      if (!response.ok) throw Error(data.error || "That code is incorrect.");
+      setUser(data.user);
+      window.dispatchEvent(new Event("jm-auth-changed"));
+      const isAdmin = data.user.role === "admin";
+      const destination = isAdmin
+        ? next && next.startsWith("/admin")
+          ? next
+          : "/admin"
+        : next && !next.startsWith("/admin")
+          ? next
+          : "/";
+      window.location.assign(destination);
+    } catch (error) {
+      setMessage(error.message);
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function submit(event) {
@@ -316,27 +391,36 @@ export default function AuthPage({ admin = false, initialMode = "login" }) {
   const isRegister = mode === "register";
   const isForgot = mode === "forgot";
   const isReset = mode === "reset";
-  const showTabs = !admin && !isForgot && !isReset;
+  const isOtp = mode === "otp";
+  const showTabs = !admin && !isForgot && !isReset && !isOtp;
 
   const heading = isReset
     ? "Set a new password"
     : isForgot
       ? "Reset your password"
-      : isRegister
-        ? "Create your account"
-        : admin
-          ? "Owner sign in"
-          : "Welcome back";
+      : isOtp
+        ? otpSent
+          ? "Enter your code"
+          : "Sign in with mobile"
+        : isRegister
+          ? "Create your account"
+          : admin
+            ? "Owner sign in"
+            : "Welcome back";
 
   const subheading = isReset
     ? "Choose a strong password for your account."
     : isForgot
       ? "Enter the email on your account and we will send reset instructions."
-      : isRegister
-        ? "Save your details once, then track orders and requests."
-        : admin
-          ? "Sign in to manage products, orders and customers."
-          : "Sign in to check out faster and follow your orders.";
+      : isOtp
+        ? otpSent
+          ? `We sent a 6-digit code to ${otpPhone}. Enter it below to sign in.`
+          : "We will text you a 6-digit code. No password needed."
+        : isRegister
+          ? "Save your details once, then track orders and requests."
+          : admin
+            ? "Sign in to manage products, orders and customers."
+            : "Sign in to check out faster and follow your orders.";
 
   const submitLabel = isReset
     ? "Set new password"
@@ -396,8 +480,11 @@ export default function AuthPage({ admin = false, initialMode = "login" }) {
           </div>
         )}
 
-        <form className="mt-5 space-y-3.5" onSubmit={submit}>
-          {isRegister && (
+        <form
+          className="mt-5 space-y-3.5"
+          onSubmit={isOtp ? submitOtp : submit}
+        >
+          {!isOtp && isRegister && (
             <label className="block text-[11px] font-bold text-[#22402d]">
               Full name
               <div className="relative mt-1.5">
@@ -414,7 +501,7 @@ export default function AuthPage({ admin = false, initialMode = "login" }) {
             </label>
           )}
 
-          {!isReset && (
+          {!isOtp && !isReset && (
             <label className="block text-[11px] font-bold text-[#22402d]">
               Email address
               <div className="relative mt-1.5">
@@ -432,7 +519,7 @@ export default function AuthPage({ admin = false, initialMode = "login" }) {
             </label>
           )}
 
-          {isRegister && (
+          {!isOtp && isRegister && (
             <label className="block text-[11px] font-bold text-[#22402d]">
               Phone number
               <div className="relative mt-1.5">
@@ -450,7 +537,7 @@ export default function AuthPage({ admin = false, initialMode = "login" }) {
             </label>
           )}
 
-          {!isForgot && (
+          {!isOtp && !isForgot && (
             <label className="block text-[11px] font-bold text-[#22402d]">
               {isReset ? "New password" : "Password"}
               <div className="relative mt-1.5">
@@ -486,6 +573,52 @@ export default function AuthPage({ admin = false, initialMode = "login" }) {
             </label>
           )}
 
+          {isOtp && !otpSent && (
+            <label className="block text-[11px] font-bold text-[#22402d]">
+              Mobile number
+              <div className="relative mt-1.5">
+                <Phone aria-hidden="true" className={iconClass} size={16} />
+                <input
+                  autoComplete="tel"
+                  className={inputClass}
+                  inputMode="tel"
+                  onChange={(e) => setOtpPhone(e.target.value)}
+                  placeholder="e.g. +91 98330 00000"
+                  required
+                  type="tel"
+                  value={otpPhone}
+                />
+              </div>
+            </label>
+          )}
+
+          {isOtp && otpSent && (
+            <label className="block text-[11px] font-bold text-[#22402d]">
+              6-digit code
+              <div className="relative mt-1.5">
+                <Smartphone aria-hidden="true" className={iconClass} size={16} />
+                <input
+                  autoComplete="one-time-code"
+                  className={inputClass}
+                  inputMode="numeric"
+                  maxLength={6}
+                  onChange={(e) =>
+                    setOtpCode(e.target.value.replace(/\D/g, "").slice(0, 6))
+                  }
+                  placeholder="123456"
+                  required
+                  value={otpCode}
+                />
+              </div>
+            </label>
+          )}
+
+          {isOtp && otpDevCode && (
+            <p className="rounded-lg bg-[#eef3ec] p-3 text-[11px] font-semibold leading-relaxed text-[#285135]">
+              Demo mode: your code is {otpDevCode}
+            </p>
+          )}
+
           {message && (
             <p
               aria-live="polite"
@@ -501,9 +634,36 @@ export default function AuthPage({ admin = false, initialMode = "login" }) {
             disabled={busy}
             type="submit"
           >
-            {busy ? "Working…" : submitLabel}
+            {busy
+              ? "Working…"
+              : isOtp
+                ? otpSent
+                  ? "Verify & sign in"
+                  : "Send code"
+                : submitLabel}
             <ArrowRight aria-hidden="true" size={15} />
           </button>
+
+          {isOtp && otpSent && (
+            <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[11.5px] font-bold text-[#2c6740]">
+              <button
+                className="underline-offset-4 hover:underline disabled:opacity-60"
+                disabled={busy}
+                onClick={() => sendOtp(true)}
+                type="button"
+              >
+                Resend code
+              </button>
+              <button
+                className="underline-offset-4 hover:underline disabled:opacity-60"
+                disabled={busy}
+                onClick={changeNumber}
+                type="button"
+              >
+                Change number
+              </button>
+            </div>
+          )}
         </form>
 
         {(mode === "login" || mode === "register") && !admin && (
@@ -520,11 +680,24 @@ export default function AuthPage({ admin = false, initialMode = "login" }) {
                 Google sign-in is not configured yet.
               </p>
             )}
+            <div className="my-3 flex items-center gap-3 text-[9.5px] font-bold uppercase tracking-wide text-[#718174]">
+              <span className="h-px flex-1 bg-[#d5e2d4]" />
+              or
+              <span className="h-px flex-1 bg-[#d5e2d4]" />
+            </div>
+            <button
+              className="flex min-h-[40px] w-full items-center justify-center gap-2 rounded-full border border-[#cbdfcd] bg-white px-5 text-[12px] font-extrabold text-[#153c28] transition hover:bg-[#f3f8f2]"
+              onClick={() => switchMode("otp")}
+              type="button"
+            >
+              <Smartphone aria-hidden="true" size={15} />
+              Sign in with mobile OTP
+            </button>
           </div>
         )}
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[11.5px] font-bold text-[#2c6740]">
-          {isForgot || isReset ? (
+          {isForgot || isReset || isOtp ? (
             <button
               className="underline-offset-4 hover:underline"
               onClick={backToLogin}
@@ -541,7 +714,7 @@ export default function AuthPage({ admin = false, initialMode = "login" }) {
               Forgot password?
             </button>
           )}
-          {!admin && !isForgot && !isReset && (
+          {!admin && !isForgot && !isReset && !isOtp && (
             <a className="underline-offset-4 hover:underline" href="/find-tyres">
               Browse tyres
             </a>

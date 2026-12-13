@@ -61,9 +61,9 @@ export default function QuoteEnquiry() {
       className="enquiry-section section-inset [display:grid] [grid-template-columns:minmax(0,.94fr)_minmax(0,1.06fr)] [gap:38px] [margin-top:52px] [padding:40px] [border-radius:23px] [background:linear-gradient(130deg,#eaf1eb_0%,#f3f6f2_78%)] max-[1250px]:[gap:22px] max-[1250px]:[padding:28px] max-[970px]:[gap:18px] max-[720px]:[grid-template-columns:1fr] max-[720px]:[gap:17px] max-[720px]:[margin-top:30px] max-[720px]:[padding:21px_16px] max-[720px]:[border-radius:16px] max-[375px]:[padding:16px_11px] [margin-left:16px] [margin-right:16px] max-[720px]:[margin-left:9px] max-[720px]:[margin-right:9px]"
       id="enquire"
     >
-      <div className="enquiry-intro [min-width:0] [padding:12px_0_6px] [&_h2]:[margin:24px_0_0] [&_h2]:[max-width:560px] [&_h2]:[font-size:43px] [&_h2]:[line-height:1.07] [&_h2]:[letter-spacing:-.075em] [&_h2]:[font-weight:800] [&>p]:[max-width:460px] [&>p]:[margin:18px_0_0] [&>p]:[font-size:16px] [&>p]:[line-height:1.5] [&>p]:[font-weight:550] [&>p]:[color:#354a3b] max-[1250px]:[&_h2]:[font-size:35px] max-[1250px]:[&>p]:[font-size:14px] max-[970px]:[&_h2]:[font-size:30px] max-[970px]:[&>p]:[font-size:13px] max-[720px]:[padding:5px_4px_0] max-[720px]:[&_h2]:[margin-top:15px] max-[720px]:[&_h2]:[font-size:30px] max-[720px]:[&>p]:[margin-top:11px] max-[720px]:[&>p]:[font-size:13px]">
+      <div className="enquiry-intro self-start lg:sticky lg:top-24 [min-width:0] [padding:12px_0_6px] [&_h2]:[margin:24px_0_0] [&_h2]:[max-width:560px] [&_h2]:[font-size:43px] [&_h2]:[line-height:1.07] [&_h2]:[letter-spacing:-.075em] [&_h2]:[font-weight:800] [&>p]:[max-width:460px] [&>p]:[margin:18px_0_0] [&>p]:[font-size:16px] [&>p]:[line-height:1.5] [&>p]:[font-weight:550] [&>p]:[color:#354a3b] max-[1250px]:[&_h2]:[font-size:35px] max-[1250px]:[&>p]:[font-size:14px] max-[970px]:[&_h2]:[font-size:30px] max-[970px]:[&>p]:[font-size:13px] max-[720px]:[padding:5px_4px_0] max-[720px]:[&_h2]:[margin-top:15px] max-[720px]:[&_h2]:[font-size:30px] max-[720px]:[&>p]:[margin-top:11px] max-[720px]:[&>p]:[font-size:13px]">
         <SectionTag>Ask the local team</SectionTag>
-        <h2 id="enquiry-title">
+        <h2 className="mask-reveal" id="enquiry-title">
           The right tyre starts
           <br />
           with the right details.
@@ -72,18 +72,18 @@ export default function QuoteEnquiry() {
           Tell us what you need. Your enquiry is saved for the team; WhatsApp is
           optional afterward.
         </p>
-        <ol className="enquiry-steps [display:flex] [flex-direction:column] [gap:0] [padding:0] [margin:28px_0_0] [list-style:none] [&_li]:[display:grid] [&_li]:[grid-template-columns:31px_minmax(0,1fr)] [&_li]:[gap:0_12px] [&_li]:[min-height:61px] [&_li]:[padding:12px_0] [&_li]:[border-top:1px_solid_#d0ddd3] [&_li>span]:[grid-row:span_2] [&_li>span]:[font-size:13px] [&_li>span]:[font-weight:800] [&_li>span]:[color:#38704b] [&_strong]:[font-size:13px] [&_strong]:[line-height:1.3] [&_strong]:[font-weight:800] [&_small]:[margin-top:3px] [&_small]:[color:#5b7263] [&_small]:[font-size:11px] [&_small]:[font-weight:600] max-[720px]:[margin-top:17px] max-[720px]:[&_li]:[min-height:48px] max-[720px]:[&_li]:[padding:8px_0]">
-          <li>
+        <ol className="enquiry-steps [display:flex] [flex-direction:column] [gap:0] [padding:0] [margin:28px_0_0] [list-style:none] [&_li]:[display:grid] [&_li]:[grid-template-columns:31px_minmax(0,1fr)] [&_li]:[gap:0_12px] [&_li]:[min-height:61px] [&_li]:[padding:12px_10px] [&_li]:[border-top:1px_solid_#d0ddd3] [&_li]:[border-radius:11px]  [&_li>span]:[grid-row:span_2] [&_li>span]:[font-size:13px] [&_li>span]:[font-weight:800] [&_li>span]:[color:#38704b] [&_strong]:[font-size:13px] [&_strong]:[line-height:1.3] [&_strong]:[font-weight:800] [&_small]:[margin-top:3px] [&_small]:[color:#5b7263] [&_small]:[font-size:11px] [&_small]:[font-weight:600] max-[720px]:[margin-top:17px] max-[720px]:[&_li]:[min-height:48px] max-[720px]:[&_li]:[padding:8px_0]">
+          <li className="hover:bg-white duration-300">
             <span>01</span>
             <strong>Choose your need</strong>
             <small>Tyres or practical wheel care</small>
           </li>
-          <li>
+          <li className="hover:bg-white duration-300">
             <span>02</span>
             <strong>Submit the enquiry</strong>
             <small>Saved in the shop dashboard</small>
           </li>
-          <li>
+          <li className="hover:bg-white duration-300">
             <span>03</span>
             <strong>We reply with next steps</strong>
             <small>Fitment, stock and pricing are confirmed by the shop</small>
@@ -246,7 +246,7 @@ export default function QuoteEnquiry() {
         )}
         {!saved ? (
           <button
-            className="enquiry-send [display:flex] [align-items:center] [justify-content:center] [gap:10px] [width:100%] [min-height:48px] [border-radius:11px] [background:#153b29] [color:#fff] [font-size:13px] [font-weight:800] [&:hover]:[background:#286947] [&>svg:last-child]:[margin-left:auto] [&>svg:last-child]:[margin-right:15px] [&>svg:first-child]:[margin-left:auto] max-[375px]:[font-size:11px]"
+            className="enquiry-send [display:flex] [align-items:center] [justify-content:center] [gap:10px] [width:100%] [min-height:48px] [border-radius:11px] [background:#153b29] [color:#fff] [font-size:13px] [font-weight:800] [transition:background_.25s_ease,_transform_.2s_ease] [&:hover]:[background:#286947] [&:hover]:[transform:translateY(-1px)] [&>svg:last-child]:[margin-left:auto] [&>svg:last-child]:[margin-right:15px] [&>svg:first-child]:[margin-left:auto] max-[375px]:[font-size:11px] px-6"
             disabled={busy}
             type="submit"
           >
@@ -267,7 +267,7 @@ export default function QuoteEnquiry() {
               tap Send there too.
             </p>
             <a
-              className="enquiry-send mt-3 [display:flex] [align-items:center] [justify-content:center] [gap:10px] [width:100%] [min-height:48px] [border-radius:11px] [background:#153b29] [color:#fff] [font-size:13px] [font-weight:800] [&:hover]:[background:#286947] [&>svg:last-child]:[margin-left:auto] [&>svg:last-child]:[margin-right:15px] [&>svg:first-child]:[margin-left:auto] max-[375px]:[font-size:11px]"
+              className="enquiry-send mt-3 [display:flex] [align-items:center] [justify-content:center] [gap:10px] [width:100%] [min-height:48px] [border-radius:11px] [background:#153b29] [color:#fff] [font-size:13px] [font-weight:800] [transition:background_.25s_ease,_transform_.2s_ease] [&:hover]:[background:#286947] [&:hover]:[transform:translateY(-1px)] [&>svg:last-child]:[margin-left:auto] [&>svg:last-child]:[margin-right:15px] [&>svg:first-child]:[margin-left:auto] max-[375px]:[font-size:11px]"
               href={whatsappLink(waMessage)}
               rel="noopener noreferrer"
               target="_blank"
