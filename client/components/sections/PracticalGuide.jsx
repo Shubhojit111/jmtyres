@@ -35,7 +35,7 @@ export default function PracticalGuide() {
   return (
     <section
       aria-labelledby="guide-heading"
-      className="mx-4 mt-14 rounded-[22px] bg-[#f1f5ef] p-7 sm:mx-8 sm:p-10"
+      className="mx-4 mt-14 rounded-[22px] bg-[#f1f5ef] p-7 sm:mx-8 sm:p-10 max-[720px]:!mx-0"
     >
       <span className="rounded-full bg-[#e0ebdb] px-3 py-1 text-[10px] font-extrabold uppercase text-[#315d3b]">
         Good to know
@@ -55,7 +55,7 @@ export default function PracticalGuide() {
         </a>
       </div>
       <div className="mt-7 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {items.map(([n, title, copy, Icon]) => (
+        {(items || []).map(([n, title, copy, Icon]) => (
           <div
             className="rounded-[16px] border border-[#dfe9db] bg-white p-5"
             key={n}

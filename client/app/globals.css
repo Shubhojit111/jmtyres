@@ -314,6 +314,24 @@
 }
 
 @media (max-width: 720px) {
+  /* Mobile-only: content pages get a 24px side gutter (matches the home
+     featured band). !important so it beats px-5 / sm:px-8 / lg:px-10. */
+  .page-container,
+  .page-shell,
+  .content-page,
+  .secondary-content {
+    padding-left: 24px !important;
+    padding-right: 24px !important;
+  }
+  /* Bottom CTA cards go full-bleed and square on mobile, like the heroes. */
+  .content-page > .page-bottom-cta,
+  .content-page > aside.page-bottom-cta {
+    margin-left: -24px !important;
+    margin-right: -24px !important;
+    width: calc(100% + 48px) !important;
+    max-width: none !important;
+    border-radius: 0 !important;
+  }
   .site-footer {
     margin-top: 35px;
   }
@@ -346,6 +364,18 @@
   .content-page > .page-hero,
   .content-page > header.page-hero {
     @apply mx-0 w-full;
+  }
+  /* Page heroes (incl. the dark green headers) break out full-bleed and
+     square on mobile — same treatment as the home/find-tyres heroes. */
+  .content-page > .page-hero,
+  .content-page > header.page-hero,
+  .content-page > header {
+    margin-left: -24px !important;
+    margin-right: -24px !important;
+    width: calc(100% + 48px) !important;
+    max-width: none !important;
+    border-radius: 0 !important;
+    border-width: 0 !important;
   }
 }
 
@@ -673,5 +703,141 @@ img {
   .reviews-track {
     animation: none !important;
     transform: none !important;
+  }
+}
+
+/* ---------- Mobile menu: hamburger morph, slide-down sheet, backdrop ---------- */
+.menu-toggle-open {
+  background: #153b29 !important;
+}
+
+.menu-bars {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 19px;
+}
+
+.menu-bars > span {
+  display: block;
+  height: 2px;
+  width: 100%;
+  border-radius: 999px;
+  background: #16321f;
+  transition: transform 0.38s cubic-bezier(0.2, 0.9, 0.25, 1),
+    opacity 0.22s ease, background-color 0.3s ease;
+}
+
+.menu-toggle-open .menu-bars > span {
+  background: #fff;
+}
+
+.menu-toggle-open .menu-bars > span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle-open .menu-bars > span:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0.15);
+}
+
+.menu-toggle-open .menu-bars > span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+.nav-backdrop {
+  display: none;
+}
+
+@media (max-width: 1080px) {
+  .nav-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    top: 80px;
+    z-index: 30;
+    background: rgba(8, 18, 12, 0.48);
+    -webkit-backdrop-filter: blur(3px);
+    backdrop-filter: blur(3px);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.32s ease, visibility 0s linear 0.32s;
+  }
+  .nav-backdrop.is-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition: opacity 0.34s ease;
+  }
+
+  /* Keep the dropdown mounted (instead of display:none) so it can animate.
+     !important beats the layered max-[1080px]:[display:none] utility. */
+  .header-nav {
+    display: flex !important;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-14px) scale(0.97);
+    transform-origin: top center;
+    transition: opacity 0.26s ease,
+      transform 0.34s cubic-bezier(0.2, 0.9, 0.25, 1),
+      visibility 0s linear 0.34s;
+  }
+  .header-nav.header-nav-open {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+    transition: opacity 0.3s ease 0.04s,
+      transform 0.42s cubic-bezier(0.2, 0.9, 0.25, 1),
+      visibility 0s linear 0s;
+  }
+  .header-nav.header-nav-open > a {
+    animation: nav-item-in 0.5s cubic-bezier(0.2, 0.9, 0.25, 1) both;
+  }
+  .header-nav.header-nav-open > a:nth-child(1) {
+    animation-delay: 0.07s;
+  }
+  .header-nav.header-nav-open > a:nth-child(2) {
+    animation-delay: 0.12s;
+  }
+  .header-nav.header-nav-open > a:nth-child(3) {
+    animation-delay: 0.17s;
+  }
+  .header-nav.header-nav-open > a:nth-child(4) {
+    animation-delay: 0.22s;
+  }
+  .header-nav.header-nav-open > a:nth-child(5) {
+    animation-delay: 0.27s;
+  }
+}
+
+@media (max-width: 720px) {
+  /* Full-width sheet attached under the 66px header. */
+  .header-nav {
+    top: 66px !important;
+    left: 0 !important;
+    right: 0 !important;
+    max-height: calc(100dvh - 66px) !important;
+    border-radius: 0 0 20px 20px !important;
+    border-top-width: 0 !important;
+    padding: 10px 14px 18px !important;
+    box-shadow: 0 24px 48px rgba(19, 43, 26, 0.18) !important;
+  }
+  .nav-backdrop {
+    top: 66px;
+  }
+}
+
+@keyframes nav-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

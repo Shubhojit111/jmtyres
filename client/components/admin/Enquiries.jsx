@@ -99,7 +99,7 @@ export default function AdminEnquiries() {
       )}
 
       <div className="mt-5 space-y-3">
-        {data?.items.map((item) => (
+        {data?.items?.map((item) => (
           <article
             className="rounded-[16px] border border-[#dfebdf] bg-white p-5 transition-colors hover:border-[#b7ceb8]"
             key={item.id}

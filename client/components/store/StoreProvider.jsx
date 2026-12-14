@@ -27,6 +27,7 @@ function stockCap(item) {
   const stock = Number(item?.stockQty) || 0;
   return stock > 0 ? Math.min(stock, MAX_QTY) : MAX_QTY;
 }
+export { stockCap };
 
 function sameOriginPath() {
   if (typeof window === "undefined") return "/";
@@ -35,6 +36,9 @@ function sameOriginPath() {
 
 function loginHref(next) {
   return `/account?next=${encodeURIComponent(next)}`;
+}
+function registerHref(next) {
+  return `/register?next=${encodeURIComponent(next)}`;
 }
 
 export function StoreProvider({ children }) {
@@ -207,7 +211,7 @@ export function StoreProvider({ children }) {
               <a className="flex min-h-[44px] items-center justify-center rounded-full bg-[#153c28] px-5 text-[12.5px] font-extrabold text-white transition hover:bg-[#1d5136]" href={loginHref(next)}>
                 Sign in
               </a>
-              <a className="flex min-h-[44px] items-center justify-center rounded-full border border-[#cbdfcd] bg-white px-5 text-[12.5px] font-extrabold text-[#153c28] transition hover:bg-[#f3f8f2]" href={loginHref(next)}>
+              <a className="flex min-h-[44px] items-center justify-center rounded-full border border-[#cbdfcd] bg-white px-5 text-[12.5px] font-extrabold text-[#153c28] transition hover:bg-[#f3f8f2]" href={registerHref(next)}>
                 Create an account
               </a>
             </div>

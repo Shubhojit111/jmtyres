@@ -169,7 +169,7 @@ export default async function AboutPage() {
           {
             title: "Share the essentials",
             copy: "Have the vehicle make, model and tyre-sidewall size ready. A photo of the current tyre can help when the marking is hard to read.",
-            href: "/find-tyres",
+            href: "/#find-tyres",
             link: "Use the tyre finder",
           },
           {

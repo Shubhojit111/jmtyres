@@ -102,7 +102,7 @@ export default function AuthPage({ admin = false, initialMode = "login" }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ credential }),
       });
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
       if (!response.ok) throw Error(data.error || "Google sign-in failed.");
       if (admin && data.user.role !== "admin") {
         await fetch("/api/auth/logout", { method: "POST" });
@@ -168,6 +168,14 @@ export default function AuthPage({ admin = false, initialMode = "login" }) {
     };
   }, [admin, mode]);
 
+  // Admins landing on the auth pages belong in the console. Redirecting from
+  // render would schedule a state update during render (and re-fire on every
+  // render), so it happens once here instead.
+  useEffect(() => {
+    if (user?.role === "admin" && mode !== "reset")
+      window.location.assign("/admin");
+  }, [user?.role, mode]);
+
   const change = (key, value) => setForm((prev) => ({ ...prev, [key]: value }));
 
   function switchMode(nextMode) {
@@ -199,7 +207,7 @@ export default function AuthPage({ admin = false, initialMode = "login" }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ phone: otpPhone }),
       });
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
       if (!response.ok)
         throw Error(data.error || "Could not send the code. Please try again.");
       setOtpSent(true);
@@ -234,7 +242,7 @@ export default function AuthPage({ admin = false, initialMode = "login" }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ phone: otpPhone, code: otpCode }),
       });
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
       if (!response.ok) throw Error(data.error || "That code is incorrect.");
       setUser(data.user);
       window.dispatchEvent(new Event("jm-auth-changed"));
@@ -280,7 +288,7 @@ export default function AuthPage({ admin = false, initialMode = "login" }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
       if (!response.ok) throw Error(data.error || "Please try again.");
       if (mode === "forgot" || mode === "reset") {
         setMessage(data.message);
@@ -375,8 +383,6 @@ export default function AuthPage({ admin = false, initialMode = "login" }) {
     );
 
   if (user?.role === "admin" && mode !== "reset") {
-    if (typeof window !== "undefined")
-      setTimeout(() => window.location.assign("/admin"), 0);
     return (
       <AuthFrame>
         <AuthCard>

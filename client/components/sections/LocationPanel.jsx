@@ -4,7 +4,7 @@ export default function LocationPanel() {
   return (
     <section
       aria-labelledby="location-heading"
-      className="mx-4 mt-12 grid overflow-hidden rounded-[21px] bg-[#eaf1e7] sm:mx-8 lg:grid-cols-[.8fr_1.2fr]"
+      className="mx-4 mt-12 grid overflow-hidden rounded-[21px] bg-[#eaf1e7] sm:mx-8 lg:grid-cols-[.8fr_1.2fr] max-[720px]:!mx-0"
     >
       <div className="flex flex-col items-start justify-center p-7 sm:p-10">
         <span className="rounded-full bg-[#dcebd9] px-3 py-1 text-[10px] font-extrabold text-[#2c603b]">

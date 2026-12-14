@@ -85,8 +85,11 @@ export async function findTyres(input) {
     filter.compatibility = { $elemMatch:match };
   }
   const db = await getDb();
-  const items = await products(db).find(filter).sort({ stockQty:-1,pricePaise:1 }).limit(48).toArray();
-  return { items:items.map(publicProduct), total:items.length, method:query.method, verifiedFitment:query.method === 'vehicle' && items.length > 0, alternatives:[] };
+  const [items, total] = await Promise.all([
+    products(db).find(filter).sort({ stockQty:-1,pricePaise:1 }).limit(48).toArray(),
+    products(db).countDocuments(filter),
+  ]);
+  return { items:items.map(publicProduct), total, method:query.method, verifiedFitment:query.method === 'vehicle' && items.length > 0, alternatives:[] };
 }
 export async function vehicleOptions() {
   const db = await getDb();

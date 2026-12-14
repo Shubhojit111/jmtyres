@@ -218,7 +218,7 @@ export default function AccountDashboard({ user, onLogout }) {
     setRequestLoading(true);
     fetch(`/api/requests/my?page=${requestPage}`, { cache: "no-store" })
       .then(async (response) => {
-        const result = await response.json();
+        const result = await response.json().catch(() => ({}));
         if (!response.ok) throw Error(result.error || "Could not load your requests.");
         if (alive) setRequests(result);
       })
@@ -239,7 +239,7 @@ export default function AccountDashboard({ user, onLogout }) {
     setOrderLoading(true);
     fetch(`/api/orders/my?page=${orderPage}`, { cache: "no-store" })
       .then(async (response) => {
-        const result = await response.json();
+        const result = await response.json().catch(() => ({}));
         if (!response.ok) throw Error(result.error || "Could not load your orders.");
         if (alive) setOrders(result);
       })
@@ -349,7 +349,7 @@ export default function AccountDashboard({ user, onLogout }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, phone }),
       });
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
       if (!response.ok) throw Error(data.error || "Could not save your profile.");
       setProfileNotice({ type: "success", text: "Profile saved." });
     } catch (error) {
@@ -849,13 +849,13 @@ export default function AccountDashboard({ user, onLogout }) {
               {!orders && orderLoading && !orderError && <LoadingLine>Loading orders…</LoadingLine>}
 
               {orders &&
-                (!orders.items.length ? (
+                (!orders.items?.length ? (
                   <p className="mt-4 rounded-xl bg-[#f3f7f2] p-5 text-[13px] text-[#4d6754]">
                     No orders yet. Browse the catalogue, add a tyre to your cart and check out.
                   </p>
                 ) : (
                   <div className="mt-4 divide-y divide-[#e4ece2]">
-                    {orders.items.map((item) => (
+                    {(orders.items || []).map((item) => (
                       <a
                         className="flex flex-wrap items-center justify-between gap-3 py-4 hover:text-[#25653c]"
                         href={`/order/${item.orderId}`}
@@ -915,13 +915,13 @@ export default function AccountDashboard({ user, onLogout }) {
               {!requests && requestLoading && !requestError && <LoadingLine>Loading request history…</LoadingLine>}
 
               {requests &&
-                (!requests.items.length ? (
+                (!requests.items?.length ? (
                   <p className="mt-4 rounded-xl bg-[#f3f7f2] p-5 text-[13px] text-[#4d6754]">
                     No purchase requests yet. Browse tyres without signing in, then submit a request when ready.
                   </p>
                 ) : (
                   <div className="mt-4 divide-y divide-[#e4ece2]">
-                    {requests.items.map((item) => (
+                    {(requests.items || []).map((item) => (
                       <a
                         className="flex flex-wrap items-center justify-between gap-3 py-4 hover:text-[#25653c]"
                         href={`/account/requests/${item.requestId}`}

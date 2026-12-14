@@ -38,7 +38,6 @@ function Card() {
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <PillLink href="/">Back to homepage</PillLink>
         <SecondaryLink href="/find-tyres">Browse catalogue</SecondaryLink>
-        <SecondaryLink href="/find-tyres">Find tyres</SecondaryLink>
       </div>
     </div>
   );

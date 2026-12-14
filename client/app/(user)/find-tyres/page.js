@@ -18,11 +18,11 @@ const value = (searchParams, key) =>
 export default function FindTyresPage({ searchParams }) {
   return (
     <>
-      <div className="mx-auto w-full max-w-[1440px] px-5 pt-5 sm:px-8 lg:px-10 mb-10">
+      <div className="mx-auto w-full max-w-[1440px] px-5 pt-5 sm:px-8 lg:px-10 mb-10 max-[720px]:!px-0 max-[720px]:pt-0">
         {/* Hero */}
         <section
           aria-label="Find the right tyres for your vehicle"
-          className="relative isolate flex min-h-[420px] w-full flex-col justify-end overflow-hidden rounded-[22px] bg-[#26352a] text-white max-[720px]:min-h-[380px] max-[720px]:rounded-[15px]"
+          className="relative isolate flex min-h-[420px] w-full flex-col justify-end overflow-hidden rounded-[22px] bg-[#26352a] text-white max-[720px]:min-h-[380px] max-[720px]:rounded-none"
         >
           <img
             alt="J.M. Tyre Services tyre and wheel care in Mulund West"
@@ -50,7 +50,7 @@ export default function FindTyresPage({ searchParams }) {
             <div className="mt-6 flex flex-wrap items-center gap-2.5 max-[720px]:mt-5">
               <a
                 className="inline-flex min-h-[45px] items-center justify-center gap-2 rounded-full border border-white/90 bg-[#030e0b]/75 px-5 text-[12.5px] font-extrabold text-white transition hover:bg-[#12261a]"
-                href="#find-tyres"
+                href="#catalogue"
               >
                 <Search aria-hidden="true" size={16} />
                 Search tyres
@@ -86,11 +86,11 @@ export default function FindTyresPage({ searchParams }) {
         }}
       />
 
-      <div className="mx-auto w-full max-w-[1440px] px-5 pt-5 sm:px-8 lg:px-10">
+      <div className="mx-auto w-full max-w-[1440px] px-5 pt-5 sm:px-8 lg:px-10 max-[720px]:!px-0 max-[720px]:pt-0">
         {/* CTA */}
         <section
           aria-label="Contact the team"
-          className="mt-6 flex flex-col justify-between gap-5 rounded-[22px] bg-[#eef4ed] px-6 py-8 sm:flex-row sm:items-center sm:px-9 sm:py-9 max-[720px]:px-5 max-[720px]:py-7"
+          className="mt-6 flex flex-col justify-between gap-5 rounded-[22px] bg-[#eef4ed] px-6 py-8 sm:flex-row sm:items-center sm:px-9 sm:py-9 max-[720px]:px-6 max-[720px]:py-7 max-[720px]:rounded-none"
         >
           <div className="max-w-[620px]">
             <span className="text-[10px] font-extrabold uppercase tracking-[.16em] text-[#3d7650]">

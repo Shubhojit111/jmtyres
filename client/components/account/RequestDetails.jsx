@@ -13,8 +13,8 @@ export default function RequestDetails({ id, admin = false }) {
     const r = await fetch(`/api/requests/${encodeURIComponent(id)}`, {
       cache: "no-store",
     });
-    const d = await r.json();
-    if (!r.ok) throw Error(d.error);
+    const d = await r.json().catch(() => ({}));
+    if (!r.ok) throw Error(d.error || "Could not load this request.");
     setRequest(d.request);
     const pending = d.request.payments.find((p) => p.status === "pending");
     if (!pending) setAttempt(null);
@@ -33,7 +33,7 @@ export default function RequestDetails({ id, admin = false }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const d = await r.json();
+      const d = await r.json().catch(() => ({}));
       if (!r.ok) throw Error(d.error || "Action failed.");
       setNotice(d.notice || "Updated.");
       await refresh();
@@ -321,9 +321,9 @@ export default function RequestDetails({ id, admin = false }) {
             </p>
           )}
           <h3 className="mt-7 text-[15px] font-extrabold">Transactions</h3>
-          {request.payments.length ? (
+          {(request.payments || []).length ? (
             <ul className="mt-2 divide-y divide-[#dbe7da]">
-              {request.payments.map((p) => (
+              {(request.payments || []).map((p) => (
                 <li className="py-3 text-[11px]" key={p.id}>
                   <span className="font-bold">
                     {p.mode === "demo" ? "Demo (not real)" : "Razorpay"} ·{" "}
@@ -346,7 +346,7 @@ export default function RequestDetails({ id, admin = false }) {
       <section className="mt-6 rounded-[19px] border border-[#e2eae1] p-6">
         <h2 className="text-[21px] font-extrabold">Request history</h2>
         <ol className="mt-4 space-y-3">
-          {request.history.map((entry, i) => (
+          {(request.history || []).map((entry, i) => (
             <li
               className="border-l-2 border-[#a6c6a6] pl-4 text-[12px]"
               key={i}

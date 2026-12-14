@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { requireAdmin } from '../middleware/authMiddleware.js';
+import { rateLimit } from '../middleware/rateLimitMiddleware.js';
 import { settings, seedDemo, notifications, audit } from '../controllers/adminController.js';
 import { dashboard } from '../controllers/dashboardController.js';
 import { asyncRoute } from '../utils/http.js';
@@ -12,6 +13,13 @@ import orderRoutes from './adminOrderRoutes.js';
 
 const router=Router();
 router.use(requireAdmin);
+// Every admin endpoint is already authenticated; these ceilings only blunt
+// credential stuffing, runaway clients and scripted scraping. Reads get a
+// generous budget (a dashboard page load issues several GETs), writes a
+// tighter one — a shop owner never performs 60 mutations in an hour.
+const readLimit=rateLimit(req=>`admin-read:${req.actor?._id||'unknown'}`,600);
+const writeLimit=rateLimit(req=>`admin-write:${req.actor?._id||'unknown'}`,60);
+router.use((req,res,next)=>(req.method==='GET'?readLimit:writeLimit)(req,res,next));
 router.get('/settings',settings);
 router.post('/demo-seed',asyncRoute(seedDemo));
 router.get('/dashboard',asyncRoute(dashboard));

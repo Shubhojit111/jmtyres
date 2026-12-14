@@ -1,4 +1,5 @@
 import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
 
 export default function AuthLayout({ children }) {
   return (
@@ -7,6 +8,7 @@ export default function AuthLayout({ children }) {
       <main id="main-content" className="flex-1 w-full">
         {children}
       </main>
+      <Footer />
     </div>
   );
 }

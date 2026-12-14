@@ -53,7 +53,7 @@ export default function OrderDetailsClient({ initialOrder }) {
 
   async function refresh() {
     const response = await fetch(`/api/orders/${encodeURIComponent(order.orderId)}`, { cache: "no-store" });
-    const data = await response.json();
+    const data = await response.json().catch(() => ({}));
     if (!response.ok) throw Error(data.error || "Could not refresh this order.");
     setOrder(data.order);
     return data.order;
@@ -65,7 +65,7 @@ export default function OrderDetailsClient({ initialOrder }) {
     setNotice("");
     try {
       const response = await fetch(`/api/orders/${encodeURIComponent(order.orderId)}/payment`, { method: "POST" });
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
       if (!response.ok) throw Error(data.error || "Could not start payment.");
       if (data.payment?.mode === "demo") {
         const demo = await fetch(`/api/orders/${encodeURIComponent(order.orderId)}/payment/demo`, {
@@ -73,7 +73,7 @@ export default function OrderDetailsClient({ initialOrder }) {
           headers: { "Content-Type": "application/json" },
           body: "{}",
         });
-        const demoData = await demo.json();
+        const demoData = await demo.json().catch(() => ({}));
         if (!demo.ok) throw Error(demoData.error || "Demo payment failed.");
         setOrder(demoData.order);
         setPopup({ tone: "success", title: "Payment successful", message: "Demo payment recorded. No real money moved, but this order is now marked paid." });
@@ -113,7 +113,7 @@ export default function OrderDetailsClient({ initialOrder }) {
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(proof),
         });
-        const data = await verify.json();
+        const data = await verify.json().catch(() => ({}));
         if (!verify.ok) {
           setError(data.error || "Payment verification failed.");
           return;
@@ -140,7 +140,7 @@ export default function OrderDetailsClient({ initialOrder }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ reason: "Cancelled by customer" }),
       });
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
       if (!response.ok) throw Error(data.error || "Could not cancel this order.");
       setOrder(data.order);
       setNotice("Order cancelled and stock released.");
@@ -193,7 +193,7 @@ export default function OrderDetailsClient({ initialOrder }) {
         <section className="rounded-[20px] border border-[#e1eae0] bg-white p-5 sm:p-6">
           <h2 className="flex items-center gap-2 text-[18px] font-extrabold tracking-[-.04em]"><PackageCheck size={18} className="text-[#2b6742]" /> Items</h2>
           <ul className="mt-4 divide-y divide-[#e8efe7]">
-            {order.items.map((item) => (
+            {(order.items || []).map((item) => (
               <li className="flex flex-wrap items-center gap-3 py-3.5" key={`${item.productId}-${item.sku}`}>
                 <Link className="h-[64px] w-[76px] shrink-0 overflow-hidden rounded-xl bg-[#eef3ec]" href={`/tyres/${item.slug}`}>
                   {item.image ? <img alt={item.name} className="h-full w-full object-cover" src={item.image} /> : null}
@@ -239,11 +239,11 @@ export default function OrderDetailsClient({ initialOrder }) {
           <section className="rounded-[20px] border border-[#e1eae0] bg-white p-5">
             <h2 className="flex items-center gap-2 text-[15px] font-extrabold"><MapPin size={16} className="text-[#2b6742]" /> Delivery address</h2>
             <address className="mt-3 not-italic text-[12px] leading-relaxed text-[#415c48]">
-              <strong className="block text-[12.5px] font-extrabold text-[#173021]">{order.address.name}</strong>
-              {order.address.line1}{order.address.line2 ? `, ${order.address.line2}` : ""}<br />
-              {order.address.landmark ? `${order.address.landmark}, ` : ""}{order.address.city}, {order.address.state} {order.address.pincode}<br />
-              <span className="mt-1 block text-[#5d7564]">{order.address.phone}</span>
-              {order.address.email ? <span className="block text-[#5d7564]">{order.address.email}</span> : null}
+              <strong className="block text-[12.5px] font-extrabold text-[#173021]">{order.address?.name}</strong>
+              {order.address?.line1}{order.address?.line2 ? `, ${order.address.line2}` : ""}<br />
+              {order.address?.landmark ? `${order.address.landmark}, ` : ""}{order.address?.city}, {order.address?.state} {order.address?.pincode}<br />
+              <span className="mt-1 block text-[#5d7564]">{order.address?.phone}</span>
+              {order.address?.email ? <span className="block text-[#5d7564]">{order.address.email}</span> : null}
             </address>
           </section>
 

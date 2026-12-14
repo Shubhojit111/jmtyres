@@ -5,7 +5,7 @@ import { payments } from '../models/PaymentModel.js';
 import { auditLogs } from '../models/AuditLogModel.js';
 import { randomBytes } from 'crypto';
 import { getDb, objectId, withTransaction } from '../config/db.js';
-import { ApiError, parse, safeInt, text } from '../utils/validation.js';
+import { ApiError, escapeRegex, parse, safeInt, text } from '../utils/validation.js';
 import { notifyLowStock, notifyRequestStatus, notifyRequestSubmitted } from './notificationService.js';
 
 const now = () => new Date();
@@ -52,7 +52,7 @@ export async function listRequests(actor, search, admin = false) {
   const status = search.get('status'); if (status && status !== 'all') filter.status = status;
   if (admin && search.get('q')) {
     const q = String(search.get('q')).trim().slice(0,70);
-    const escaped = q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+    const escaped = escapeRegex(q);
     filter.$or = [{ requestId:{$regex:escaped,$options:'i'} },{ 'customerSnapshot.name':{$regex:escaped,$options:'i'} },{ phone:{$regex:escaped,$options:'i'} }];
   }
   const page = safeInt(search.get('page'),1,1,10000); const limit = safeInt(search.get('limit'),12,1,48);

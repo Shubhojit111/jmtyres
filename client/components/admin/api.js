@@ -5,7 +5,9 @@ export async function api(path, method = "GET", body) {
     body: body === undefined ? undefined : JSON.stringify(body),
     cache: "no-store",
   });
-  const data = await response.json();
+  // Error bodies are not guaranteed to be JSON (proxies can answer HTML), so
+  // parse defensively and fall back to the status code.
+  const data = await response.json().catch(() => ({}));
   if (!response.ok)
     throw Error(data.error || `Request failed (${response.status}).`);
   return data;

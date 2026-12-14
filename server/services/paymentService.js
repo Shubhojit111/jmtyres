@@ -13,11 +13,17 @@ export { paymentConfig };
 
 
 const safeEqualHex = (given, expected) => /^[a-f\d]+$/i.test(given || '') && Buffer.byteLength(given,'utf8') === expected.length && timingSafeEqual(Buffer.from(given,'utf8'),Buffer.from(expected,'utf8'));
-export async function startPayment(requestId, actor) {
+export async function startPayment(idOrCode, actor) {
   if (!['customer','admin'].includes(actor.role)) throw new ApiError(403,'A customer or admin account is required.');
   const db = await getDb();
-  const request = await purchaseRequests(db).findOne({requestId,customerId:actor._id});
+  // The route parameter is :idOrCode — accept both the Mongo _id (exposed as
+  // publicRequest.id) and the business requestId, like getRequest does.
+  const objectIdOrNull = objectId(idOrCode);
+  const request = await purchaseRequests(db).findOne({ ...(objectIdOrNull ? {_id:objectIdOrNull} : {requestId:String(idOrCode)}), customerId:actor._id });
   if (!request) throw new ApiError(404,'Request not found.');
+  // Single-partial rule (by design): an approved advance is paid online once,
+  // and completeRequest() records the remaining balance as an offline payment.
+  // paidPaise > 0 therefore blocks a second online attempt on purpose.
   if (request.status !== 'awaiting_payment' || request.paidPaise > 0) throw new ApiError(409,'This request does not have an unpaid online payment available.');
   if (!request.paymentDuePaise || request.paymentDuePaise > request.totalPaise) throw new ApiError(409,'The owner has not set a valid payment amount.');
   const actualMode = request.productSnapshot.isDemo ? 'demo' : paymentMode();
@@ -118,7 +124,13 @@ export async function handleWebhook(raw, headerSignature, eventId) {
   const paymentData = event.payload?.payment?.entity;
   if (event.event === 'payment.captured' && paymentData?.order_id && paymentData?.id) {
     const payment = await payments(db).findOne({gatewayOrderId:paymentData.order_id,mode:'live'});
-    if (!payment || payment.amountPaise !== paymentData.amount || paymentData.currency !== 'INR') throw new ApiError(409,'Captured payment does not match a recorded order.');
+    if (!payment || payment.amountPaise !== paymentData.amount || paymentData.currency !== 'INR') {
+      // Unknown or mismatched capture: acknowledge and record it instead of
+      // answering 409 — a non-2xx makes the provider retry the same event
+      // forever, and recording the eventId keeps retries deduplicated.
+      try { await paymentWebhooks(db).insertOne({eventId:id,event:event.event,receivedAt:new Date(),unmatched:true}); } catch(error) { if (error.code !== 11000) throw error; }
+      return {acknowledged:true,unmatched:true};
+    }
     await verifyLiveWebhook(payment,paymentData.id);
   }
   if (event.event === 'payment.failed' && paymentData?.order_id) {

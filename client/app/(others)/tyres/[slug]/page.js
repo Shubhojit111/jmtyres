@@ -68,7 +68,7 @@ export default async function ProductPage({ params }) {
   }
   similar = similar.slice(0, 8);
   return (
-    <article className="mx-auto w-full max-w-[1440px] px-5 pb-14 pt-3 sm:px-8 sm:pt-5 lg:px-10">
+    <article className="mx-auto w-full max-w-[1440px] px-5 pb-14 pt-3 sm:px-8 sm:pt-5 lg:px-10 max-[720px]:!px-6">
       <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-[11px] font-semibold text-[#64796a]">
         <Link className="hover:text-[#245b38]" href="/">Home</Link>
         <ChevronRight aria-hidden="true" size={12} />
@@ -186,7 +186,7 @@ export default async function ProductPage({ params }) {
         )}
       </section>
 
-      <section aria-label="Contact us for other tyres" className="mt-12 flex flex-col justify-between gap-6 rounded-[22px] bg-[#eef4ed] px-6 py-8 sm:flex-row sm:items-center sm:px-9 sm:py-9">
+      <section aria-label="Contact us for other tyres" className="mt-12 flex flex-col justify-between gap-6 rounded-[22px] bg-[#eef4ed] px-6 py-8 sm:flex-row sm:items-center sm:px-9 sm:py-9 max-[720px]:rounded-none max-[720px]:mx-[-24px] max-[720px]:w-[calc(100%_+_48px)]">
         <div className="max-w-[620px]">
           <h2 className="text-[24px] font-extrabold leading-[1.08] tracking-[-.05em] text-[#13281a] sm:text-[28px]">Need something else? Contact us.</h2>
           <p className="mt-2 text-[13px] leading-relaxed text-[#4b6452]">

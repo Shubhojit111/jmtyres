@@ -45,7 +45,7 @@ export default function QuoteEnquiry() {
           message,
         }),
       });
-      const data = await response.json();
+      const data = await response.json().catch(() => ({}));
       if (!response.ok)
         throw Error(data.error || "Could not save your enquiry.");
       setSaved(data);
@@ -58,7 +58,7 @@ export default function QuoteEnquiry() {
   return (
     <section
       aria-labelledby="enquiry-title"
-      className="enquiry-section section-inset [display:grid] [grid-template-columns:minmax(0,.94fr)_minmax(0,1.06fr)] [gap:38px] [margin-top:52px] [padding:40px] [border-radius:23px] [background:linear-gradient(130deg,#eaf1eb_0%,#f3f6f2_78%)] max-[1250px]:[gap:22px] max-[1250px]:[padding:28px] max-[970px]:[gap:18px] max-[720px]:[grid-template-columns:1fr] max-[720px]:[gap:17px] max-[720px]:[margin-top:30px] max-[720px]:[padding:21px_16px] max-[720px]:[border-radius:16px] max-[375px]:[padding:16px_11px] [margin-left:16px] [margin-right:16px] max-[720px]:[margin-left:9px] max-[720px]:[margin-right:9px]"
+      className="enquiry-section section-inset [display:grid] [grid-template-columns:minmax(0,.94fr)_minmax(0,1.06fr)] [gap:38px] [margin-top:52px] [padding:40px] [border-radius:23px] [background:linear-gradient(130deg,#eaf1eb_0%,#f3f6f2_78%)] max-[1250px]:[gap:22px] max-[1250px]:[padding:28px] max-[970px]:[gap:18px] max-[720px]:[grid-template-columns:1fr] max-[720px]:[gap:17px] max-[720px]:[margin-top:30px] max-[720px]:[padding:21px_16px] max-[720px]:[border-radius:16px] max-[375px]:[padding:16px_11px] [margin-left:16px] [margin-right:16px] max-[720px]:[margin-left:0] max-[720px]:[margin-right:0]"
       id="enquire"
     >
       <div className="enquiry-intro self-start lg:sticky lg:top-24 [min-width:0] [padding:12px_0_6px] [&_h2]:[margin:24px_0_0] [&_h2]:[max-width:560px] [&_h2]:[font-size:43px] [&_h2]:[line-height:1.07] [&_h2]:[letter-spacing:-.075em] [&_h2]:[font-weight:800] [&>p]:[max-width:460px] [&>p]:[margin:18px_0_0] [&>p]:[font-size:16px] [&>p]:[line-height:1.5] [&>p]:[font-weight:550] [&>p]:[color:#354a3b] max-[1250px]:[&_h2]:[font-size:35px] max-[1250px]:[&>p]:[font-size:14px] max-[970px]:[&_h2]:[font-size:30px] max-[970px]:[&>p]:[font-size:13px] max-[720px]:[padding:5px_4px_0] max-[720px]:[&_h2]:[margin-top:15px] max-[720px]:[&_h2]:[font-size:30px] max-[720px]:[&>p]:[margin-top:11px] max-[720px]:[&>p]:[font-size:13px]">

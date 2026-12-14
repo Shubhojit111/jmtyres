@@ -39,7 +39,7 @@ const fromProduct = (p) => ({
   ...p,
   priceRupees: (p.pricePaise / 100).toString(),
   tyre: { ...p.tyre },
-  compatibility: p.compatibility.map((v) => ({
+  compatibility: (p.compatibility || []).map((v) => ({
     ...v,
     yearFrom: v.yearFrom || "",
     yearTo: v.yearTo || "",
@@ -108,8 +108,8 @@ export default function AdminProducts() {
           method: "POST",
           body: fd,
         });
-        const d = await r.json();
-        if (!r.ok) throw Error(d.error);
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok) throw Error(d.error || `Upload failed (${r.status}).`);
         setForm((prev) => ({
           ...prev,
           images: [
@@ -227,7 +227,7 @@ export default function AdminProducts() {
       const fd = new FormData();
       fd.append("file", file);
       const response = await fetch("/api/admin/products/bulk", { method: "POST", body: fd });
-      const result = await response.json();
+      const result = await response.json().catch(() => ({}));
       if (!response.ok) throw Error(result.error || "Bulk upload failed.");
       setBulkResult(result);
       setNotice(result.message);

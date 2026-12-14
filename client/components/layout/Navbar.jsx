@@ -4,11 +4,9 @@ import {
   ArrowUpRight,
   Heart,
   MapPin,
-  Menu,
   ShieldCheck,
   ShoppingCart,
   UserRound,
-  X,
 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -71,8 +69,24 @@ export default function Navbar() {
       document.removeEventListener("pointerdown", onPointer);
     };
   }, [open]);
+  useEffect(() => {
+    if (!open) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = previous;
+    };
+  }, [open]);
+  useEffect(() => {
+    const onResize = () => {
+      if (window.innerWidth > 1080) setOpen(false);
+    };
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
 
   return (
+    <>
     <header
       className={`site-header sticky top-0 z-40 w-full h-20 bg-white transition-all duration-200 border-b border-transparent ${scrolled ? "is-scrolled bg-white/95 shadow-[0_8px_28px_rgba(20,31,22,.09)] border-[#ebeee8] backdrop-blur-[14px]" : "is-top"} max-[720px]:h-[66px]`}
     >
@@ -190,18 +204,28 @@ export default function Navbar() {
           aria-controls="primary-nav"
           aria-expanded={open}
           aria-label={open ? "Close menu" : "Open menu"}
-          className="menu-toggle [display:none] [align-items:center] [justify-content:center] [border:0] [background:#f1f3ef] [width:38px] [height:38px] [border-radius:50%] max-[970px]:[display:inline-flex] max-[720px]:[width:34px] max-[720px]:[height:34px] max-[720px]:[flex:0_0_auto] max-[1080px]:[display:inline-flex]"
+          className={`menu-toggle [display:none] [align-items:center] [justify-content:center] [border:0] [background:#f1f3ef] [width:38px] [height:38px] [border-radius:50%] [transition:background_.25s_ease,_transform_.25s_ease] [&:active]:[transform:scale(.92)] max-[970px]:[display:inline-flex] max-[720px]:[width:34px] max-[720px]:[height:34px] max-[720px]:[flex:0_0_auto] max-[1080px]:[display:inline-flex] ${open ? "menu-toggle-open" : ""}`}
           onClick={() => setOpen((value) => !value)}
           ref={menuRef}
           type="button"
         >
-          {open ? (
-            <X aria-hidden="true" size={22} />
-          ) : (
-            <Menu aria-hidden="true" size={22} />
-          )}
+          <span
+            aria-hidden="true"
+            className={`menu-bars${open ? " is-open" : ""}`}
+          >
+            <span />
+            <span />
+            <span />
+          </span>
         </button>
       </div>
     </header>
+    <div
+      aria-hidden="true"
+      className={`nav-backdrop${open ? " is-open" : ""}`}
+      onClick={() => setOpen(false)}
+      role="presentation"
+    />
+    </>
   );
 }

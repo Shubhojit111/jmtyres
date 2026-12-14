@@ -19,7 +19,7 @@ export default function ServiceLanding({ service }) {
   const index = servicePages.findIndex((item) => item.slug === service.slug);
 
   return (
-    <article className="mx-auto w-full max-w-[1440px] px-5 pb-12 pt-4 sm:px-8 sm:pt-6 lg:px-10">
+    <article className="mx-auto w-full max-w-[1440px] px-5 pb-12 pt-4 sm:px-8 sm:pt-6 lg:px-10 max-[720px]:!px-6">
       <a
         className="inline-flex items-center gap-1.5 text-[12px] font-extrabold text-[#2e6840] hover:underline"
         href="/services"
@@ -28,7 +28,7 @@ export default function ServiceLanding({ service }) {
         All J.M. services
       </a>
 
-      <header className="mt-4 grid overflow-hidden rounded-[26px] border border-[#dce8db] bg-[#eef4ed] lg:grid-cols-[1.05fr_.95fr]">
+      <header className="mt-4 grid overflow-hidden rounded-[26px] border border-[#dce8db] bg-[#eef4ed] lg:grid-cols-[1.05fr_.95fr] max-[720px]:rounded-none max-[720px]:mx-[-24px] max-[720px]:w-[calc(100%_+_48px)] max-[720px]:border-0">
         <div className="flex flex-col items-start justify-center p-7 sm:p-10 lg:p-12">
           <div className="flex flex-wrap items-center gap-2">
             <span className="grid h-8 w-8 place-items-center rounded-full bg-[#173e29] text-[10px] font-extrabold text-white">
@@ -262,7 +262,7 @@ export default function ServiceLanding({ service }) {
         </a>
       </aside>
 
-      <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-[22px] bg-[#153c28] px-6 py-7 text-white sm:flex-row sm:items-center sm:px-9">
+      <div className="mt-6 flex flex-col items-start justify-between gap-4 rounded-[22px] bg-[#153c28] px-6 py-7 text-white sm:flex-row sm:items-center sm:px-9 max-[720px]:rounded-none max-[720px]:mx-[-24px] max-[720px]:w-[calc(100%_+_48px)]">
         <div>
           <h2 className="text-[22px] font-extrabold leading-tight tracking-[-.03em] sm:text-[28px]">
             Ready to talk it through?

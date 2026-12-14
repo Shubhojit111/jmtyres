@@ -175,7 +175,7 @@ export default function AdminRequests() {
                   <span>{statusLabel(r.status)}</span>
                 </span>
                 <span className="mt-1 block text-[12px]">
-                  {r.customerSnapshot.name} · {r.productSnapshot.name}
+                  {r.customerSnapshot?.name} · {r.productSnapshot?.name}
                 </span>
                 <small className="mt-1 block text-[11px] text-[#657b69]">
                   Qty {r.quantity} · {formatINR(r.totalPaise)} ·{" "}
@@ -405,7 +405,7 @@ export default function AdminRequests() {
                 Status history
               </h4>
               <ul className="mt-2 space-y-2 text-[11px]">
-                {selected.history.map((h, i) => (
+                {(selected.history || []).map((h, i) => (
                   <li className="border-l-2 border-[#aac9aa] pl-3" key={i}>
                     {statusLabel(h.status)} · {formatDate(h.at)}
                     {h.note && (
@@ -414,13 +414,13 @@ export default function AdminRequests() {
                   </li>
                 ))}
               </ul>
-              {selected.payments.length > 0 && (
+              {(selected.payments || []).length > 0 && (
                 <>
                   <h4 className="mt-5 text-[13px] font-extrabold">
                     Transactions
                   </h4>
                   <ul className="mt-2 space-y-2 text-[11px]">
-                    {selected.payments.map((p) => (
+                    {(selected.payments || []).map((p) => (
                       <li className="rounded-lg bg-white p-3" key={p.id}>
                         {p.mode.toUpperCase()} · {statusLabel(p.status)} ·{" "}
                         {formatINR(p.amountPaise)}

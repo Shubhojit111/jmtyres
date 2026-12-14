@@ -6,7 +6,7 @@ export const metadata = {
 
 export default function CataloguePage({ searchParams }) {
   const params = new URLSearchParams();
-  for (const key of ["q", "brand", "category", "size", "minPrice", "maxPrice", "availability", "sort"]) {
+  for (const key of ["q", "brand", "category", "size", "minPrice", "maxPrice", "availability", "sort", "vehicleType", "make", "model", "variant", "year"]) {
     const value = searchParams?.[key];
     if (typeof value === "string" && value) params.set(key, value);
   }

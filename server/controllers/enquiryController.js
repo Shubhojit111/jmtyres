@@ -27,6 +27,8 @@ export async function updateStatus(req,res) {
   const status=req.body.status;
   if (!['new','contacted','closed'].includes(status)) throw new ApiError(400,'Invalid enquiry status.');
   const db=await getDb();
+  // An unparseable id becomes null and simply matches nothing, so the route
+  // answers 404 (the contract asserted in tests/test-contracts.cjs).
   const result=await enquiries(db).updateOne({_id:objectId(req.params.id)},{$set:{status,updatedAt:new Date()}});
   if (!result.matchedCount) throw new ApiError(404,'Enquiry not found.');
   send(res,{updated:true});

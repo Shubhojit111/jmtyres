@@ -234,7 +234,7 @@ export default function AdminCustomers() {
                 <div className="rounded-xl bg-[#f7faf6] p-3.5">
                   <span className="text-[10.5px] font-bold text-[#5a725f]">Purchase requests</span>
                   <strong className="mt-1 block text-[22px] font-extrabold text-[#162d1e]">
-                    {selected.requests.length}
+                    {selected.requests?.length ?? 0}
                   </strong>
                 </div>
                 <div className="rounded-xl bg-[#f7faf6] p-3.5">
@@ -249,7 +249,7 @@ export default function AdminCustomers() {
                 <ShoppingBag aria-hidden="true" size={15} />
                 Recent requests
               </h3>
-              {selected.requests.length ? (
+              {selected.requests?.length ? (
                 <ul className="mt-3 space-y-2">
                   {selected.requests.map((r) => (
                     <li

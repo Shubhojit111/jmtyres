@@ -37,7 +37,7 @@ export default function WishlistClient() {
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {wishlist.map((item) => (
             <article className="flex flex-col overflow-hidden rounded-[18px] border border-[#e2ebe1] bg-white" key={item.id}>
-              <Link className="block aspect-[4/3] overflow-hidden bg-[#eef3ec]" href={`/tyres/${item.slug}`}>
+              <Link className="block aspect-[4/3] overflow-hidden bg-[#eef3ec]" href={item.slug ? `/tyres/${item.slug}` : "/find-tyres"}>
                 {item.image ? (
                   <img alt={item.name} className="h-full w-full object-cover" src={item.image} />
                 ) : (
@@ -46,7 +46,7 @@ export default function WishlistClient() {
               </Link>
               <div className="flex flex-1 flex-col p-4">
                 <p className="text-[10px] font-extrabold uppercase tracking-[.14em] text-[#44734c]">{item.brand}</p>
-                <Link className="mt-1.5 line-clamp-2 text-[15px] font-extrabold leading-[1.22] hover:text-[#2d6840]" href={`/tyres/${item.slug}`}>{item.name}</Link>
+                <Link className="mt-1.5 line-clamp-2 text-[15px] font-extrabold leading-[1.22] hover:text-[#2d6840]" href={item.slug ? `/tyres/${item.slug}` : "/find-tyres"}>{item.name}</Link>
                 <p className="mt-1 text-[11.5px] font-semibold text-[#5b7060]">Size {item.size}</p>
                 <p className="mt-3 text-[18px] font-extrabold tracking-[-.05em]">{formatINR(item.pricePaise)}</p>
                 <div className="mt-auto grid grid-cols-[minmax(0,1fr)_auto] gap-2 pt-3">

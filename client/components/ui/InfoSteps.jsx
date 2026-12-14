@@ -6,7 +6,7 @@ export default function InfoSteps({
   eyebrow,
   title,
   description,
-  items,
+  items = [],
   action,
   href,
   id,

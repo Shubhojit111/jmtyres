@@ -15,6 +15,12 @@ const allowed = [
 
 // The browser uses Next.js's same-origin reverse proxy. Cross-origin mutations
 // are checked against allowed frontend origins.
+//
+// A missing Origin header is deliberately allowed: browsers always send Origin
+// on state-changing requests, so a cross-site attacker cannot omit it, and the
+// session cookie is SameSite=lax (plus Secure in production), which already
+// blocks cross-site cookie attachment. Rejecting absent Origin would break
+// server-to-server calls and the API test suite, which send no Origin.
 export function originMiddleware(req,_res,next) {
   if (req.method==='GET' || (req.method==='POST' && req.path==='/payments/webhook')) return next();
   const origin=req.get('origin');

@@ -38,7 +38,7 @@ export default function RequestForm({ product }) {
           phone,
         }),
       });
-      const d = await r.json();
+      const d = await r.json().catch(() => ({}));
       if (!r.ok) throw Error(d.error || "Could not save this request.");
       setCreated(d.request);
       window.scrollTo({ top: 0, behavior: "smooth" });

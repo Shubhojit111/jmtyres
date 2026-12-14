@@ -155,7 +155,7 @@ export default function AdminOrders() {
               <div className="flex flex-wrap items-start justify-between gap-2 border-b border-[#e8efe7] pb-4">
                 <div>
                   <h2 className="text-[20px] font-extrabold tracking-[-.04em] text-[#152d1d]">{order.orderId}</h2>
-                  <p className="mt-1 text-[11px] text-[#607665]">{formatDate(order.createdAt)} · {order.items.length} {order.items.length === 1 ? "item" : "items"}</p>
+                  <p className="mt-1 text-[11px] text-[#607665]">{formatDate(order.createdAt)} · {(order.items || []).length} {(order.items || []).length === 1 ? "item" : "items"}</p>
                 </div>
                 <span className={`rounded-full px-2.5 py-1 text-[10px] font-extrabold ${tone[order.status] || tone.placed}`}>{statusLabel(order.status)}</span>
               </div>
@@ -167,7 +167,7 @@ export default function AdminOrders() {
 
               <h3 className="mt-5 text-[13px] font-extrabold">Items</h3>
               <ul className="mt-2 divide-y divide-[#e8efe7]">
-                {order.items.map((item) => (
+                {(order.items || []).map((item) => (
                   <li className="flex items-center justify-between gap-3 py-2.5 text-[11.5px]" key={`${item.productId}-${item.sku}`}>
                     <span className="min-w-0"><strong className="block truncate">{item.name}</strong><small className="text-[#64796a]">{item.sku} · Qty {item.quantity}</small></span>
                     <strong className="shrink-0">{formatINR(item.totalPaise)}</strong>
@@ -177,9 +177,9 @@ export default function AdminOrders() {
 
               <h3 className="mt-4 flex items-center gap-1.5 text-[13px] font-extrabold"><MapPin size={14} /> Delivery</h3>
               <address className="mt-1.5 text-[11.5px] not-italic leading-relaxed text-[#4c6553]">
-                <strong className="text-[#173021]">{order.address.name}</strong> · {order.address.phone}<br />
-                {order.address.line1}{order.address.line2 ? `, ${order.address.line2}` : ""}<br />
-                {order.address.city}, {order.address.state} {order.address.pincode}
+                <strong className="text-[#173021]">{order.address?.name}</strong> · {order.address?.phone}<br />
+                {order.address?.line1}{order.address?.line2 ? `, ${order.address.line2}` : ""}<br />
+                {order.address?.city}, {order.address?.state} {order.address?.pincode}
                 {order.notes ? <span className="mt-1 block text-[#6a7f6e]">Note: {order.notes}</span> : null}
               </address>
 

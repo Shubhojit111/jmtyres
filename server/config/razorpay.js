@@ -27,7 +27,10 @@ export async function razorpay(path, opts = {}) {
     },
     signal: AbortSignal.timeout(12000),
   });
-  const data = await response.json();
+  // Some error responses (CDN/nginx challenge pages) are HTML, not JSON —
+  // parse defensively so a gateway failure surfaces as ApiError, not SyntaxError.
+  let data = null;
+  try { data = await response.json(); } catch { data = null; }
   if (response.status === 401)
     throw new ApiError(
       401,

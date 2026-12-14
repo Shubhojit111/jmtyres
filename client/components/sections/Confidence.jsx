@@ -26,7 +26,7 @@ export default function Confidence() {
   const [ref, inView] = useInView({ threshold: 0.17 });
   return (
     <section
-      className="confidence-section section-inset [margin-top:44px] [&_h2]:[margin:0_0_22px_18px] [&_h2]:[font-size:42px] [&_h2]:[line-height:1.02] [&_h2]:[font-weight:800] [&_h2]:[letter-spacing:-.079em] max-[720px]:[margin-top:29px] max-[720px]:[&_h2]:[margin-left:9px] max-[720px]:[&_h2]:[margin-bottom:17px] max-[720px]:[&_h2]:[font-size:36px] [margin-left:16px] [margin-right:16px] max-[720px]:[margin-left:9px] max-[720px]:[margin-right:9px]"
+      className="confidence-section section-inset [margin-top:44px] [&_h2]:[margin:0_0_22px_18px] [&_h2]:[font-size:42px] [&_h2]:[line-height:1.02] [&_h2]:[font-weight:800] [&_h2]:[letter-spacing:-.079em] max-[720px]:[margin-top:29px] max-[720px]:[&_h2]:[margin-left:9px] max-[720px]:[&_h2]:[margin-bottom:17px] max-[720px]:[&_h2]:[font-size:36px] [margin-left:16px] [margin-right:16px] max-[720px]:[margin-left:0] max-[720px]:[margin-right:0]"
       id="why-jm"
       ref={ref}
     >

@@ -45,13 +45,21 @@ export default async function HomePage() {
     },
   };
 
+  // JSON.stringify does not escape "<", so a "</script>" inside any value
+  // could break out of the tag. Everything here is static, but escaping
+  // markup-significant characters keeps the sink safe if data ever changes.
+  const jsonLd = JSON.stringify(localBusiness)
+    .replace(/</g, "\\u003c")
+    .replace(/>/g, "\\u003e")
+    .replace(/&/g, "\\u0026");
+
   return (
     <>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusiness) }}
+        dangerouslySetInnerHTML={{ __html: jsonLd }}
       />
-      <div className="mx-auto w-full max-w-[1440px] px-5 pt-5 sm:px-8 lg:px-10">
+      <div className="mx-auto w-full max-w-[1440px] px-5 pt-5 sm:px-8 lg:px-10 max-[720px]:!px-6 max-[720px]:pt-0">
         <Hero content={content} />
         <div className="mt-6 w-full space-y-10 sm:mt-[66px] lg:space-y-14">
           <LocalProof />

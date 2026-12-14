@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { ArrowRight, Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
-import { useStore } from "@/components/store/StoreProvider";
+import { stockCap, useStore } from "@/components/store/StoreProvider";
 import { formatINR } from "@/lib/data/money";
 
 export default function CartPageClient() {
@@ -48,7 +48,7 @@ export default function CartPageClient() {
               <div className="inline-flex h-[38px] items-center rounded-full border border-[#cfddce] bg-white">
                 <button aria-label="Decrease quantity" className="flex h-full w-9 items-center justify-center text-[#365c41] disabled:opacity-35" disabled={item.qty <= 1} onClick={() => updateQty(item.id, item.qty - 1)} type="button"><Minus size={13} /></button>
                 <span className="min-w-[26px] text-center text-[12px] font-extrabold">{item.qty}</span>
-                <button aria-label="Increase quantity" className="flex h-full w-9 items-center justify-center text-[#365c41] disabled:opacity-35" disabled={item.qty >= Math.min(item.stockQty || 20, 20)} onClick={() => updateQty(item.id, item.qty + 1)} type="button"><Plus size={13} /></button>
+                <button aria-label="Increase quantity" className="flex h-full w-9 items-center justify-center text-[#365c41] disabled:opacity-35" disabled={item.qty >= stockCap(item)} onClick={() => updateQty(item.id, item.qty + 1)} type="button"><Plus size={13} /></button>
               </div>
               <strong className="w-[86px] text-right text-[14px] font-extrabold">{formatINR(item.pricePaise * item.qty)}</strong>
             </article>

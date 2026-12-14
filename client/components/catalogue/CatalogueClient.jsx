@@ -67,7 +67,7 @@ export default function CatalogueClient({ initial = {} }) {
       params.set("limit", "12");
       try {
         const response = await fetch(`/api/products?${params}`, { signal: controller.signal });
-        const result = await response.json();
+        const result = await response.json().catch(() => ({}));
         if (!response.ok) throw Error(result.error || "Search unavailable.");
         setData(result);
         if (typeof window !== "undefined") {
@@ -193,7 +193,7 @@ export default function CatalogueClient({ initial = {} }) {
   );
 
   return (
-    <div className="mx-auto w-full max-w-[1440px] px-5 pb-14 pt-4 sm:px-8 sm:pt-6 lg:px-10" ref={topRef}>
+    <div className="mx-auto w-full max-w-[1440px] px-5 pb-14 pt-4 sm:px-8 sm:pt-6 lg:px-10 max-[720px]:!px-6" id="catalogue" ref={topRef}>
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#e4ebe2] pb-5">
         <div>
           <span className="text-[10px] font-extrabold uppercase tracking-[.16em] text-[#3d7650]">Shop all tyres</span>

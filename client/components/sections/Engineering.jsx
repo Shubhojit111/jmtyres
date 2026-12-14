@@ -48,7 +48,7 @@ export default function Engineering() {
 
   return (
     <section
-      className="engineering-section section-inset [margin-top:48px] [padding-top:24px] max-[720px]:[margin-top:30px] max-[720px]:[padding-top:23px] [margin-left:16px] [margin-right:16px] max-[720px]:[margin-left:9px] max-[720px]:[margin-right:9px]"
+      className="engineering-section section-inset [margin-top:48px] [padding-top:24px] max-[720px]:[margin-top:30px] max-[720px]:[padding-top:23px] [margin-left:16px] [margin-right:16px] max-[720px]:[margin-left:0] max-[720px]:[margin-right:0]"
       id="technology"
       ref={sectionRef}
     >
@@ -119,7 +119,7 @@ export default function Engineering() {
         id="engineering-panel"
         role="tabpanel"
       >
-        <div className="engineering-story [display:flex] [min-height:0] [gap:26px] [align-items:stretch] [overflow:hidden] [padding:14px] [border-radius:20px] [background:linear-gradient(135deg,#315d3d_0%,#6d906e_62%,#35583b_100%)] [color:#fff] [&>img]:[width:47%] [&>img]:[height:100%] [&>img]:[min-height:0] [&>img]:[border-radius:14px] [&>img]:[object-fit:cover] [&>img]:[object-position:41%_center] [&_h3]:[max-width:340px] [&_h3]:[margin:9px_0_0] [&_h3]:[font-size:28px] [&_h3]:[line-height:1.1] [&_h3]:[letter-spacing:-.068em] [&_h3]:[font-weight:700] [&_p]:[max-width:310px] [&_p]:[margin:14px_0_0] [&_p]:[font-size:13px] [&_p]:[line-height:1.47] [&_p]:[letter-spacing:-.025em] [&_p]:[font-weight:600] [&_.story-cta]:[margin-top:auto] max-[970px]:[&_h3]:[font-size:23px] max-[720px]:[height:345px] max-[720px]:[gap:11px] max-[720px]:[padding:9px] max-[720px]:[border-radius:16px] max-[720px]:[&>img]:[width:43%] max-[720px]:[&>img]:[height:100%] max-[720px]:[&>img]:[border-radius:11px] max-[720px]:[&>img]:[object-position:41%_center] max-[720px]:[&_h3]:[font-size:21px] max-[720px]:[&_p]:[font-size:10px] max-[720px]:[&_p]:[line-height:1.35] max-[720px]:[&_p]:[margin-top:12px] max-[720px]:[&_.pill-button]:[min-height:30px] max-[720px]:[&_.pill-button]:[gap:6px] max-[720px]:[&_.pill-button]:[padding:0_9px] max-[720px]:[&_.pill-button]:[font-size:9px] max-[720px]:[&_.pill-button_svg]:[width:12px]">
+        <div className="engineering-story [display:flex] [min-height:0] [gap:26px] [align-items:stretch] [overflow:hidden] [padding:14px] [border-radius:20px] [background:linear-gradient(135deg,#315d3d_0%,#6d906e_62%,#35583b_100%)] [color:#fff] [&>img]:[width:47%] [&>img]:[height:100%] [&>img]:[min-height:0] [&>img]:[border-radius:14px] [&>img]:[object-fit:cover] [&>img]:[object-position:41%_center] [&_h3]:[max-width:340px] [&_h3]:[margin:9px_0_0] [&_h3]:[font-size:28px] [&_h3]:[line-height:1.1] [&_h3]:[letter-spacing:-.068em] [&_h3]:[font-weight:700] [&_p]:[max-width:310px] [&_p]:[margin:14px_0_0] [&_p]:[font-size:13px] [&_p]:[line-height:1.47] [&_p]:[letter-spacing:-.025em] [&_p]:[font-weight:600] [&_.story-cta]:[margin-top:auto] max-[970px]:[&_h3]:[font-size:23px] max-[720px]:[height:345px] max-[720px]:[gap:0] max-[720px]:[padding:0] max-[720px]:[border-radius:16px] max-[720px]:[position:relative] max-[720px]:[&>img]:[position:absolute] max-[720px]:[&>img]:[inset:0] max-[720px]:[&>img]:[width:100%] max-[720px]:[&>img]:[height:100%] max-[720px]:[&>img]:[border-radius:0] max-[720px]:[&>img]:[object-position:41%_center] max-[720px]:[&_h3]:[font-size:21px] max-[720px]:[&_p]:[font-size:10px] max-[720px]:[&_p]:[line-height:1.35] max-[720px]:[&_p]:[margin-top:12px] max-[720px]:[&_.pill-button]:[min-height:30px] max-[720px]:[&_.pill-button]:[gap:6px] max-[720px]:[&_.pill-button]:[padding:0_9px] max-[720px]:[&_.pill-button]:[font-size:9px] max-[720px]:[&_.pill-button_svg]:[width:12px]">
           <img
             alt={active.imageAlt}
             height="896"
@@ -127,7 +127,7 @@ export default function Engineering() {
             src={Assets[active.image]}
             width="1200"
           />
-          <div className="engineering-story-copy [min-width:0] [display:flex] [flex-direction:column] [align-items:flex-start] [padding:17px_8px_4px_0] max-[720px]:[padding:14px_0_5px]">
+          <div className="engineering-story-copy [min-width:0] [display:flex] [flex-direction:column] [align-items:flex-start] [padding:17px_8px_4px_0] max-[720px]:[position:relative] max-[720px]:[z-index:1] max-[720px]:[margin-left:auto] max-[720px]:[width:64%] max-[720px]:[height:100%] max-[720px]:[padding:16px_13px] max-[720px]:[background:rgba(7,18,12,.78)] max-[720px]:[backdrop-filter:blur(4px)] max-[720px]:[border-radius:0_16px_16px_0]">
             <span className="story-eyebrow [font-size:10px] [letter-spacing:.14em] [font-weight:800] [color:rgba(255,255,255,.76)]">
               THE JM WAY
             </span>

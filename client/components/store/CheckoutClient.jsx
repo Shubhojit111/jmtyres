@@ -112,7 +112,7 @@ export default function CheckoutClient() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
-      const created = await response.json();
+      const created = await response.json().catch(() => ({}));
       if (!response.ok) throw Error(created.error || "Could not place the order.");
       if (saveAddress) {
         try { localStorage.setItem(ADDRESS_KEY, JSON.stringify(address)); } catch { /* ignore */ }
@@ -139,7 +139,7 @@ export default function CheckoutClient() {
     setError("");
     try {
       const payResponse = await fetch(`/api/orders/${encodeURIComponent(order.orderId)}/payment`, { method: "POST" });
-      const payData = await payResponse.json();
+      const payData = await payResponse.json().catch(() => ({}));
       if (!payResponse.ok) throw Error(payData.error || "Could not start online payment.");
       if (payData.payment?.mode === "demo") {
         const demo = await fetch(`/api/orders/${encodeURIComponent(order.orderId)}/payment/demo`, {
@@ -147,7 +147,7 @@ export default function CheckoutClient() {
           headers: { "Content-Type": "application/json" },
           body: "{}",
         });
-        const demoData = await demo.json();
+        const demoData = await demo.json().catch(() => ({}));
         if (!demo.ok) throw Error(demoData.error || "Demo payment failed.");
         clearCart();
         router.push(`/order/${encodeURIComponent(order.orderId)}?paid=1`);
@@ -188,7 +188,7 @@ export default function CheckoutClient() {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify(proof),
           });
-          const verified = await verify.json();
+          const verified = await verify.json().catch(() => ({}));
           if (!verify.ok) throw Error(verified.error || "Payment verification failed.");
           // Paid: only now is it safe to empty the cart.
           clearCart();

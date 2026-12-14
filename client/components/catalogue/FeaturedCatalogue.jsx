@@ -26,7 +26,7 @@ export default function FeaturedCatalogue({ content }) {
             From the catalogue
           </span>
           <h2
-            className="mt-4 text-[32px] font-extrabold leading-tight tracking-[-.075em] sm:text-[42px]"
+            className="mt-4 text-[32px] font-extrabold leading-tight tracking-[-.075em] sm:text-[42px] max-[720px]:!text-[26px]"
             id="featured-heading"
           >
             {content?.catalogueHeading || "Explore available tyres"}

@@ -49,6 +49,11 @@ function wrapWords(el) {
 export default function MotionDirector() {
   const pathname = usePathname();
   useEffect(() => {
+    // Content and catalogue pages get scroll entrances. Transactional screens
+    // (checkout, login/register, account, admin) deliberately stay still so
+    // forms and payment steps never wait on an animation. `motion-visible` is
+    // only a marker class (the visual tests wait on it) — the visible state
+    // comes from removing `motion-pending`, which is what the CSS keys on.
     const publicRoute =
       pathname === "/" ||
       [
@@ -59,12 +64,16 @@ export default function MotionDirector() {
         "/brands",
         "/gallery",
         "/offers",
+        "/cart",
+        "/wishlist",
       ].some(
         (route) =>
           pathname === route ||
           (route === "/services" && pathname?.startsWith("/services/")),
       ) ||
-      pathname?.startsWith("/tyres/");
+      pathname?.startsWith("/tyres/") ||
+      pathname?.startsWith("/request/") ||
+      pathname?.startsWith("/order/");
     if (
       !publicRoute ||
       !("IntersectionObserver" in window) ||
@@ -180,14 +189,33 @@ export default function MotionDirector() {
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(updateMask);
     };
-    scan();
-    updateMask();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    const mutations = new MutationObserver(scan);
-    mutations.observe(main, { childList: true, subtree: true });
+    let mutations = null;
+    let started = false;
+    let timer = 0;
+    const start = () => {
+      if (started) return;
+      started = true;
+      scan();
+      updateMask();
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", onScroll);
+      mutations = new MutationObserver(scan);
+      mutations.observe(main, { childList: true, subtree: true });
+    };
+    // Hydration safety: React hydrates streamed page content after this
+    // layout effect runs. Mutating className/text nodes (motion-* markers,
+    // wrapped mask words) before that finishes throws hydration mismatches,
+    // so wait until the document has fully loaded — by then every inline
+    // flight chunk has executed and React has claimed the server HTML.
+    if (document.readyState === "complete") {
+      timer = window.setTimeout(start, 0);
+    } else {
+      window.addEventListener("load", start, { once: true });
+    }
     return () => {
-      mutations.disconnect();
+      window.removeEventListener("load", start);
+      if (timer) window.clearTimeout(timer);
+      if (mutations) mutations.disconnect();
       observer.disconnect();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
