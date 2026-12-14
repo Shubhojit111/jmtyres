@@ -1,9 +1,11 @@
 /* LocalProof.jsx — practical, checkable proof directly after the visual cover. */
+"use client";
 import { ArrowUpRight, Phone, Star } from "lucide-react";
 import Assets from "@/assets/Assets";
-import { business } from "@/lib/data/business";
+import { useBusiness } from "@/components/store/BusinessProvider";
 
 export default function LocalProof() {
+  const business = useBusiness();
   return (
     <aside
       aria-label="Find and verify J.M. Tyre Services"

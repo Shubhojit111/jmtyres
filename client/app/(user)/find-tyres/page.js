@@ -3,7 +3,8 @@ import { ArrowUpRight, MessageCircle, Phone, Search } from "lucide-react";
 import Assets from "@/assets/Assets";
 import CatalogueClient from "@/components/catalogue/CatalogueClient";
 import SectionTag from "@/components/ui/SectionTag";
-import { business } from "@/lib/data/business";
+import { getBusiness } from "@/lib/backend";
+import { business as defaultBusiness } from "@/lib/data/business";
 import { formatEnquiry, whatsappLink } from "@/lib/data/enquiry";
 
 export const metadata = {
@@ -15,7 +16,8 @@ export const metadata = {
 const value = (searchParams, key) =>
   typeof searchParams?.[key] === "string" ? searchParams[key] : "";
 
-export default function FindTyresPage({ searchParams }) {
+export default async function FindTyresPage({ searchParams }) {
+  const business = (await getBusiness()) || defaultBusiness;
   return (
     <>
       <div className="mx-auto w-full max-w-[1440px] px-5 pt-5 sm:px-8 lg:px-10 mb-10 max-[720px]:!px-0 max-[720px]:pt-0">
@@ -121,7 +123,7 @@ export default function FindTyresPage({ searchParams }) {
             </a>
             <a
               className="inline-flex min-h-[45px] items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 text-[12.5px] font-extrabold text-[#0b3d1e] transition hover:brightness-95"
-              href={whatsappLink(formatEnquiry())}
+              href={whatsappLink(formatEnquiry(), business.whatsappNumber)}
               rel="noopener noreferrer"
               target="_blank"
             >

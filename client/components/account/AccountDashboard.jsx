@@ -20,6 +20,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { useStore } from "@/components/store/StoreProvider";
+import { useBusiness } from "@/components/store/BusinessProvider";
 import { formatDate, formatINR, statusLabel } from "@/lib/data/money";
 import { whatsappLink } from "@/lib/data/enquiry";
 
@@ -156,6 +157,7 @@ function OrderThumbs({ items }) {
 }
 
 export default function AccountDashboard({ user, onLogout }) {
+  const business = useBusiness();
   const { wishlist } = useStore();
 
   const [section, setSection] = useState("overview");
@@ -540,7 +542,7 @@ export default function AccountDashboard({ user, onLogout }) {
                   </a>
                   <a
                     className="group flex items-center justify-between rounded-xl border border-[#d7eadd] bg-[#eef8ef] px-4 py-3 text-[12.5px] font-bold text-[#1f5a34] transition hover:border-[#8fc39a]"
-                    href={whatsappLink("Hello J.M. Tyre Services, I have a question about my account or order.")}
+                    href={whatsappLink("Hello J.M. Tyre Services, I have a question about my account or order.", business.whatsappNumber)}
                     rel="noreferrer"
                     target="_blank"
                   >

@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Assets from "@/assets/Assets";
 import SectionTag from "@/components/ui/SectionTag";
-import { business } from "@/lib/data/business";
+import { useBusiness } from "@/components/store/BusinessProvider";
 
 const vehicleTypes = {
   car: "Car / SUV",
@@ -15,6 +15,7 @@ const vehicleTypes = {
 const tyreSizePattern = /^(\d{2,3})\s*\/\s*(\d{2})\s*[- ]?\s*R?\s*(\d{2})$/i;
 
 export default function TyreFinder() {
+  const business = useBusiness();
   const router = useRouter();
   const [type, setType] = useState("car"),
     [make, setMake] = useState(""),

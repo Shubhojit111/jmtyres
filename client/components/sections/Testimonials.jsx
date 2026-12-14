@@ -1,9 +1,10 @@
 /* The original two public Google reviews auto-scroll inside the original testimonial area.
  * Duplicates are decorative; the track pauses on hover/focus for accessibility. */
+"use client";
 import { ArrowUpRight } from "lucide-react";
 import Stars from "@/components/ui/Stars";
 import SectionTag from "@/components/ui/SectionTag";
-import { business } from "@/lib/data/business";
+import { useBusiness } from "@/components/store/BusinessProvider";
 import { reviews } from "@/lib/data/reviews";
 
 const sectionClass =
@@ -41,6 +42,7 @@ function ReviewCard({ review }) {
 }
 
 export default function Testimonials({ selectedIds, items } = {}) {
+  const business = useBusiness();
   const source = Array.isArray(items) && items.length ? items : reviews;
   const visibleReviews = source.filter((review) => {
     if (review.visible === false) return false;

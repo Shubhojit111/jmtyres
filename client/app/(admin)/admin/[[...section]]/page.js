@@ -9,6 +9,7 @@ const allowed = [
   "enquiries",
   "customers",
   "content",
+  "business",
   "notifications",
   "audit",
 ];

@@ -6,9 +6,6 @@ import {
   ArrowLeft,
   BadgeCheck,
   Banknote,
-  CircleCheck,
-  CreditCard,
-  Landmark,
   Loader2,
   LockKeyhole,
   MapPin,
@@ -24,6 +21,7 @@ import {
 } from "lucide-react";
 import { useStore } from "@/components/store/StoreProvider";
 import { formatINR } from "@/lib/data/money";
+import { notify } from "@/lib/toast";
 
 const ADDRESS_KEY = "jm_address_v1";
 const emptyAddress = {
@@ -41,8 +39,6 @@ const emptyAddress = {
 const methods = [
   { value: "cod", title: "Cash on delivery", copy: "Pay the team when your tyres arrive or are fitted.", Icon: Banknote },
   { value: "upi", title: "UPI", copy: "Google Pay, PhonePe, Paytm and any UPI app via Razorpay.", Icon: Smartphone },
-  { value: "card", title: "Credit / debit card", copy: "Visa, Mastercard, RuPay and more via Razorpay.", Icon: CreditCard },
-  { value: "netbanking", title: "Net banking", copy: "Pay securely from your bank account.", Icon: Landmark },
 ];
 
 const field = "mt-1.5 block min-h-[44px] w-full rounded-xl border border-[#d6e3d5] bg-white px-3.5 text-[12.5px] font-semibold text-[#183424] outline-none focus:border-[#3d7a51] focus:ring-4 focus:ring-[#3d7a51]/10";
@@ -122,6 +118,7 @@ export default function CheckoutClient() {
       if (cod) {
         // Cash on delivery: the order is confirmed and no gateway is involved.
         clearCart();
+        notify.success("Order placed — pay on delivery.");
         router.push(`/order/${encodeURIComponent(order.orderId)}?placed=1`);
         return;
       }
@@ -130,6 +127,7 @@ export default function CheckoutClient() {
       await startPayment(order);
     } catch (e) {
       setError(e.message);
+      notify.error(e.message);
       setBusy(false);
     }
   }
@@ -156,6 +154,7 @@ export default function CheckoutClient() {
       await openRazorpay(order, payData.payment);
     } catch (e) {
       setError(e.message);
+      notify.error(e.message);
       setBusy(false);
     }
   }
@@ -192,9 +191,11 @@ export default function CheckoutClient() {
           if (!verify.ok) throw Error(verified.error || "Payment verification failed.");
           // Paid: only now is it safe to empty the cart.
           clearCart();
+          notify.success("Payment successful!");
           router.push(`/order/${encodeURIComponent(order.orderId)}?paid=1`);
         } catch (e) {
           setError(e.message);
+          notify.error(e.message);
           setBusy(false);
           setPaymentNotice({ tone: "failed", orderId: order.orderId, message: e.message });
         }
@@ -204,6 +205,7 @@ export default function CheckoutClient() {
           if (outcome) return;
           outcome = "dismissed";
           setBusy(false);
+          notify.info("Payment cancelled — nothing was charged.");
           setPaymentNotice({ tone: "cancelled", orderId: order.orderId });
         },
       },
@@ -212,6 +214,7 @@ export default function CheckoutClient() {
       if (outcome) return;
       outcome = "failed";
       setBusy(false);
+      notify.error(response?.error?.description || "The payment was declined by your bank.");
       setPaymentNotice({
         tone: "failed",
         orderId: order.orderId,
@@ -276,7 +279,7 @@ export default function CheckoutClient() {
 
           <section className="rounded-[20px] border border-[#e1eae0] bg-white p-5 sm:p-6">
             <h2 className="flex items-center gap-2 text-[18px] font-extrabold tracking-[-.04em]"><ShieldCheck size={18} className="text-[#2b6742]" /> Payment method</h2>
-            <p className="mt-1 text-[11.5px] text-[#607665]">Pay now by UPI/card, or choose cash on delivery.</p>
+            <p className="mt-1 text-[11.5px] text-[#607665]">Pay now by UPI, or choose cash on delivery.</p>
             <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
               {methods.map(({ value, title, copy, Icon }) => {
                 const active = paymentMethod === value;
@@ -334,7 +337,7 @@ export default function CheckoutClient() {
           <div className="mt-4 space-y-2 text-[10.5px] leading-relaxed text-[#627767]">
             <p className="flex items-start gap-1.5"><BadgeCheck className="mt-0.5 shrink-0 text-[#2b6742]" size={13} /> Stock is reserved when your order is placed.</p>
             <p className="flex items-start gap-1.5"><Truck className="mt-0.5 shrink-0 text-[#2b6742]" size={13} /> Free fitting at our Mulund West workshop.</p>
-            <p className="flex items-start gap-1.5"><LockKeyhole className="mt-0.5 shrink-0 text-[#2b6742]" size={13} /> Card and UPI details are handled by Razorpay; we never store them.</p>
+            <p className="flex items-start gap-1.5"><LockKeyhole className="mt-0.5 shrink-0 text-[#2b6742]" size={13} /> UPI details are handled by Razorpay; we never store them.</p>
           </div>
         </aside>
       </form>

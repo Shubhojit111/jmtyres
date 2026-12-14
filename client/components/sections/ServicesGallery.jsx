@@ -1,11 +1,13 @@
 /* ServicesGallery.jsx — four useful service/shop cards, replacing imaginary employee portraits. */
+"use client";
 import { ArrowUpRight, UsersRound } from "lucide-react";
 import Assets from "@/assets/Assets";
 import SectionTag from "@/components/ui/SectionTag";
-import { business } from "@/lib/data/business";
+import { useBusiness } from "@/components/store/BusinessProvider";
 import { serviceCards } from "@/lib/data/gallery";
 
 export default function ServicesGallery() {
+  const business = useBusiness();
   return (
     <section
       className="gallery-section section-inset [margin-top:42px] [padding-top:18px] max-[720px]:[margin-top:35px] max-[720px]:[padding-top:24px] [margin-left:16px] [margin-right:16px] max-[720px]:[margin-left:0] max-[720px]:[margin-right:0]"

@@ -12,7 +12,7 @@ import { useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import Brand from "@/components/ui/Brand";
 import { useStore } from "@/components/store/StoreProvider";
-import { business } from "@/lib/data/business";
+import { useBusiness } from "@/components/store/BusinessProvider";
 import { navLinks } from "@/lib/data/nav";
 
 export default function Navbar() {
@@ -22,6 +22,7 @@ export default function Navbar() {
   const pathname = usePathname();
   const menuRef = useRef(null);
   const { cartCount, wishlist } = useStore();
+  const business = useBusiness();
 
   useEffect(() => {
     const update = () => setScrolled(window.scrollY > 8);

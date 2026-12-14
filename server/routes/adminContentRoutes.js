@@ -6,4 +6,6 @@ import { asyncRoute } from '../utils/http.js';
 const router=Router();
 router.get('/home',asyncRoute(content.home));
 router.put('/home',jsonBody,asyncRoute(content.updateHome));
+router.get('/business',asyncRoute(content.businessAdmin));
+router.put('/business',jsonBody,asyncRoute(content.updateBusiness));
 export default router;

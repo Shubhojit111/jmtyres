@@ -39,3 +39,10 @@ export async function getHomeContent() {
   try { return (await apiGet('content/home')).content; }
   catch { return null; }
 }
+
+// Owner-editable shop facts (phone, WhatsApp, address, map link, rating) with
+// the environment values as the fallback.
+export async function getBusiness() {
+  try { return (await apiGet('content/business')).business; }
+  catch { return null; }
+}

@@ -1,8 +1,9 @@
 /* Hero.jsx — keep the approved cover geometry while leading with local, useful actions. */
+"use client";
 import { CircleGauge, Star, Wrench } from "lucide-react";
 import Assets from "@/assets/Assets";
 import PillLink from "@/components/ui/PillLink";
-import { business } from "@/lib/data/business";
+import { useBusiness } from "@/components/store/BusinessProvider";
 
 const heroBenefits = [
   { label: "Tyres for every drive", Icon: CircleGauge },
@@ -21,6 +22,7 @@ const defaultContent = {
 };
 
 export default function Hero({ content }) {
+  const business = useBusiness();
   const c = { ...defaultContent, ...(content || {}) };
   const heroImageSrc =
     Assets[c.heroImage] ||

@@ -11,9 +11,9 @@ import Testimonials from "@/components/sections/Testimonials";
 import PageEnd from "@/components/ui/PageEnd";
 import InfoSteps from "@/components/ui/InfoSteps";
 import SectionTag from "@/components/ui/SectionTag";
-import { business } from "@/lib/data/business";
+import { business as defaultBusiness } from "@/lib/data/business";
 import { formatEnquiry, whatsappLink } from "@/lib/data/enquiry";
-import { getHomeContent } from "@/lib/backend";
+import { getHomeContent, getBusiness } from "@/lib/backend";
 
 export const metadata = {
   title: "About J.M. Tyre Services | Local Tyre Shop in Mulund West",
@@ -22,8 +22,15 @@ export const metadata = {
 };
 
 export default async function AboutPage() {
-  const content = await getHomeContent();
-  const messageHref = whatsappLink(formatEnquiry({ topic: "new-tyres" }));
+  const [content, remoteBusiness] = await Promise.all([
+    getHomeContent(),
+    getBusiness(),
+  ]);
+  const business = remoteBusiness || defaultBusiness;
+  const messageHref = whatsappLink(
+    formatEnquiry({ topic: "new-tyres" }),
+    business.whatsappNumber,
+  );
   return (
     <div className="content-page">
       <header className="relative isolate overflow-hidden rounded-[26px] bg-[#12271a] text-white">

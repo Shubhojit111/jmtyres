@@ -3,7 +3,8 @@ import Assets from "@/assets/Assets";
 import PageIntro from "@/components/ui/PageIntro";
 import PageEnd from "@/components/ui/PageEnd";
 import SectionTag from "@/components/ui/SectionTag";
-import { business } from "@/lib/data/business";
+import { getBusiness } from "@/lib/backend";
+import { business as defaultBusiness } from "@/lib/data/business";
 
 const images = [
   {
@@ -62,7 +63,8 @@ export const metadata = {
     "View the photographed J.M. Tyre Services signboard in Mulund West plus clearly labelled illustrative tyre and vehicle images. Find the actual shop on Google Maps.",
 };
 
-export default function GalleryPage() {
+export default async function GalleryPage() {
+  const business = (await getBusiness()) || defaultBusiness;
   return (
     <div className="content-page [min-width:0]">
       <PageIntro

@@ -1,12 +1,14 @@
 /* TyreCare.jsx — two contrasted care programmes with enquiry CTAs, no false booking flow. */
+"use client";
 import { Check, Crown, Flower2 } from "lucide-react";
 import Assets from "@/assets/Assets";
 import PillLink from "@/components/ui/PillLink";
 import SectionTag from "@/components/ui/SectionTag";
-import { business } from "@/lib/data/business";
+import { useBusiness } from "@/components/store/BusinessProvider";
 import { careOptions } from "@/lib/data/services";
 
 export default function TyreCare() {
+  const business = useBusiness();
   const [essential, complete] = careOptions;
   return (
     <section

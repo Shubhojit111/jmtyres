@@ -20,6 +20,6 @@ export function formatEnquiry({ topic = 'new-tyres', vehicle = '', tyreSize = ''
   return lines.join('\n');
 }
 
-export function whatsappLink(message) {
-  return `https://wa.me/${business.whatsappNumber}?text=${encodeURIComponent(message)}`;
+export function whatsappLink(message, number = business.whatsappNumber) {
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }

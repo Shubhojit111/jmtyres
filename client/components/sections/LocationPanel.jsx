@@ -1,6 +1,8 @@
+"use client";
 import { ArrowUpRight, MapPin, Phone } from "lucide-react";
-import { business } from "@/lib/data/business";
+import { useBusiness } from "@/components/store/BusinessProvider";
 export default function LocationPanel() {
+  const business = useBusiness();
   return (
     <section
       aria-labelledby="location-heading"

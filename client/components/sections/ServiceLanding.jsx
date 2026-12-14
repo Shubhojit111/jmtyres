@@ -1,4 +1,5 @@
 /* ServiceLanding.jsx — honest local service information with contextual contact routes. */
+"use client";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -11,11 +12,12 @@ import {
 import Assets from "@/assets/Assets";
 import SectionTag from "@/components/ui/SectionTag";
 import { servicePages } from "@/lib/data/servicePages";
-import { business } from "@/lib/data/business";
+import { useBusiness } from "@/components/store/BusinessProvider";
 import { formatEnquiry, whatsappLink } from "@/lib/data/enquiry";
 
 export default function ServiceLanding({ service }) {
-  const messageHref = whatsappLink(formatEnquiry({ topic: service.topic }));
+  const business = useBusiness();
+  const messageHref = whatsappLink(formatEnquiry({ topic: service.topic }), business.whatsappNumber);
   const index = servicePages.findIndex((item) => item.slug === service.slug);
 
   return (

@@ -1,10 +1,11 @@
 "use client";
 import { useEffect, useState } from "react";
 import { ArrowUpRight, LockKeyhole, Phone } from "lucide-react";
-import { business } from "@/lib/data/business";
+import { useBusiness } from "@/components/store/BusinessProvider";
 import { formatINR } from "@/lib/data/money";
 
 export default function RequestForm({ product }) {
+  const business = useBusiness();
   const [user, setUser] = useState(undefined);
   const [quantity, setQuantity] = useState(1);
   const [fulfillment, setFulfillment] = useState("pickup");

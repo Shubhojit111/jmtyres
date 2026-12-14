@@ -8,7 +8,8 @@ import {
 import PageIntro from "@/components/ui/PageIntro";
 import PageEnd from "@/components/ui/PageEnd";
 import SectionTag from "@/components/ui/SectionTag";
-import { business } from "@/lib/data/business";
+import { getBusiness } from "@/lib/backend";
+import { business as defaultBusiness } from "@/lib/data/business";
 
 export const metadata = {
   title: "Tyre Offers & Current Prices | J.M. Tyre Services Mulund West",
@@ -16,7 +17,8 @@ export const metadata = {
     "See how to ask J.M. Tyre Services about current tyre pricing in Mulund West. No discounts are advertised without owner-approved terms and dates.",
 };
 
-export default function OffersPage() {
+export default async function OffersPage() {
+  const business = (await getBusiness()) || defaultBusiness;
   return (
     <div className="content-page [min-width:0]">
       <PageIntro

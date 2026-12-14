@@ -65,7 +65,7 @@ export default function CartPageClient() {
             <div className="flex justify-between border-t border-[#dbe6d9] pt-3 text-[15px]"><dt className="font-extrabold">Total</dt><dd className="font-extrabold">{formatINR(cartTotalPaise)}</dd></div>
           </dl>
           <Link className="mt-5 flex min-h-[46px] items-center justify-center gap-2 rounded-full bg-[#173d28] px-5 text-[12.5px] font-extrabold text-white hover:bg-[#276340]" href="/checkout">Proceed to checkout <ArrowRight size={15} /></Link>
-          <p className="mt-3 text-center text-[10.5px] leading-relaxed text-[#687c6b]">Pay by UPI, card, net banking or cash on delivery.</p>
+          <p className="mt-3 text-center text-[10.5px] leading-relaxed text-[#687c6b]">Pay by UPI or cash on delivery.</p>
         </aside>
       </div>
     </div>

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { api, buttonClass, inputClass } from "./api";
 import { reviews as defaultReviews } from "@/lib/data/reviews";
+import { notify } from "@/lib/toast";
 
 const emptyTestimonial = () => ({
   id: "",
@@ -80,9 +81,11 @@ export default function AdminContent() {
       const d = await api("/api/admin/content/home", "PUT", payload);
       setForm(d.content);
       setNotice(successMsg);
+      notify.success(successMsg);
       return true;
     } catch (e) {
       setError(e.message);
+      notify.error(e.message);
       return false;
     } finally {
       setBusy(false);

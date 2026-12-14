@@ -1,7 +1,8 @@
 /* Simple and truthful next step for local pages. */
+"use client";
 import { Phone, Wrench } from "lucide-react";
 import PillLink from "@/components/ui/PillLink";
-import { business } from "@/lib/data/business";
+import { useBusiness } from "@/components/store/BusinessProvider";
 
 export default function PageEnd({
   title,
@@ -9,6 +10,7 @@ export default function PageEnd({
   href = "/find-tyres",
   action = "Find my tyres",
 }) {
+  const business = useBusiness();
   return (
     <aside className="page-bottom-cta relative mx-auto mt-12 flex w-full max-w-[1180px] flex-col items-start justify-between gap-7 overflow-hidden rounded-[26px] bg-gradient-to-br from-[#1a4830] via-[#153c28] to-[#0c2818] px-6 py-9 text-white shadow-[0_34px_70px_-42px_rgba(11,38,23,.85)] sm:mt-14 sm:flex-row sm:items-center sm:gap-10 sm:px-11 sm:py-11">
       <span

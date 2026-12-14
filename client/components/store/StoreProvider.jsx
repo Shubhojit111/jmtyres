@@ -1,7 +1,8 @@
 "use client";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from "react";
 import { AlertTriangle, Heart, Lock, MessageCircle, ShoppingCart, X } from "lucide-react";
-import { business } from "@/lib/data/business";
+import { useBusiness } from "@/components/store/BusinessProvider";
+import { notify } from "@/lib/toast";
 
 const StoreContext = createContext(null);
 const CART_KEY = "jm_cart_v1";
@@ -42,6 +43,7 @@ function registerHref(next) {
 }
 
 export function StoreProvider({ children }) {
+  const business = useBusiness();
   const [cart, setCart] = useState([]);
   const [wishlist, setWishlist] = useState([]);
   const [ready, setReady] = useState(false);
@@ -123,7 +125,12 @@ export function StoreProvider({ children }) {
         ? current.map(item => item.id === summary.id ? { ...item, qty: capped } : item)
         : [...current, { ...summary, qty: capped }];
     });
-    if (desired > cap) setLimitNotice({ name: summary.name, max: cap });
+    if (desired > cap) {
+      setLimitNotice({ name: summary.name, max: cap });
+      notify.warning(`Only ${cap} in stock for ${summary.name}.`);
+    } else {
+      notify.success(`${summary.name} added to cart.`);
+    }
     return summary;
   }, [gate]);
 
@@ -138,20 +145,25 @@ export function StoreProvider({ children }) {
   const clearCart = useCallback(() => setCart([]), []);
 
   // Out-of-stock tyres cannot be bought online; the shop arranges them by chat.
-  const notifyOutOfStock = useCallback(product => setStockNotice({
-    name: product.name,
-    brand: product.brand || "",
-    size: product.tyre?.size || "",
-  }), []);
+  const notifyOutOfStock = useCallback(product => {
+    setStockNotice({
+      name: product.name,
+      brand: product.brand || "",
+      size: product.tyre?.size || "",
+    });
+    notify.warning(`${product.name} is out of stock — message us to reserve it.`);
+  }, []);
 
   const toggleWishlist = useCallback(product => {
     if (!gate("wishlist")) return { blocked: true };
     const summary = productSummary(product);
+    const saved = wishlist.some(item => item.id === summary.id);
     setWishlist(current => current.some(item => item.id === summary.id)
       ? current.filter(item => item.id !== summary.id)
       : [...current, summary]);
+    notify.info(saved ? `${summary.name} removed from wishlist.` : `${summary.name} saved to wishlist.`);
     return summary;
-  }, [gate]);
+  }, [gate, wishlist]);
 
   const value = useMemo(() => {
     const cartCount = cart.reduce((sum, item) => sum + item.qty, 0);

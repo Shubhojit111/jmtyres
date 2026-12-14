@@ -14,21 +14,23 @@ import FeaturedCatalogue from "@/components/catalogue/FeaturedCatalogue";
 import BrandMarquees from "@/components/sections/BrandMarquees";
 import PracticalGuide from "@/components/sections/PracticalGuide";
 import LocationPanel from "@/components/sections/LocationPanel";
-import { getHomeContent, getBrands } from "@/lib/backend";
+import { getHomeContent, getBrands, getBusiness } from "@/lib/backend";
 import { business } from "@/lib/data/business";
 
 export const dynamic = "force-dynamic";
 export default async function HomePage() {
-  const [content, catalogueBrands] = await Promise.all([
+  const [content, catalogueBrands, shop] = await Promise.all([
     getHomeContent(),
     getBrands(),
+    getBusiness(),
   ]);
+  const info = shop || business;
   const localBusiness = {
     "@context": "https://schema.org",
     "@type": "TireShop",
-    name: business.name,
-    telephone: business.phoneDisplay,
-    hasMap: business.mapHref,
+    name: info.name,
+    telephone: info.phoneDisplay,
+    hasMap: info.mapHref,
     address: {
       "@type": "PostalAddress",
       streetAddress:

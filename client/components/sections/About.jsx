@@ -1,10 +1,12 @@
 /* About.jsx — text introduction and the screenshot's two photographic vehicle cards. */
+"use client";
 import PhotoTile from "@/components/ui/PhotoTile";
 import PillLink from "@/components/ui/PillLink";
 import SectionTag from "@/components/ui/SectionTag";
-import { business } from "@/lib/data/business";
+import { useBusiness } from "@/components/store/BusinessProvider";
 
 export default function About() {
+  const business = useBusiness();
   return (
     <section
       className="about-section section-inset [display:grid] [grid-template-columns:repeat(3,minmax(0,1fr))] [gap:24px] [height:410px] [margin-top:32px] max-[720px]:[grid-template-columns:repeat(2,minmax(0,1fr))] max-[720px]:[gap:10px] max-[720px]:[height:auto] max-[720px]:[margin-top:22px] [margin-left:16px] [margin-right:16px] max-[720px]:[margin-left:0] max-[720px]:[margin-right:0]"

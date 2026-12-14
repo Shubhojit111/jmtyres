@@ -4,15 +4,17 @@ import QuoteEnquiry from "@/components/sections/QuoteEnquiry";
 import InfoSteps from "@/components/ui/InfoSteps";
 import LocationPanel from "@/components/sections/LocationPanel";
 import SectionTag from "@/components/ui/SectionTag";
-import { business } from "@/lib/data/business";
+import { business as defaultBusiness } from "@/lib/data/business";
 import { formatEnquiry, whatsappLink } from "@/lib/data/enquiry";
+import { getBusiness } from "@/lib/backend";
 
 export const metadata = {
   title: "Call, WhatsApp & Directions | J.M. Tyre Services Mulund West",
-  description: `Contact J.M. Tyre Services on ${business.phoneDisplay} or find the shop on Goshala Road, opposite Aishwarya Tower, Mulund West. Check current hours on Google Maps.`,
+  description: `Contact J.M. Tyre Services on ${defaultBusiness.phoneDisplay} or find the shop on Goshala Road, opposite Aishwarya Tower, Mulund West. Check current hours on Google Maps.`,
 };
 
-export default function ContactPage() {
+export default async function ContactPage() {
+  const business = (await getBusiness()) || defaultBusiness;
   const cards = [
     {
       Icon: Phone,
@@ -26,7 +28,7 @@ export default function ContactPage() {
       Icon: MessageCircle,
       title: "WhatsApp the details",
       copy: "This link prepares a draft; tap Send in WhatsApp. The enquiry form below also saves your details in our system before an optional WhatsApp redirect.",
-      href: whatsappLink(formatEnquiry()),
+      href: whatsappLink(formatEnquiry(), business.whatsappNumber),
       label: "Prepare a WhatsApp message",
       external: true,
     },
@@ -48,7 +50,7 @@ export default function ContactPage() {
     },
   ];
 
-  const messageHref = whatsappLink(formatEnquiry());
+  const messageHref = whatsappLink(formatEnquiry(), business.whatsappNumber);
 
   return (
     <div className="content-page">

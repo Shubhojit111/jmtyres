@@ -10,8 +10,8 @@ import ServiceBrands from "@/components/sections/ServiceBrands";
 import ServicesExplorer from "@/components/sections/ServicesExplorer";
 import PageEnd from "@/components/ui/PageEnd";
 import { servicePages } from "@/lib/data/servicePages";
-import { getBrands } from "@/lib/backend";
-import { business } from "@/lib/data/business";
+import { getBrands, getBusiness } from "@/lib/backend";
+import { business as defaultBusiness } from "@/lib/data/business";
 import { formatEnquiry, whatsappLink } from "@/lib/data/enquiry";
 
 export const dynamic = "force-dynamic";
@@ -69,8 +69,12 @@ const serviceFaqs = [
 ];
 
 export default async function ServicesIndex() {
+  const business = (await getBusiness()) || defaultBusiness;
   const listedBrands = await getBrands();
-  const messageHref = whatsappLink(formatEnquiry({ topic: "new-tyres" }));
+  const messageHref = whatsappLink(
+    formatEnquiry({ topic: "new-tyres" }),
+    business.whatsappNumber,
+  );
 
   return (
     <div className="content-page services-page">

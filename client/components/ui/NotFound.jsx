@@ -1,8 +1,9 @@
 /* NotFound.jsx — shared 404 block; rendered inside each route group's not-found.js. */
+"use client";
 import { ArrowUpRight } from "lucide-react";
 import PillLink from "./PillLink";
 import Brand from "./Brand";
-import { business } from "@/lib/data/business";
+import { useBusiness } from "@/components/store/BusinessProvider";
 
 function SecondaryLink({ href, children }) {
   return (
@@ -45,6 +46,7 @@ function Card() {
 
 /** `standalone` is used by the root not-found, which sits outside Navbar/Footer layouts. */
 export default function NotFound({ standalone = false }) {
+  const business = useBusiness();
   if (!standalone)
     return (
       <section className="mx-auto w-full max-w-[1600px] px-4 pb-16 pt-10 sm:px-6 sm:pb-24 sm:pt-14 lg:px-10">

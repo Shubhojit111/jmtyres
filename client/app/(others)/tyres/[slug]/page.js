@@ -12,8 +12,8 @@ import {
   Truck,
   Wrench,
 } from "lucide-react";
-import { apiGet, getProduct } from "@/lib/backend";
-import { business } from "@/lib/data/business";
+import { apiGet, getBusiness, getProduct } from "@/lib/backend";
+import { business as defaultBusiness } from "@/lib/data/business";
 import { formatEnquiry, whatsappLink } from "@/lib/data/enquiry";
 import { formatINR } from "@/lib/data/money";
 import ProductCard from "@/components/catalogue/ProductCard";
@@ -33,6 +33,7 @@ export async function generateMetadata({ params }) {
   }
 }
 export default async function ProductPage({ params }) {
+  const business = (await getBusiness()) || defaultBusiness;
   let product;
   try {
     product = await getProduct(params.slug);
@@ -121,7 +122,7 @@ export default async function ProductPage({ params }) {
           <div className="mt-6 rounded-2xl bg-[#f3f7f1] p-4">
             <p className="text-[12.5px] leading-relaxed text-[#4b6452]">{product.description}</p>
             <div className="mt-3 flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-bold text-[#345a41]">
-              <span className="inline-flex items-center gap-1.5"><BadgeCheck size={14} /> Pay by UPI, card, net banking or COD</span>
+              <span className="inline-flex items-center gap-1.5"><BadgeCheck size={14} /> Pay by UPI or cash on delivery</span>
               <span className="inline-flex items-center gap-1.5"><MapPin size={14} /> Goshala Road, Mulund West</span>
             </div>
           </div>
@@ -201,7 +202,7 @@ export default async function ProductPage({ params }) {
             <Phone aria-hidden="true" size={16} />
             Call {business.phoneDisplay}
           </a>
-          <a className="inline-flex min-h-[45px] items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 text-[12.5px] font-extrabold text-[#0b3d1e] transition hover:brightness-95" href={whatsappLink(formatEnquiry())} rel="noopener noreferrer" target="_blank">
+          <a className="inline-flex min-h-[45px] items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 text-[12.5px] font-extrabold text-[#0b3d1e] transition hover:brightness-95" href={whatsappLink(formatEnquiry(), business.whatsappNumber)} rel="noopener noreferrer" target="_blank">
             <MessageCircle aria-hidden="true" size={16} />
             WhatsApp
           </a>

@@ -3,9 +3,10 @@
 import { ArrowUpRight, CircleCheck, MessageCircle, Phone } from "lucide-react";
 import { useState } from "react";
 import SectionTag from "@/components/ui/SectionTag";
-import { business } from "@/lib/data/business";
+import { useBusiness } from "@/components/store/BusinessProvider";
 import { enquiryTopics, whatsappLink } from "@/lib/data/enquiry";
 export default function QuoteEnquiry() {
+  const business = useBusiness();
   const [topic, setTopic] = useState("new-tyres"),
     [vehicle, setVehicle] = useState(""),
     [tyreSize, setTyreSize] = useState(""),
@@ -268,7 +269,7 @@ export default function QuoteEnquiry() {
             </p>
             <a
               className="enquiry-send mt-3 [display:flex] [align-items:center] [justify-content:center] [gap:10px] [width:100%] [min-height:48px] [border-radius:11px] [background:#153b29] [color:#fff] [font-size:13px] [font-weight:800] [transition:background_.25s_ease,_transform_.2s_ease] [&:hover]:[background:#286947] [&:hover]:[transform:translateY(-1px)] [&>svg:last-child]:[margin-left:auto] [&>svg:last-child]:[margin-right:15px] [&>svg:first-child]:[margin-left:auto] max-[375px]:[font-size:11px]"
-              href={whatsappLink(waMessage)}
+              href={whatsappLink(waMessage, business.whatsappNumber)}
               rel="noopener noreferrer"
               target="_blank"
             >

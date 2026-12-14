@@ -13,9 +13,10 @@ import {
   PencilRuler,
   ShieldCheck,
   ShoppingBag,
+  Store,
   Users,
 } from "lucide-react";
-import Brand from "@/components/ui/Brand";
+import Assets from "@/assets/Assets";
 import AdminDashboard from "./Dashboard";
 import AdminProducts from "./Products";
 import AdminOrders from "./Orders";
@@ -23,6 +24,8 @@ import AdminRequests from "./Requests";
 import AdminEnquiries from "./Enquiries";
 import AdminCustomers from "./Customers";
 import AdminContent from "./Content";
+import AdminBusiness from "./Business";
+import AdminBell from "./AdminBell";
 import AdminNotifications from "./Notifications";
 
 const groups = [
@@ -41,6 +44,7 @@ const groups = [
     [
       ["enquiries", "Customer enquiries", Mail],
       ["content", "Website content", PencilRuler],
+      ["business", "Business details", Store],
     ],
   ],
   [
@@ -118,16 +122,43 @@ export default function AdminConsole({ section = "overview" }) {
           >
             {collapsed ? (
               <a
-                className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-[13px] font-extrabold text-[#143b27]"
+                aria-label="J.M. Tyre Services admin home"
+                className="grid h-10 w-10 place-items-center overflow-hidden rounded-xl bg-white"
                 href="/admin"
                 title="J.M. Tyre Services"
               >
-                JM
+                <img
+                  alt="J.M. Tyre Services"
+                  className="h-8 w-8 object-contain mix-blend-multiply"
+                  height="32"
+                  src={Assets.ShopMark}
+                  width="32"
+                />
               </a>
             ) : (
-              <div className="min-w-0 flex-1 rounded-[14px] ">
-                <strong className="text-[20px] font-extrabold">Admin panel</strong>
-              </div>
+              <a
+                aria-label="J.M. Tyre Services admin home"
+                className="flex min-w-0 flex-1 items-center gap-2.5"
+                href="/admin"
+              >
+                <span className="grid h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-xl bg-white">
+                  <img
+                    alt=""
+                    className="h-8 w-8 object-contain mix-blend-multiply"
+                    height="32"
+                    src={Assets.ShopMark}
+                    width="32"
+                  />
+                </span>
+                <span className="min-w-0">
+                  <strong className="block truncate text-[15px] font-extrabold leading-tight text-white">
+                    JM TYRES.
+                  </strong>
+                  <small className="block truncate text-[9px] font-bold uppercase tracking-[.18em] text-[#8fae95]">
+                    Admin
+                  </small>
+                </span>
+              </a>
             )}
             <button
               aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
@@ -242,6 +273,7 @@ export default function AdminConsole({ section = "overview" }) {
               </p>
             </div>
             <div className="flex items-center gap-2.5">
+              <AdminBell />
               <a
                 className="hidden rounded-full border border-[#d6e4d5] px-3 py-1 text-[11px] font-bold text-[#255437] hover:bg-[#f2f7f0] sm:inline-flex"
                 href="/"
@@ -272,6 +304,8 @@ export default function AdminConsole({ section = "overview" }) {
                 <AdminCustomers />
               ) : section === "content" ? (
                 <AdminContent />
+              ) : section === "business" ? (
+                <AdminBusiness />
               ) : section === "notifications" ? (
                 <AdminNotifications audit={false} />
               ) : (

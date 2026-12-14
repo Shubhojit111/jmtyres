@@ -1,11 +1,13 @@
 /* Footer.jsx — contact-first footer; no fake newsletter endpoint or invented social profiles. */
+"use client";
 import { ArrowUpRight, MapPin, MessageCircle, Phone } from "lucide-react";
 import Brand from "@/components/ui/Brand";
-import { business } from "@/lib/data/business";
+import { useBusiness } from "@/components/store/BusinessProvider";
 import { formatEnquiry, whatsappLink } from "@/lib/data/enquiry";
 import { footerColumns } from "@/lib/data/footer";
 
 export default function Footer() {
+  const business = useBusiness();
   return (
     <footer
       className="w-full mt-14 bg-[#f1f2f0] border-t border-[#dfe3df]"
@@ -50,7 +52,7 @@ export default function Footer() {
               {business.phoneDisplay}
             </a>
             <a
-              href={whatsappLink(formatEnquiry())}
+              href={whatsappLink(formatEnquiry(), business.whatsappNumber)}
               rel="noopener noreferrer"
               target="_blank"
             >
@@ -73,7 +75,7 @@ export default function Footer() {
             </a>
             <a
               className="footer-whatsapp [display:inline-flex] [align-items:center] [gap:3px] [margin-top:10px] [font-size:11px] [line-height:1.25] [font-weight:750] [color:#295b3a] [text-decoration:underline] [text-underline-offset:3px]"
-              href={whatsappLink(formatEnquiry())}
+              href={whatsappLink(formatEnquiry(), business.whatsappNumber)}
               rel="noopener noreferrer"
               target="_blank"
             >
