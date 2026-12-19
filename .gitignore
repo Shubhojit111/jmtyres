@@ -1,31 +1,25 @@
 # Dependencies
 node_modules/
 
-# Next.js and other generated build output
+# Next.js build output
 .next/
 .next-*/
-client/.next/
-client/.next-*/
-server/dist/
+
+# Test coverage reports
 coverage/
 
-# Local environment files and credentials
+# Local environment files and secrets (templates kept via the negation below)
 .env
 .env.*
 !.env.example
-client/.env
-client/.env.*
-!client/.env.example
-server/.env
-server/.env.*
-!server/.env.example
 
-# Local databases, test artifacts, and generated uploads
+# Local MongoDB data and generated uploads
 .local/
-client/.local/
-server/.local/
 server/public/uploads/products/*
 !server/public/uploads/products/.gitkeep
+
+# Vercel local project settings
+.vercel/
 
 # Logs and OS/editor files
 *.log
@@ -35,3 +29,17 @@ pnpm-debug.log*
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Local scratch artifacts, debug captures, and generated documents
+tmp/
+.uv-cache/
+.screenshots/
+output/
+*_cookies.txt
+cookies.txt
+login_cookies.txt
+screenshot_*.png
+contact_sheet_*.jpg
+sample_*.jpeg
+scratch_*
+*.pdf

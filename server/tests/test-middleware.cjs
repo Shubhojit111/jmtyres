@@ -13,6 +13,10 @@ const check=(condition,label)=>{assert(condition,label);console.log(`PASS ${++pa
   check(r.status===400 && (await r.json()).error==='Malformed JSON request.','Malformed JSON has stable JSON error');
   r=await fetch(base+'/api/auth/register',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:''});
   check(r.status===400 && (await r.json()).error==='Malformed JSON request.','Empty JSON body rejected');
+  r=await fetch(base+'/api/auth/register',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:'null'});
+  check(r.status===400 && (await r.json()).error==='Malformed JSON request.','Top-level null JSON body rejected');
+  r=await fetch(base+'/api/auth/register',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:'[]'});
+  check(r.status===400 && (await r.json()).error==='Malformed JSON request.','Top-level array JSON body rejected');
   r=await fetch(base+'/api/auth/register',{method:'POST',headers:{...headers,'Content-Type':'application/json'},body:JSON.stringify({junk:'a'.repeat(33000)})});
   check(r.status===413 && (await r.json()).code==='REQUEST_ERROR','Oversize JSON rejected at 32 KiB');
   r=await fetch(base+'/api/enquiries',{method:'POST',headers:{...headers,Origin:'https://forged.example','X-Forwarded-Host':'forged.example','Content-Type':'application/json'},body:'{}'});

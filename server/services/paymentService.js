@@ -13,6 +13,13 @@ export { paymentConfig };
 
 
 const safeEqualHex = (given, expected) => /^[a-f\d]+$/i.test(given || '') && Buffer.byteLength(given,'utf8') === expected.length && timingSafeEqual(Buffer.from(given,'utf8'),Buffer.from(expected,'utf8'));
+function existingPendingPayment(payment) {
+  // A live payment reservation without a gateway order id means another request
+  // is still talking to Razorpay; make the caller retry instead of returning an
+  // unusable payment or creating a second gateway order.
+  if (payment.mode === 'live' && !payment.gatewayOrderId) throw new ApiError(409,'A payment is already being prepared. Please try again in a moment.');
+  return publicPayment(payment);
+}
 export async function startPayment(idOrCode, actor) {
   if (!['customer','admin'].includes(actor.role)) throw new ApiError(403,'A customer or admin account is required.');
   const db = await getDb();
@@ -29,17 +36,34 @@ export async function startPayment(idOrCode, actor) {
   const actualMode = request.productSnapshot.isDemo ? 'demo' : paymentMode();
   if (actualMode === 'live' && !liveReady()) throw new ApiError(503,'Live payments are not configured. Set RAZORPAY_KEY_ID and RAZORPAY_KEY_SECRET in the backend environment.');
   const previous = await payments(db).findOne({requestId:request._id,status:'pending'});
-  if (previous) return publicPayment(previous);
-  let orderId = '';
-  if (actualMode === 'live') {
-    // Razorpay rejects orders below 100 paise (₹1.00).
-    if (request.paymentDuePaise < 100) throw new ApiError(400,'The payment amount is below the ₹1.00 minimum Razorpay accepts.');
-    const order = await razorpay('orders',{method:'POST',body:JSON.stringify({ amount:request.paymentDuePaise,currency:'INR',receipt:request.requestId,notes:{requestId:request.requestId} })});
-    orderId = order.id;
-  }
-  const payment = {requestId:request._id,customerId:actor._id,amountPaise:request.paymentDuePaise,currency:'INR',paymentType:request.paymentType,mode:actualMode,status:'pending',gatewayOrderId:orderId || undefined,createdAt:new Date()};
+  if (previous) return existingPendingPayment(previous);
+  // Razorpay rejects orders below 100 paise (₹1.00).
+  if (actualMode === 'live' && request.paymentDuePaise < 100) throw new ApiError(400,'The payment amount is below the ₹1.00 minimum Razorpay accepts.');
+  // Reserve the single pending payment slot BEFORE calling the gateway. The
+  // unique partial index on {requestId,status:'pending'} makes this atomic; a
+  // concurrent caller gets 11000 and returns the winner instead of creating a
+  // second orphan Razorpay order.
+  const payment = {requestId:request._id,customerId:actor._id,amountPaise:request.paymentDuePaise,currency:'INR',paymentType:request.paymentType,mode:actualMode,status:'pending',createdAt:new Date()};
   try { payment._id = (await payments(db).insertOne(payment)).insertedId; }
-  catch (error) { if (error.code === 11000) { const latest = await payments(db).findOne({requestId:request._id,status:'pending'}); if (latest) return publicPayment(latest); } throw error; }
+  catch (error) {
+    if (error.code === 11000) {
+      const latest = await payments(db).findOne({requestId:request._id,status:'pending'});
+      if (latest) return existingPendingPayment(latest);
+    }
+    throw error;
+  }
+  if (actualMode === 'live') {
+    try {
+      const order = await razorpay('orders',{method:'POST',body:JSON.stringify({ amount:request.paymentDuePaise,currency:'INR',receipt:request.requestId,notes:{requestId:request.requestId} })});
+      payment.gatewayOrderId = order.id;
+      const updated = await payments(db).updateOne({_id:payment._id,status:'pending'},{$set:{gatewayOrderId:order.id}});
+      if (!updated.modifiedCount) throw new ApiError(409,'Payment reservation changed before gateway order was recorded.');
+    } catch (error) {
+      // Release the reservation so the customer can retry cleanly.
+      await payments(db).updateOne({_id:payment._id,status:'pending'},{$set:{status:'failed',failedAt:new Date(),failureReason:'Gateway order creation failed'}}).catch(()=>{});
+      throw error;
+    }
+  }
   await purchaseRequests(db).updateOne({_id:request._id,status:'awaiting_payment'},{$set:{paymentStatus:'pending',updatedAt:new Date()}});
   return publicPayment(payment);
 }

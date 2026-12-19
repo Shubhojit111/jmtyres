@@ -27,16 +27,27 @@ export default function TyreFinder() {
   const [brands, setBrands] = useState([]),
     [vehicles, setVehicles] = useState([]),
     [error, setError] = useState("");
+  const [optionsError, setOptionsError] = useState("");
+  const [optionsAttempt, setOptionsAttempt] = useState(0);
   const modelRef = useRef(null);
 
   useEffect(() => {
+    let alive = true;
     const params = new URLSearchParams(window.location.search);
     const chosen = params.get("brand");
+    setOptionsError("");
     Promise.all([
-      fetch("/api/brands").then((r) => r.json()),
-      fetch("/api/tyre-finder/vehicle-options").then((r) => r.json()),
+      fetch("/api/brands").then((r) => {
+        if (!r.ok) throw Error("Brand options unavailable");
+        return r.json();
+      }),
+      fetch("/api/tyre-finder/vehicle-options").then((r) => {
+        if (!r.ok) throw Error("Vehicle options unavailable");
+        return r.json();
+      }),
     ])
       .then(([b, v]) => {
+        if (!alive) return;
         setBrands(b.items || []);
         setVehicles(v.items || []);
         const matchedBrand =
@@ -46,8 +57,13 @@ export default function TyreFinder() {
           )?.name;
         if (matchedBrand) setBrand(matchedBrand);
       })
-      .catch(() => {});
-  }, []);
+      .catch(() => {
+        if (alive) setOptionsError("Vehicle and brand options could not be loaded.");
+      });
+    return () => {
+      alive = false;
+    };
+  }, [optionsAttempt]);
 
   const matchingVehicles = useMemo(
     () => vehicles.filter((v) => v.vehicleType === vehicleTypes[type]),
@@ -162,6 +178,21 @@ export default function TyreFinder() {
           Search current database products. Vehicle matches appear only when
           compatibility has been entered by staff.
         </p>
+        {optionsError && (
+          <div
+            className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#e6d6ad] bg-[#fdf8ea] p-3 text-[11.5px] font-semibold text-[#7a5714]"
+            role="alert"
+          >
+            <span>{optionsError} Tyre-size search still works.</span>
+            <button
+              className="rounded-full border border-[#d9c48f] bg-white px-3 py-1 text-[11px] font-extrabold text-[#6d4d0f]"
+              onClick={() => setOptionsAttempt((attempt) => attempt + 1)}
+              type="button"
+            >
+              Retry
+            </button>
+          </div>
+        )}
         <form noValidate onSubmit={onSubmit}>
           <fieldset className="finder-vehicle-type [padding:0] [margin:0] [border:0] [&_legend]:[color:#1a2a1f] [&_legend]:[font-size:12px] [&_legend]:[font-weight:800] [&>div]:[display:grid] [&>div]:[grid-template-columns:1fr_1fr] [&>div]:[gap:4px] [&>div]:[margin-top:9px] [&>div]:[padding:4px] [&>div]:[border-radius:99px] [&>div]:[background:#f1f4f0] [&_button]:[min-height:39px] [&_button]:[padding:6px_10px] [&_button]:[border:0] [&_button]:[border-radius:99px] [&_button]:[background:transparent] [&_button]:[color:#526256] [&_button]:[font-size:12px] [&_button]:[font-weight:800] [&_button]:[transition:background_.2s_ease,_color_.2s_ease,_box-shadow_.2s_ease] [&_button.selected]:[background:#1e4630] [&_button.selected]:[color:#fff] [&_button.selected]:[box-shadow:0_3px_10px_rgba(20,50,30,.12)]">
             <legend>Vehicle type</legend>

@@ -19,7 +19,15 @@ import adminRoutes from './routes/adminRoutes.js';
 const app=express();
 app.disable('x-powered-by');
 app.disable('etag');
-app.set('trust proxy',env.trustProxy.length?env.trustProxy:false);
+app.set('trust proxy',env.trustProxy);
+// Baseline security headers for every API/static response.
+app.use((_req,res,next)=>{
+  res.set('X-Content-Type-Options','nosniff');
+  res.set('Referrer-Policy','strict-origin-when-cross-origin');
+  res.set('X-Frame-Options','DENY');
+  if (env.production) res.set('Strict-Transport-Security','max-age=31536000; includeSubDomains');
+  next();
+});
 app.get('/',(_req,res)=>res.redirect('/api/health'));
 app.use('/uploads',express.static(localUploads,{dotfiles:'deny',fallthrough:false,maxAge:'1y',immutable:true}));
 

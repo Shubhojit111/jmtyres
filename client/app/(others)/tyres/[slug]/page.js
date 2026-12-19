@@ -19,24 +19,49 @@ import { formatINR } from "@/lib/data/money";
 import ProductCard from "@/components/catalogue/ProductCard";
 import ProductGallery from "@/components/catalogue/ProductGallery";
 import ProductBuyBox from "@/components/catalogue/ProductBuyBox";
+import { absoluteUrl } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }) {
+  const { slug } = await params;
   try {
-    const product = await getProduct(params.slug);
+    const product = await getProduct(slug);
+    const title = `${product.name} ${product.tyre.size} | J.M. Tyres`;
+    const description = `${product.brand} tyre ${product.tyre.size} at ${formatINR(product.pricePaise)}. Buy online with fitting at J.M. Tyre Services, Mulund West.`;
+    const canonical = `/tyres/${product.slug}`;
+    const image = product.images?.[0]?.url;
+    const images = image
+      ? [{ url: absoluteUrl(image), alt: product.images[0].alt || product.name }]
+      : undefined;
     return {
-      title: `${product.name} ${product.tyre.size} | J.M. Tyres`,
-      description: `${product.brand} tyre ${product.tyre.size} at ${formatINR(product.pricePaise)}. Buy online with fitting at J.M. Tyre Services, Mulund West.`,
+      title,
+      description,
+      alternates: { canonical },
+      openGraph: {
+        title,
+        description,
+        type: "website",
+        locale: "en_IN",
+        url: canonical,
+        ...(images ? { images } : {}),
+      },
+      twitter: {
+        card: "summary_large_image",
+        title,
+        description,
+        ...(image ? { images: [absoluteUrl(image)] } : {}),
+      },
     };
   } catch {
-    return { title: "Tyre not found | J.M. Tyres" };
+    return { title: "Tyre not found | J.M. Tyres", robots: { index: false, follow: false } };
   }
 }
 export default async function ProductPage({ params }) {
+  const { slug } = await params;
   const business = (await getBusiness()) || defaultBusiness;
   let product;
   try {
-    product = await getProduct(params.slug);
+    product = await getProduct(slug);
   } catch (error) {
     if (error.status === 404) notFound();
     throw error;

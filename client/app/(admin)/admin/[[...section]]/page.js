@@ -19,8 +19,9 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 export default async function AdminPage({ params }) {
-  const section = params.section?.[0] || "overview";
-  if (params.section?.length > 1 || !allowed.includes(section)) notFound();
+  const { section: segments } = await params;
+  const section = segments?.[0] || "overview";
+  if (segments?.length > 1 || !allowed.includes(section)) notFound();
   const actor = await getSessionUser();
   if (actor?.role !== "admin")
     redirect(

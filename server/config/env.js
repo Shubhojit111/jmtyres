@@ -6,6 +6,19 @@ import { randomBytes } from 'node:crypto';
 const production = process.env.NODE_ENV === 'production';
 if (!globalThis.__jmDevSecret) globalThis.__jmDevSecret = randomBytes(48).toString('hex');
 
+// Express accepts a hop count (number), boolean, or IP/CIDR list for
+// "trust proxy". Parse the env string once so TRUST_PROXY=1 means one hop
+// rather than an array containing the string "1".
+function parseTrustProxy(raw) {
+  const value = String(raw || '').trim();
+  if (!value) return false;
+  if (/^\d+$/.test(value)) return Number(value);
+  if (value === 'true') return true;
+  if (value === 'false') return false;
+  const list = value.split(',').map(item => item.trim()).filter(Boolean);
+  return list.length ? list : false;
+}
+
 export const env = Object.freeze({
   production,
   port: Number(process.env.PORT || 4000),
@@ -18,10 +31,16 @@ export const env = Object.freeze({
   siteUrl: process.env.SITE_URL || '',
   sandboxId: process.env.E2B_SANDBOX_ID || '',
   sitePreviewPort: process.env.SITE_PREVIEW_PORT || '3000',
-  trustProxy: (process.env.TRUST_PROXY || '').split(',').map(x => x.trim()).filter(Boolean),
+  trustProxy: parseTrustProxy(process.env.TRUST_PROXY),
   callPhone: process.env.CALL_PHONE || '918336819093',
   whatsAppPhone: process.env.WHATSAPP_NUMBER || '918336819093',
   ownerEmail: process.env.OWNER_EMAIL?.trim() || '',
+  allowDemoPayments: process.env.ALLOW_DEMO_PAYMENTS === 'true',
+  allowWebhookDisabled: process.env.ALLOW_WEBHOOK_DISABLED === 'true',
+  requireReplicaSet: process.env.REQUIRE_REPLICA_SET === 'true',
+  allowDevOtpCode: !production && (process.env.NODE_ENV === 'development' || process.env.ALLOW_DEV_OTP_CODE === 'true'),
+  orderPaymentWindowMinutes: Math.max(5, Number(process.env.ORDER_PAYMENT_WINDOW_MINUTES || 30) || 30),
+  maxActiveUnpaidOrders: Math.max(1, Number(process.env.MAX_ACTIVE_UNPAID_ORDERS || 5) || 5),
   smtp: Object.freeze({
     host:process.env.SMTP_HOST || '', port:Number(process.env.SMTP_PORT || 587),
     secure:process.env.SMTP_SECURE === 'true', user:process.env.SMTP_USER || '',
@@ -39,10 +58,35 @@ export const env = Object.freeze({
   }),
 });
 
+function validOrigin(value) {
+  try {
+    const parsed = new URL(value);
+    return (parsed.protocol === 'http:' || parsed.protocol === 'https:') && parsed.origin === value.replace(/\/$/, '');
+  } catch {
+    return false;
+  }
+}
+
 export function validateEnvironment() {
   if (!Number.isSafeInteger(env.port) || env.port < 1 || env.port > 65535) throw Error('Set PORT to a valid TCP port.');
   if (!env.mongoUri) throw Error('Set MONGODB_URI before starting in production.');
   if (production && Buffer.byteLength(env.authSecret) < 32) throw Error('Set AUTH_SECRET to at least 32 random bytes before starting production.');
   // A production frontend origin is needed for browser POST requests proxied by Next.
   if (production && !env.frontendOrigin && !env.trustedOrigins.length) throw Error('Set FRONTEND_ORIGIN to the public frontend origin in production.');
+  if (production) {
+    for (const origin of [env.frontendOrigin, ...env.trustedOrigins].filter(Boolean)) {
+      if (!validOrigin(origin)) throw Error('FRONTEND_ORIGIN and TRUSTED_ORIGINS must be valid http(s) origins without paths.');
+    }
+    // Never let an omitted PAYMENT_MODE silently enable demo payments in production.
+    if (env.payment.mode !== 'live' && !env.allowDemoPayments) {
+      throw Error('Set PAYMENT_MODE=live in production (or explicitly opt in to simulated payments with ALLOW_DEMO_PAYMENTS=true).');
+    }
+    if (env.payment.mode === 'live') {
+      if (!env.payment.keyId.startsWith('rzp_live_')) throw Error('RAZORPAY_KEY_ID must be a live Razorpay key (rzp_live_...) in production.');
+      if (!env.payment.keySecret) throw Error('Set RAZORPAY_KEY_SECRET before starting live payments in production.');
+      if (!env.payment.webhookSecret && !env.allowWebhookDisabled) {
+        throw Error('Set RAZORPAY_WEBHOOK_SECRET in production (or explicitly opt out with ALLOW_WEBHOOK_DISABLED=true).');
+      }
+    }
+  }
 }

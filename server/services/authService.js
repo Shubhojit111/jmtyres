@@ -1,5 +1,5 @@
 import bcrypt from 'bcryptjs';
-import { randomBytes, randomInt } from 'node:crypto';
+import { randomBytes, randomInt, timingSafeEqual } from 'node:crypto';
 import { createRemoteJWKSet, jwtVerify } from 'jose';
 import { getDb, objectId, withTransaction } from '../config/db.js';
 import { env } from '../config/env.js';
@@ -44,7 +44,7 @@ export function publicUser(user) {
 export async function register(input) {
   const data = parse(registrationSchema,input);
   const db = await getDb();
-  const user = {...data,passwordHash:await bcrypt.hash(data.password,12),role:'customer',accountStatus:'active',createdAt:new Date(),updatedAt:new Date()};
+  const user = {...data,passwordHash:await bcrypt.hash(data.password,12),role:'customer',accountStatus:'active',emailVerified:false,createdAt:new Date(),updatedAt:new Date()};
   delete user.password;
   try {const result=await users(db).insertOne(user);user._id=result.insertedId;}
   catch(error){if(error.code===11000)throw new ApiError(409,'An account already exists for this email address.');throw error;}
@@ -82,10 +82,14 @@ export async function authenticateGoogle(input) {
     user=await users(db).findOne({email:parsed.data});
     if (user) {
       if (user.googleSub && user.googleSub !== claims.sub) throw new ApiError(409,'This email is linked to a different Google account.','GOOGLE_ACCOUNT_CONFLICT');
-      await users(db).updateOne({_id:user._id},{$set:{googleSub:claims.sub,updatedAt:new Date()}});
+      // Never silently attach a Google identity to an existing password account:
+      // an attacker could pre-register the victim's email and keep password access.
+      // Only auto-link accounts whose email ownership was already verified.
+      if (user.emailVerified !== true) throw new ApiError(409,'An account already exists for this email. Sign in with your existing method first.','GOOGLE_ACCOUNT_EXISTS');
+      await users(db).updateOne({_id:user._id,emailVerified:true},{$set:{googleSub:claims.sub,updatedAt:new Date()}});
       user={...user,googleSub:claims.sub};
     } else {
-      user={name:(typeof claims.name==='string' && claims.name.trim() ? claims.name.trim().slice(0,90) : parsed.data.split('@')[0]),email:parsed.data,phone:'',googleSub:claims.sub,role:'customer',accountStatus:'active',createdAt:new Date(),updatedAt:new Date()};
+      user={name:(typeof claims.name==='string' && claims.name.trim() ? claims.name.trim().slice(0,90) : parsed.data.split('@')[0]),email:parsed.data,phone:'',googleSub:claims.sub,emailVerified:true,role:'customer',accountStatus:'active',createdAt:new Date(),updatedAt:new Date()};
       try {const result=await users(db).insertOne(user);user._id=result.insertedId;}
       catch(error){if(error.code===11000)throw new ApiError(409,'An account already exists for this Google email. Try signing in again.','GOOGLE_ACCOUNT_CONFLICT');throw error;}
     }
@@ -108,8 +112,9 @@ export async function requestOtp(input) {
     key:`otp:${phone}:${Date.now()}`,channel:'sms',recipient:phone,
     subject:'Your J.M. Tyres login code',
     message:`Your one-time login code is ${code}. It expires in 5 minutes. Never share it.`,
+    sensitiveMessage:true,
   });
-  return {sent:true,phone,devCode:env.production ? undefined : code};
+  return {sent:true,phone,devCode:env.allowDevOtpCode ? code : undefined};
 }
 export async function authenticateOtp(input) {
   const data = parse(otpVerifySchema,input);
@@ -118,7 +123,10 @@ export async function authenticateOtp(input) {
   const otp = await otpCodes(db).findOne({phone});
   if (!otp || otp.expiresAt <= new Date()) throw new ApiError(400,'This code has expired. Request a new one.','OTP_EXPIRED');
   if (otp.attempts >= 5) throw new ApiError(429,'Too many incorrect attempts. Request a new code.','OTP_LOCKED');
-  if (tokenHash(data.code) !== otp.codeHash) {
+  const givenHash=tokenHash(data.code);
+  const storedHash=typeof otp.codeHash === 'string' ? otp.codeHash : '';
+  const hashMatches=Buffer.byteLength(givenHash,'utf8')===Buffer.byteLength(storedHash,'utf8') && timingSafeEqual(Buffer.from(givenHash,'utf8'),Buffer.from(storedHash,'utf8'));
+  if (!hashMatches) {
     await otpCodes(db).updateOne({_id:otp._id},{$inc:{attempts:1}});
     throw new ApiError(401,'That code is incorrect.','OTP_INVALID');
   }
@@ -158,6 +166,8 @@ export async function issueReset(emailAddress) {
   const user = await users(db).findOne({email:value,accountStatus:'active'});
   if (!user) return null;
   const token = newResetToken();
+  // Only the newest reset link may stay valid.
+  await passwordResets(db).deleteMany({userId:user._id});
   await passwordResets(db).insertOne({tokenHash:tokenHash(token),userId:user._id,expiresAt:new Date(Date.now()+30*60000),createdAt:new Date()});
   return {user,token};
 }

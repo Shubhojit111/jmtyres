@@ -4,7 +4,11 @@ import { ApiError } from "../utils/validation.js";
 export const paymentMode = () => env.payment.mode;
 // Standard Web Checkout only needs the Razorpay key pair. Webhook delivery and
 // SMTP notifications are configured separately and must not block checkout.
-export const liveReady = () => Boolean(env.payment.keyId && env.payment.keySecret);
+// In production only a live key pair counts as ready — a test key paired with
+// PAYMENT_MODE=live must fail closed instead of pretending to be live.
+export const liveReady = () => Boolean(
+  env.payment.keyId && env.payment.keySecret && (!env.production || env.payment.keyId.startsWith("rzp_live_")),
+);
 export const webhookReady = () => Boolean(env.payment.webhookSecret);
 export const paymentConfig = () => ({
   mode: paymentMode(),

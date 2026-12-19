@@ -47,6 +47,7 @@ export async function forgotPassword(req,res) {
     key:`reset:${reset.token.slice(0,20)}`,recipient:reset.user.email,subject:'Reset your password',
     message:'A password reset was requested. This link works once and expires after 30 minutes. Ignore it if you did not request it.',
     link:`${site()}/${reset.user.role==='admin'?'admin/login':'account'}?reset=${reset.token}`,
+    sensitiveLink:true,
   });
   send(res,{message:'If that account exists, password reset instructions have been sent or logged in the demo outbox.'});
 }

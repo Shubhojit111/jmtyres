@@ -1,3 +1,6 @@
+/* One-time production catalogue loader: upserts tools/zetta-products.json
+ * (81 Zetta Alloys products with isDemo:false) into MongoDB. Not part of
+ * routine seeding — run deliberately only when loading the live catalogue. */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';

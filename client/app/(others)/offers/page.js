@@ -15,6 +15,7 @@ export const metadata = {
   title: "Tyre Offers & Current Prices | J.M. Tyre Services Mulund West",
   description:
     "See how to ask J.M. Tyre Services about current tyre pricing in Mulund West. No discounts are advertised without owner-approved terms and dates.",
+  alternates: { canonical: "/offers" },
 };
 
 export default async function OffersPage() {

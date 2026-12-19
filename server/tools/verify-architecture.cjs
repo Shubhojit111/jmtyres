@@ -20,7 +20,9 @@ const dirs=['config','controllers','middleware','models','routes','services','ut
 const files=[path.join(root,'app.js'),path.join(root,'server.js')];
 for(const dir of dirs)for(const name of fs.readdirSync(path.join(root,dir)))if(name.endsWith('.js'))files.push(path.join(root,dir,name));
 const modelFiles=files.filter(name=>name.endsWith('Model.js'));
-assert.equal(modelFiles.length,13,'A model/repository per existing Mongo collection');
+// 15 collections: the original 13 plus site_settings (BusinessModel) and
+// site_content (SiteContentModel), which have no dedicated indexes.
+assert.equal(modelFiles.length,15,'A model/repository per existing Mongo collection');
 const contractReport=JSON.parse(fs.readFileSync(path.join(root,'../docs/route-contract-report.json'),'utf8'));
 const expectedRouteCount=contractReport.passed;
 const graph=new Map(files.map(file=>[file,[]]));

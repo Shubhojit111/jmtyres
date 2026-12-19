@@ -1,8 +1,0 @@
-{
-  "inspectedAt": "2026-12-12T19:59:29.948Z",
-  "base": "http://127.0.0.1:3000",
-  "viewportRoutes": [],
-  "checks": [],
-  "result": "failed",
-  "error": "AssertionError [ERR_ASSERTION]: Need 205/55 R16 seeded DEMO tyre"
-}

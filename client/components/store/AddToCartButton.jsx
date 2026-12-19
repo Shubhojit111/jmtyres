@@ -1,6 +1,6 @@
 "use client";
 import { Check, MessageCircle, Minus, Plus, ShoppingCart } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useStore } from "@/components/store/StoreProvider";
 
 // One control for every product tile and buy box: it starts as "Add to cart"
@@ -9,6 +9,10 @@ import { useStore } from "@/components/store/StoreProvider";
 export default function AddToCartButton({ product, variant = "card", className = "" }) {
   const { cart, addToCart, updateQty, removeFromCart, notifyOutOfStock } = useStore();
   const [added, setAdded] = useState(false);
+  const timerRef = useRef(null);
+  useEffect(() => () => {
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+  }, []);
   const buy = variant === "buy";
   const inStock = Number(product.stockQty) > 0;
   const cap = Math.max(1, Math.min(20, Number(product.stockQty) || 1));
@@ -70,7 +74,8 @@ export default function AddToCartButton({ product, variant = "card", className =
     const result = addToCart(product, 1);
     if (result?.blocked) return;
     setAdded(true);
-    window.setTimeout(() => setAdded(false), 1400);
+    if (timerRef.current) window.clearTimeout(timerRef.current);
+    timerRef.current = window.setTimeout(() => setAdded(false), 1400);
   };
 
   return (

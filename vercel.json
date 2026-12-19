@@ -20,9 +20,18 @@
       "installCommand": "npm install --omit=dev"
     }
   },
+  "functions": {
+    "**/*.js": {
+      "maxDuration": 30
+    }
+  },
   "rewrites": [
     {
       "source": "/api/(.*)",
+      "destination": { "service": "server" }
+    },
+    {
+      "source": "/uploads/(.*)",
       "destination": { "service": "server" }
     },
     {

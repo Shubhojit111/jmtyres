@@ -88,7 +88,7 @@ A **MongoDB replica set** is required for atomic stock reservations and payment 
 
    Open **http://localhost:3000**. `client/.env.example` provides `BACKEND_URL=http://127.0.0.1:4000` and public call/WhatsApp settings. The two apps have their **own package files, dependency locks, environment files and start commands**; run both apps and MongoDB. Use `npm run build && npm run start` from `client/` to run a production Next.js build. Keep `BACKEND_URL` reachable from the Next.js server when building and starting it.
 
-> If you use `http://127.0.0.1:3000` instead of `http://localhost:3000`, the example backend's `TRUSTED_ORIGINS` already includes it. For a hosted frontend preview or a custom domain, set `FRONTEND_ORIGIN` (and/or `TRUSTED_ORIGINS`, full origins separated by commas) on the backend to the **actual browser origin**. Production startup requires one of these configured. Do not rely on client-supplied `X-Forwarded-Host` headers. Rate limits now use the socket IP unless an actual trusted reverse proxy is explicitly listed in `TRUST_PROXY` (for example `loopback` for a local proxy, or your proxy's IP/CIDR); do not trust arbitrary forwarded headers. CORS is intentionally not opened because the frontend uses a same-origin proxy.
+> If you use `http://127.0.0.1:3000` instead of `http://localhost:3000`, the example backend's `TRUSTED_ORIGINS` already includes it. For a hosted frontend preview or a custom domain, set `FRONTEND_ORIGIN` (and/or `TRUSTED_ORIGINS`, full origins separated by commas) on the backend to the **actual browser origin**. Production startup requires one of these configured. Do not rely on client-supplied `X-Forwarded-Host` headers. Rate limits use the socket IP unless `TRUST_PROXY` is configured for a known reverse proxy. Set `TRUST_PROXY` to the number of proxy hops (for example `1` behind a single proxy such as Vercel) or to a comma-separated IP/CIDR list; never set it to `true` on a directly exposed server. With a hop count, Express uses the right-most forwarded address added by the trusted proxy and ignores spoofed left-most `X-Forwarded-For` entries. Login, registration, OTP and password-reset endpoints also enforce a per-account secondary limit so one client cannot lock out every user sharing an IP. CORS is intentionally not opened because the frontend uses a same-origin proxy.
 
 ## What works / integration boundaries
 
@@ -105,10 +105,10 @@ With MongoDB and both apps running, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in yo
 
 ```bash
 cd "JM TYRES FULLSTACK/server"
-npm run test:architecture                             # 12 models, 53 routes, imports/cycles
-npm run test:api                                      # Direct Express API on :4000
+npm run test:architecture                             # 15 models, 74 routes, imports/cycles
+npm run test:api                                      # Direct Express API (45 checks)
 npm run test:contracts                                # 53 existing endpoint method/path checks
-npm run test:middleware                               # 10 body/origin/auth/error checks
+npm run test:middleware                               # 11 body/origin/auth/error checks
 TEST_URL=http://127.0.0.1:3000 npm run test:api        # Same API through the Next.js proxy
 cd ../client
 npx playwright install chromium                        # Once per machine
@@ -127,3 +127,11 @@ The browser tests accept `CHROME_PATH` if Chromium is already installed. Set you
 - Give the backend a real, backed-up MongoDB Atlas/replica-set `MONGODB_URI`, a unique `AUTH_SECRET` of at least 32 random bytes, and distinct admin credentials. Protect `.env`, limit database network access, and do not ship local demo test data as actual stock.
 - For live payments, email, and images, configure and validate Razorpay, SMTP, and R2 separately. WhatsApp remains click-to-open only. If the other services are not configured, retain **DEMO** labels and do not claim real payments, email delivery, or production uploads.
 - Run health checks against the Express API `/api/health` and the frontend `/`. Test login, purchase approval, stock reservation, webhook verification and email links on your deployed domains before going live.
+- **Runtime:** both apps pin Node 24 (`.nvmrc` and `engines.node`); set the hosting runtime to Node 24 as well.
+- **Uploads:** `vercel.json` rewrites `/uploads/*` to the server service, but serverless filesystems are read-only. Configure all `R2_*` variables before relying on admin image uploads in production; the 81 seeded images in `client/public/uploads/products/` are served as static frontend files.
+- **Production environment:** set `NODE_ENV=production`, `PAYMENT_MODE=live` with `rzp_live_...` keys (or explicitly accept simulated payments with `ALLOW_DEMO_PAYMENTS=true`), `RAZORPAY_WEBHOOK_SECRET` (or `ALLOW_WEBHOOK_DISABLED=true`), `REQUIRE_REPLICA_SET=true` for a MongoDB replica set, `TRUST_PROXY` to the number of reverse-proxy hops (for example `1` behind one proxy; leave empty when directly exposed), and `ORDER_PAYMENT_WINDOW_MINUTES` / `MAX_ACTIVE_UNPAID_ORDERS` if the defaults (30 minutes / 5) need changing. Startup fails fast when required production values are missing.
+- **Observability and post-deploy smoke:**
+  - Point an external uptime probe at `GET /api/health` (minimal public response: `{ ok, status, database: { status }, payments, notifications, images }`). Detailed diagnostics (uptime, latency, memory, replica-set state) live behind admin auth at `GET /api/admin/health`.
+  - Watch server logs for 5xx responses, failed webhook verifications, order expiry sweeps and MongoDB connection warnings. Never log secrets or raw payment payloads.
+  - After each deploy run `node tools/smoke-check.cjs <apiBase> <frontendBase>` from `server/` (or `npm run smoke -- <apiBase> <frontendBase>`). It checks health, catalogue, admin protection, webhook fail-closed, frontend proxy, `robots.txt` and `sitemap.xml`.
+  - Run one low-value COD order and, when live payments are enabled, one real low-value payment after deploying.

@@ -6,7 +6,7 @@ const assert = require('assert');
 const root = path.resolve(__dirname, '..');
 const barrel = fs.readFileSync(path.join(root, 'assets/Assets.jsx'), 'utf8');
 const images = fs.readdirSync(path.join(root, 'assets/images')).sort();
-const imports = [...barrel.matchAll(/^import (\w+) from '\.\/images\/([^']+)';$/gm)].map(([, key, file]) => ({ key, file }));
+const imports = [...barrel.matchAll(/^import (\w+) from ['"]\.\/images\/([^'"]+)['"];?$/gm)].map(([, key, file]) => ({ key, file }));
 assert.equal(imports.length, images.length, `Image count mismatch: ${images.length} files, ${imports.length} imports`);
 assert.deepEqual(imports.map(x => x.file), images, 'Asset imports must be alphabetical and cover each file exactly once');
 assert.equal(new Set(imports.map(x => x.key)).size, images.length, 'Duplicate asset names');
@@ -32,6 +32,6 @@ for (const file of sourcePaths) {
   for (const [, name] of text.matchAll(/Assets\.(\w+)/g)) assert(names.has(name), `${relative} uses missing Assets.${name}`);
   if (relative.startsWith('lib/data/')) for (const [, name] of text.matchAll(/\bimage:\s*'([A-Za-z0-9]+)'/g)) assert(names.has(name), `${relative} data points to missing ${name}`);
 }
-for (const file of fs.readdirSync(path.join(root, 'public'))) assert(['fonts','demo','brand-logos'].includes(file), `public/${file} is not an approved frontend asset directory`);
+for (const file of fs.readdirSync(path.join(root, 'public'))) assert(['fonts','demo','brand-logos','uploads'].includes(file), `public/${file} is not an approved frontend asset directory`);
 assert(!fs.existsSync(path.join(root, 'app/api')) && !fs.existsSync(path.join(root, 'lib/server')), 'Backend source must not be shipped inside Next.js');
 console.log(`PASS: ${images.length} images -> ${imports.length} sorted URL-string imports; ${sourcePaths.length} source files checked; no direct image paths or handwritten SVG icons.`);

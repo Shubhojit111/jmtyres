@@ -27,6 +27,7 @@ import AdminContent from "./Content";
 import AdminBusiness from "./Business";
 import AdminBell from "./AdminBell";
 import AdminNotifications from "./Notifications";
+import { clearLocalUserData } from "@/lib/clearUserData";
 
 const groups = [
   ["Overview", [["overview", "Overview", LayoutDashboard]]],
@@ -83,6 +84,8 @@ export default function AdminConsole({ section = "overview" }) {
 
   async function logout() {
     await fetch("/api/auth/logout", { method: "POST" });
+    clearLocalUserData();
+    window.dispatchEvent(new Event("jm-auth-changed"));
     window.location.assign("/admin/login");
   }
 

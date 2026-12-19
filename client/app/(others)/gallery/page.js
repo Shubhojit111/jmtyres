@@ -61,6 +61,7 @@ export const metadata = {
   title: "Photo Gallery & J.M. Shop Sign | Tyres Mulund West",
   description:
     "View the photographed J.M. Tyre Services signboard in Mulund West plus clearly labelled illustrative tyre and vehicle images. Find the actual shop on Google Maps.",
+  alternates: { canonical: "/gallery" },
 };
 
 export default async function GalleryPage() {

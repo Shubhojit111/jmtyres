@@ -9,7 +9,7 @@ import { payments, paymentIndexes } from './PaymentModel.js';
 import { paymentWebhooks, paymentWebhookIndex } from './PaymentWebhookModel.js';
 import { enquiries, enquiryIndex } from './EnquiryModel.js';
 import { notificationLogs, notificationIndexes } from './NotificationModel.js';
-import { auditLogs, auditIndex } from './AuditLogModel.js';
+import { auditLogs, auditIndexes } from './AuditLogModel.js';
 import { rateLimits, rateLimitIndexes } from './RateLimitModel.js';
 
 // Exactly the pre-migration indexes: unique, partial and TTL options retained.
@@ -27,7 +27,7 @@ export async function ensureIndexes(db) {
     paymentWebhooks(db).createIndex(paymentWebhookIndex,{unique:true}),
     enquiries(db).createIndex(enquiryIndex),
     notificationLogs(db).createIndexes(notificationIndexes),
-    auditLogs(db).createIndex(auditIndex),
+    auditLogs(db).createIndexes(auditIndexes),
     rateLimits(db).createIndexes(rateLimitIndexes),
   ]);
 }

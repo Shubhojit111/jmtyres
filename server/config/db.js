@@ -6,6 +6,7 @@ let client;
 let connecting;
 let indexing;
 let replicaSetSupported = null;
+let standaloneWarned = false;
 
 async function checkReplicaSet(mongo) {
   if (replicaSetSupported !== null) return replicaSetSupported;
@@ -15,6 +16,10 @@ async function checkReplicaSet(mongo) {
     replicaSetSupported = Boolean(status?.ok);
   } catch {
     replicaSetSupported = false;
+  }
+  if (!replicaSetSupported && env.production && !standaloneWarned) {
+    standaloneWarned = true;
+    console.warn('WARNING: MongoDB is running as a standalone server. Multi-document transactions are unavailable; use a replica set (Atlas or a local replica set) in production.');
   }
   return replicaSetSupported;
 }
@@ -33,26 +38,29 @@ export async function getDb() {
   const db = mongo.db(env.mongoDb);
   if (!indexing) indexing = ensureIndexes(db).catch(error => {indexing=null;throw error;});
   await indexing;
+  if (env.requireReplicaSet && !(await checkReplicaSet(mongo))) {
+    throw Error('MongoDB replica set is required (REQUIRE_REPLICA_SET=true) but the connected server is standalone.');
+  }
   return db;
 }
 export async function connectDatabase() {
   const db = await getDb();
   await db.command({ping:1});
   await checkReplicaSet(mongoClient());
+  if (env.production && env.requireReplicaSet && !isReplicaSet()) {
+    throw Error('REQUIRE_REPLICA_SET=true but MongoDB is not a replica set.');
+  }
   return db;
 }
 export async function closeDatabase() {
   if (client) await client.close();
-  client=null;connecting=null;indexing=null;replicaSetSupported=null;
+  client=null;connecting=null;indexing=null;replicaSetSupported=null;standaloneWarned=false;
 }
 export function isReplicaSet() {
   return Boolean(replicaSetSupported);
 }
 export function objectId(value) {
   return typeof value === 'string' && ObjectId.isValid(value) && new ObjectId(value).toHexString() === value.toLowerCase() ? new ObjectId(value) : null;
-}
-export function serialize(value) {
-  return JSON.parse(JSON.stringify(value,(_key,item) => item instanceof ObjectId ? item.toHexString() : item));
 }
 export async function withTransaction(task) {
   await getDb();

@@ -288,30 +288,17 @@ export default function AdminDashboard() {
           </div>
 
           <div className="mt-5 flex items-center gap-6">
-            <svg
+            <div
               aria-hidden="true"
-              className="h-24 w-24 shrink-0 -rotate-90"
-              viewBox="0 0 36 36"
+              className="grid h-24 w-24 shrink-0 place-items-center rounded-full"
+              style={{
+                background: `conic-gradient(#226b40 ${healthyPct}%, #e9f0e8 0)`,
+              }}
             >
-              <circle
-                cx="18"
-                cy="18"
-                fill="none"
-                r="14"
-                stroke="#e9f0e8"
-                strokeWidth="4.5"
-              />
-              <circle
-                cx="18"
-                cy="18"
-                fill="none"
-                r="14"
-                stroke="#226b40"
-                strokeDasharray={`${healthyPct * 0.88} 100`}
-                strokeLinecap="round"
-                strokeWidth="4.5"
-              />
-            </svg>
+              <div className="grid h-[76px] w-[76px] place-items-center rounded-full bg-white text-[14px] font-extrabold text-[#1c5233]">
+                {healthyPct}%
+              </div>
+            </div>
             <div className="flex-1 space-y-2.5 text-[12px]">
               <div className="flex items-center justify-between">
                 <span className="flex items-center gap-2 font-semibold text-[#3c5643]">

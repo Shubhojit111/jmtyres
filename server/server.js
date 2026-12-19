@@ -3,8 +3,10 @@ import 'dotenv/config';
 import app from './app.js';
 import { env, validateEnvironment } from './config/env.js';
 import { connectDatabase, closeDatabase } from './config/db.js';
+import { expireStaleOrders } from './services/orderService.js';
 
 let server;
+let expiryTimer;
 try {
   validateEnvironment();
   await connectDatabase(); // fail fast if MongoDB/index initialization is unavailable
@@ -12,6 +14,9 @@ try {
     const listening=app.listen(env.port,'0.0.0.0',()=>resolve(listening));
     listening.once('error',reject);
   });
+  // Release stock held by abandoned online orders (also swept lazily on reads).
+  expiryTimer=setInterval(()=>{expireStaleOrders().catch(error=>console.error('Order expiry sweep failed',error));},5*60000);
+  expiryTimer.unref?.();
   console.log(`J.M. Tyres Express API listening on 0.0.0.0:${env.port}`);
 } catch(error) {
   console.error('Backend startup failed:',error);
@@ -24,6 +29,7 @@ async function shutdown(signal) {
   if (shuttingDown) return;
   shuttingDown=true;
   try {
+    if (expiryTimer) clearInterval(expiryTimer);
     if (server) await new Promise((resolve,reject)=>server.close(error=>error?reject(error):resolve()));
     await closeDatabase();
     console.log(`J.M. Tyres API stopped after ${signal}.`);

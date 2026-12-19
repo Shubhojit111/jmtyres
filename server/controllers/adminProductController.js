@@ -97,8 +97,12 @@ export async function bulkUpload(req, res) {
   if (rows.length > 1000) throw new ApiError(400, 'Import at most 1,000 rows at a time.');
   const db = await getDb();
   const timestamp = new Date();
-  const existingSkus = new Set((await products(db).find({}, { projection: { sku: 1 } }).toArray()).map(item => item.sku));
-  const existingSlugs = new Set((await products(db).find({}, { projection: { slug: 1 } }).toArray()).map(item => item.slug));
+  // Bounded projections: avoid loading an arbitrarily large catalogue into memory.
+  // When the scan hits the cap, new rows fall back to direct indexed lookups.
+  const SCAN_LIMIT = 20000;
+  const existingSkus = new Set((await products(db).find({}, { projection: { sku: 1, _id: 0 } }).limit(SCAN_LIMIT).toArray()).map(item => item.sku));
+  const existingSlugs = new Set((await products(db).find({}, { projection: { slug: 1, _id: 0 } }).limit(SCAN_LIMIT).toArray()).map(item => item.slug));
+  const cappedScan = existingSkus.size >= SCAN_LIMIT || existingSlugs.size >= SCAN_LIMIT;
   const errors = [];
   let inserted = 0;
   let skipped = 0;
@@ -110,7 +114,8 @@ export async function bulkUpload(req, res) {
       const brand = String(pick(row, 'brand')).trim().slice(0, 60);
       const rawSku = String(pick(row, 'sku')).trim().replace(/\s+/g, '-').replace(/[^a-zA-Z0-9._-]/g, '').slice(0, 64);
       const sku = rawSku || `BULK-${timestamp.getTime()}-${rowNumber}`;
-      if (existingSkus.has(sku)) { skipped += 1; errors.push({ row: rowNumber, message: `SKU ${sku} already exists; row skipped.` }); continue; }
+      const duplicateSku = existingSkus.has(sku) || (cappedScan && Boolean(await products(db).findOne({ sku }, { projection: { _id: 1 } })));
+      if (duplicateSku) { skipped += 1; errors.push({ row: rowNumber, message: `SKU ${sku} already exists; row skipped.` }); continue; }
       const width = integerValue(pick(row, 'width'));
       const aspectRatio = integerValue(pick(row, 'aspectRatio'));
       const rimDiameter = integerValue(pick(row, 'rimDiameter'));
@@ -139,7 +144,8 @@ export async function bulkUpload(req, res) {
       if (!parsed.success) throw Error(parsed.error.issues.map(issue => `${issue.path.join('.')}: ${issue.message}`).slice(0, 3).join('; '));
       let slug = `${slugify(name)}-${slugify(sku)}`.slice(0, 120);
       let suffix = 1;
-      while (existingSlugs.has(slug)) { slug = `${slugify(name)}-${slugify(sku)}-${suffix}`.slice(0, 120); suffix += 1; }
+      const slugExists = async value => existingSlugs.has(value) || (cappedScan && Boolean(await products(db).findOne({ slug: value }, { projection: { _id: 1 } })));
+      while (await slugExists(slug)) { slug = `${slugify(name)}-${slugify(sku)}-${suffix}`.slice(0, 120); suffix += 1; }
       const product = {
         ...parsed.data,
         slug,

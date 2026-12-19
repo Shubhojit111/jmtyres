@@ -4,12 +4,28 @@ import { notificationMode } from '../config/email.js';
 import { storageMode } from '../config/storage.js';
 import { send } from '../utils/http.js';
 
+// Public liveness/readiness probe: only the fields the storefront needs to
+// decide how to present payments/uploads, no heap, latency or topology details.
 export async function health(_req,res) {
+  const db=await getDb();
+  await db.command({ping:1});
+  const notifications=notificationMode();
+  send(res,{
+    ok:true,
+    status:'healthy',
+    database:{status:'connected'},
+    payments:paymentConfig(),
+    notifications:{email:notifications.email,whatsApp:notifications.whatsApp},
+    images:storageMode(),
+  });
+}
+
+// Detailed operational diagnostics, admin-authenticated only.
+export async function healthDetailed(_req,res) {
   const start = Date.now();
   const db=await getDb();
   await db.command({ping:1});
   const dbLatencyMs = Date.now() - start;
-
   send(res,{
     ok:true,
     status:'healthy',

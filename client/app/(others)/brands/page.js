@@ -8,6 +8,7 @@ export const metadata = {
   title: "Tyre Brands | J.M. Tyre Services",
   description:
     "Explore brands from current tyre listings and search by size or vehicle. Demo products are clearly marked as examples.",
+  alternates: { canonical: "/brands" },
 };
 export default async function BrandsPage() {
   const available = await getBrands();

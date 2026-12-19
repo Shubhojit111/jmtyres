@@ -5,11 +5,13 @@ import { rateLimit } from '../middleware/rateLimitMiddleware.js';
 import { asyncRoute } from '../utils/http.js';
 
 const router=Router();
-router.get('/products',asyncRoute(catalog.list));
-router.get('/products/search',asyncRoute(catalog.list));
-router.get('/products/:idOrSlug',asyncRoute(catalog.detail));
-router.get('/categories',asyncRoute(catalog.listCategories));
-router.get('/brands',asyncRoute(catalog.listBrands));
-router.get('/tyre-finder/vehicle-options',asyncRoute(catalog.listVehicles));
+// Coarse ceiling for unauthenticated catalogue reads and aggregations.
+const browseLimit=rateLimit('catalog',600);
+router.get('/products',browseLimit,asyncRoute(catalog.list));
+router.get('/products/search',browseLimit,asyncRoute(catalog.list));
+router.get('/products/:idOrSlug',browseLimit,asyncRoute(catalog.detail));
+router.get('/categories',browseLimit,asyncRoute(catalog.listCategories));
+router.get('/brands',browseLimit,asyncRoute(catalog.listBrands));
+router.get('/tyre-finder/vehicle-options',browseLimit,asyncRoute(catalog.listVehicles));
 router.post('/tyre-finder/search',rateLimit('finder',60),jsonBody,asyncRoute(catalog.searchTyres));
 export default router;

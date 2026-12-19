@@ -25,22 +25,87 @@ export function publicOrder(order) {
   };
 }
 
-async function findOrder(idOrCode, actor, admin = false) {
+async function findOrder(idOrCode, actor, admin = false, session = undefined) {
   const db = await getDb();
   const id = objectId(idOrCode);
-  const order = await orders(db).findOne({ ...(id ? { _id: id } : { orderId: String(idOrCode).slice(0, 40) }), ...(admin ? {} : { customerId: actor._id }) });
+  const filter = { ...(id ? { _id: id } : { orderId: String(idOrCode).slice(0, 40) }), ...(admin ? {} : { customerId: actor._id }) };
+  const order = await orders(db).findOne(filter, session ? { session } : undefined);
   if (!order) throw new ApiError(404, 'Order not found.');
   return order;
+}
+
+// Lazy + scheduled cleanup for online orders that never completed payment.
+// Each order is claimed atomically before stock is restored, so parallel
+// sweepers/cancellations can never restock twice.
+export async function expireStaleOrders() {
+  const db = await getDb();
+  const cutoff = new Date(Date.now() - env.orderPaymentWindowMinutes * 60000);
+  const stale = await orders(db).find({
+    paymentMethod: { $ne: 'cod' },
+    paymentStatus: 'pending',
+    status: 'placed',
+    stockReserved: true,
+    createdAt: { $lt: cutoff },
+  }, { projection: { _id: 1 } }).limit(100).toArray();
+  let expired = 0;
+  for (const { _id } of stale) {
+    const time = now();
+    const claimed = await orders(db).findOneAndUpdate(
+      {
+        _id,
+        paymentMethod: { $ne: 'cod' },
+        paymentStatus: 'pending',
+        status: 'placed',
+        stockReserved: true,
+        createdAt: { $lt: cutoff },
+      },
+      {
+        $set: {
+          status: 'cancelled', stockReserved: false, refundRequired: false,
+          cancelledAt: time, cancellationReason: 'Online payment window expired.', updatedAt: time,
+        },
+        $push: { history: { status: 'cancelled', at: time, actor: 'system', note: 'Online payment window expired; reserved stock released.' } },
+      },
+      { returnDocument: 'after' },
+    );
+    if (!claimed) continue;
+    for (const item of claimed.items || []) {
+      const product = await products(db).findOne({ _id: item.productId });
+      if (!product) continue;
+      const rearmed = product.stockQty < 5 && product.stockQty + item.quantity >= 5;
+      await products(db).updateOne(
+        { _id: item.productId },
+        {
+          $inc: { stockQty: item.quantity, ...(rearmed ? { lowStockCycle: 1 } : {}) },
+          $set: { updatedAt: time, ...(rearmed ? { lowStockAlerted: false } : {}) },
+        },
+      );
+    }
+    await auditLogs(db).insertOne({ type: 'expire_order', actorId: null, orderId: claimed._id, createdAt: time });
+    const customer = await users(db).findOne({ _id: claimed.customerId });
+    if (customer) await notifyOrderStatus(claimed, customer, 'cancelled').catch(() => {});
+    expired += 1;
+  }
+  return expired;
 }
 
 export async function createOrder(customer, input) {
   if (!['customer', 'admin'].includes(customer.role)) throw new ApiError(403, 'Sign in to place an order.');
   const data = parse(orderSchema, input);
+  await expireStaleOrders();
   const wanted = new Map();
   for (const item of data.items) wanted.set(item.productId, (wanted.get(item.productId) || 0) + item.quantity);
   const totalQty = [...wanted.values()].reduce((sum, qty) => sum + qty, 0);
   if (totalQty > 40) throw new ApiError(400, 'A single order can contain at most 40 tyres.');
   const db = await getDb();
+  if (data.paymentMethod !== 'cod') {
+    const activeUnpaid = await orders(db).countDocuments({
+      customerId: customer._id, paymentMethod: { $ne: 'cod' }, paymentStatus: 'pending', status: 'placed',
+    });
+    if (activeUnpaid >= env.maxActiveUnpaidOrders) {
+      throw new ApiError(409, `You already have ${env.maxActiveUnpaidOrders} unpaid online orders. Complete or cancel one before placing another.`);
+    }
+  }
   const time = now();
   const lowStockAlerts = [];
   const result = await withTransaction(async (session) => {
@@ -97,6 +162,7 @@ export async function createOrder(customer, input) {
 }
 
 export async function listOrders(actor, search, admin = false) {
+  await expireStaleOrders();
   const db = await getDb();
   const filter = admin ? {} : { customerId: actor._id };
   const status = search.get('status');
@@ -121,49 +187,96 @@ export async function listOrders(actor, search, admin = false) {
 }
 
 export async function getOrder(idOrCode, actor, admin = false) {
+  await expireStaleOrders();
   return publicOrder(await findOrder(idOrCode, actor, admin));
+}
+
+function existingLivePayment(order) {
+  return {
+    order: publicOrder(order),
+    payment: { mode: order.paymentMode || 'live', keyId: env.payment.keyId, gatewayOrderId: order.razorpayOrderId, amountPaise: order.totalPaise, currency: 'INR' },
+  };
 }
 
 export async function startOrderPayment(idOrCode, actor) {
   const db = await getDb();
+  await expireStaleOrders();
   const order = await findOrder(idOrCode, actor, false);
   if (order.paymentMethod === 'cod') throw new ApiError(409, 'This is a cash-on-delivery order. No online payment is due.');
   if (order.status === 'cancelled') throw new ApiError(409, 'This order was cancelled.');
   if (order.paymentStatus === 'paid') throw new ApiError(409, 'This order is already paid.');
-  if (order.razorpayOrderId && order.paymentStatus === 'pending') {
-    return {
-      order: publicOrder(order),
-      payment: { mode: order.paymentMode || 'live', keyId: env.payment.keyId, gatewayOrderId: order.razorpayOrderId, amountPaise: order.totalPaise, currency: 'INR' },
-    };
-  }
+  if (order.paymentStatus !== 'pending') throw new ApiError(409, 'This order cannot be paid online.');
+  if (order.razorpayOrderId && order.paymentStatus === 'pending') return existingLivePayment(order);
   const actualMode = paymentMode();
   if (actualMode === 'live' && !liveReady()) throw new ApiError(503, 'Online payments are not configured. Choose cash on delivery or contact the shop.');
   if (actualMode === 'live') {
     if (order.totalPaise < 100) throw new ApiError(400, 'The order total is below the ₹1.00 Razorpay minimum.');
-    const gateway = await razorpay('orders', {
-      method: 'POST',
-      body: JSON.stringify({ amount: order.totalPaise, currency: 'INR', receipt: order.orderId, notes: { orderId: order.orderId } }),
-    });
-    await orders(db).updateOne({ _id: order._id }, { $set: { razorpayOrderId: gateway.id, paymentMode: 'live', paymentStatus: 'pending', updatedAt: now() } });
+    // Claim the payment-setup slot before calling Razorpay so parallel requests
+    // cannot create multiple orphan gateway orders for the same order.
+    const token = randomBytes(12).toString('hex');
+    const claim = await orders(db).findOneAndUpdate(
+      { _id: order._id, status: order.status, paymentMethod: { $ne: 'cod' }, paymentStatus: 'pending', razorpayOrderId: { $exists: false } },
+      { $set: { paymentSetupToken: token, paymentSetupAt: now(), updatedAt: now() } },
+      { returnDocument: 'after' },
+    );
+    if (!claim) {
+      const latest = await findOrder(idOrCode, actor, false);
+      if (latest.razorpayOrderId && latest.paymentStatus === 'pending') return existingLivePayment(latest);
+      throw new ApiError(409, 'A payment is already being prepared for this order. Please try again in a moment.');
+    }
+    let gateway;
+    try {
+      gateway = await razorpay('orders', {
+        method: 'POST',
+        body: JSON.stringify({ amount: order.totalPaise, currency: 'INR', receipt: order.orderId, notes: { orderId: order.orderId } }),
+      });
+    } catch (error) {
+      await orders(db).updateOne(
+        { _id: order._id, paymentSetupToken: token },
+        { $unset: { paymentSetupToken: '', paymentSetupAt: '' }, $set: { updatedAt: now() } },
+      ).catch(() => {});
+      throw error;
+    }
+    const updated = await orders(db).findOneAndUpdate(
+      { _id: order._id, paymentSetupToken: token, status: { $ne: 'cancelled' } },
+      { $set: { razorpayOrderId: gateway.id, paymentMode: 'live', paymentStatus: 'pending', updatedAt: now() }, $unset: { paymentSetupToken: '', paymentSetupAt: '' } },
+      { returnDocument: 'after' },
+    );
+    if (!updated) {
+      await orders(db).updateOne(
+        { _id: order._id, paymentSetupToken: token },
+        { $unset: { paymentSetupToken: '', paymentSetupAt: '' } },
+      ).catch(() => {});
+      throw new ApiError(409, 'Order changed while starting payment. Please retry.');
+    }
     return {
-      order: publicOrder({ ...order, razorpayOrderId: gateway.id, paymentMode: 'live' }),
-      payment: { mode: 'live', keyId: env.payment.keyId, gatewayOrderId: gateway.id, amountPaise: order.totalPaise, currency: 'INR' },
+      order: publicOrder(updated),
+      payment: { mode: 'live', keyId: env.payment.keyId, gatewayOrderId: gateway.id, amountPaise: updated.totalPaise, currency: 'INR' },
     };
   }
-  await orders(db).updateOne({ _id: order._id }, { $set: { paymentMode: 'demo', paymentStatus: 'pending', updatedAt: now() } });
+  const updated = await orders(db).findOneAndUpdate(
+    { _id: order._id, status: order.status, paymentMethod: { $ne: 'cod' }, paymentStatus: 'pending' },
+    { $set: { paymentMode: 'demo', paymentStatus: 'pending', updatedAt: now() } },
+    { returnDocument: 'after' },
+  );
+  if (!updated) throw new ApiError(409, 'Order changed while starting payment. Please retry.');
   return {
-    order: publicOrder({ ...order, paymentMode: 'demo' }),
-    payment: { mode: 'demo', keyId: '', gatewayOrderId: '', amountPaise: order.totalPaise, currency: 'INR', demo: true },
+    order: publicOrder(updated),
+    payment: { mode: 'demo', keyId: '', gatewayOrderId: '', amountPaise: updated.totalPaise, currency: 'INR', demo: true },
   };
 }
 
 async function markPaid(order, { gatewayPaymentId = '', mode, note }) {
   const db = await getDb();
   const time = now();
+  const nextStatus = order.status === 'placed' ? 'confirmed' : order.status;
   const updated = await orders(db).findOneAndUpdate(
-    { _id: order._id, paymentStatus: 'pending', status: { $ne: 'cancelled' } },
+    { _id: order._id, paymentStatus: 'pending', status: order.status },
     {
-      $set: { paymentStatus: 'paid', paymentMode: mode, razorpayPaymentId: gatewayPaymentId || undefined, paidAt: time, status: order.status === 'placed' ? 'confirmed' : order.status, updatedAt: time },
+      $set: {
+        paymentStatus: 'paid', paymentMode: mode, paidAt: time, status: nextStatus, updatedAt: time,
+        ...(gatewayPaymentId ? { razorpayPaymentId: gatewayPaymentId } : {}),
+      },
       $push: { history: { status: 'paid', at: time, actor: mode, note } },
     },
     { returnDocument: 'after' },
@@ -203,10 +316,22 @@ export async function cancelOrder(idOrCode, actor, admin = false, reason = '') {
   const time = now();
   const textReason = String(reason || '').trim().slice(0, 300);
   const result = await withTransaction(async (session) => {
-    const order = await findOrder(idOrCode, actor, admin);
+    const order = await findOrder(idOrCode, actor, admin, session);
     if (order.status === 'cancelled') throw new ApiError(409, 'This order is already cancelled.');
     if (!admin && order.paymentStatus === 'paid') throw new ApiError(409, 'Paid orders must be cancelled by the shop so a refund can be arranged.');
     if (!admin && !['placed', 'confirmed'].includes(order.status)) throw new ApiError(409, 'This order can no longer be cancelled online.');
+    // Atomically claim the cancellation against the exact state validated above.
+    // The filter includes status/paymentStatus/stockReserved, so a concurrent
+    // payment or cancellation forces a 409 instead of a stale write.
+    const updated = await orders(db).findOneAndUpdate(
+      { _id: order._id, status: order.status, paymentStatus: order.paymentStatus, stockReserved: !!order.stockReserved },
+      {
+        $set: { status: 'cancelled', stockReserved: false, refundRequired: order.paymentStatus === 'paid', cancelledAt: time, cancellationReason: textReason, updatedAt: time },
+        $push: { history: { status: 'cancelled', at: time, actor: admin ? 'admin' : 'customer', note: textReason || 'Order cancelled.' } },
+      },
+      { session, returnDocument: 'after' },
+    );
+    if (!updated) throw new ApiError(409, 'Order changed while cancelling. Please retry.');
     if (order.stockReserved) {
       for (const item of order.items) {
         const product = await products(db).findOne({ _id: item.productId }, { session });
@@ -222,15 +347,6 @@ export async function cancelOrder(idOrCode, actor, admin = false, reason = '') {
         );
       }
     }
-    const updated = await orders(db).findOneAndUpdate(
-      { _id: order._id, status: { $ne: 'cancelled' } },
-      {
-        $set: { status: 'cancelled', stockReserved: false, refundRequired: order.paymentStatus === 'paid', cancelledAt: time, cancellationReason: textReason, updatedAt: time },
-        $push: { history: { status: 'cancelled', at: time, actor: admin ? 'admin' : 'customer', note: textReason || 'Order cancelled.' } },
-      },
-      { session, returnDocument: 'after' },
-    );
-    if (!updated) throw new ApiError(409, 'Order changed while cancelling. Please retry.');
     await auditLogs(db).insertOne({ type: 'cancel_order', actorId: actor._id, orderId: order._id, reason: textReason, createdAt: time }, { session });
     return updated;
   });
@@ -248,7 +364,7 @@ export async function updateOrderStatus(idOrCode, admin, input) {
   if (order.status === 'delivered' && data.status !== 'delivered') throw new ApiError(409, 'Delivered orders are final.');
   const time = now();
   const updated = await orders(db).findOneAndUpdate(
-    { _id: order._id, status: { $ne: 'cancelled' } },
+    { _id: order._id, status: order.status },
     { $set: { status: data.status, updatedAt: time }, $push: { history: { status: data.status, at: time, actor: 'admin', note: data.reason || '' } } },
     { returnDocument: 'after' },
   );
@@ -265,7 +381,7 @@ export async function markOrderPaid(idOrCode, admin) {
   if (order.paymentStatus === 'paid') return publicOrder(order);
   const time = now();
   const updated = await orders(db).findOneAndUpdate(
-    { _id: order._id, status: { $ne: 'cancelled' } },
+    { _id: order._id, status: order.status, paymentStatus: { $ne: 'paid' } },
     { $set: { paymentStatus: 'paid', paidAt: time, status: order.status === 'placed' ? 'confirmed' : order.status, updatedAt: time }, $push: { history: { status: 'paid', at: time, actor: 'admin', note: `Payment recorded offline (${order.paymentMethod}).` } } },
     { returnDocument: 'after' },
   );
@@ -277,10 +393,12 @@ export async function markOrderRefunded(idOrCode, admin) {
   const db = await getDb();
   const order = await findOrder(idOrCode, admin, true);
   if (!order.refundRequired && order.paymentStatus !== 'paid') throw new ApiError(409, 'This order has no payment to refund.');
+  const time = now();
   const updated = await orders(db).findOneAndUpdate(
-    { _id: order._id },
-    { $set: { paymentStatus: 'refunded', refundRequired: false, refundedAt: now(), updatedAt: now() }, $push: { history: { status: 'refunded', at: now(), actor: 'admin', note: 'Refund recorded by admin.' } } },
+    { _id: order._id, $or: [{ refundRequired: true }, { paymentStatus: 'paid' }] },
+    { $set: { paymentStatus: 'refunded', refundRequired: false, refundedAt: time, updatedAt: time }, $push: { history: { status: 'refunded', at: time, actor: 'admin', note: 'Refund recorded by admin.' } } },
     { returnDocument: 'after' },
   );
+  if (!updated) throw new ApiError(409, 'Order changed; retry.');
   return publicOrder(updated);
 }

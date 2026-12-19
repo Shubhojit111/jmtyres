@@ -4,7 +4,7 @@ import { cookies } from 'next/headers';
 const backend = () => (process.env.BACKEND_URL || 'http://127.0.0.1:4000').replace(/\/$/, '');
 
 export async function apiGet(path, { session = false } = {}) {
-  const token = session ? cookies().get('jm_session')?.value : undefined;
+  const token = session ? (await cookies()).get('jm_session')?.value : undefined;
   const response = await fetch(`${backend()}/api/${path}`, {
     headers: token ? { Cookie:`jm_session=${encodeURIComponent(token)}` } : {},
     cache:'no-store', signal:AbortSignal.timeout(12000),

@@ -4,10 +4,12 @@ import { ApiError } from '../utils/validation.js';
 const allowed = [
   env.frontendOrigin,
   ...env.trustedOrigins,
-  'http://localhost:3000',
-  'http://127.0.0.1:3000',
-  'http://localhost:4000',
-  'http://127.0.0.1:4000',
+  ...(env.production ? [] : [
+    'http://localhost:3000',
+    'http://127.0.0.1:3000',
+    'http://localhost:4000',
+    'http://127.0.0.1:4000',
+  ]),
 ]
   .filter(Boolean)
   .map(value => {try{return new URL(value).origin;}catch{return '';}})

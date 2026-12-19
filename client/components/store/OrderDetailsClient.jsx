@@ -15,7 +15,10 @@ import {
   X,
   XCircle,
 } from "lucide-react";
+import Dialog from "@/components/ui/Dialog";
+import { useBusiness } from "@/components/store/BusinessProvider";
 import { formatDate, formatINR, statusLabel } from "@/lib/data/money";
+import { loadRazorpay } from "@/lib/razorpay";
 
 const statusTone = {
   placed: "bg-[#eef3ec] text-[#3c5a45]",
@@ -27,6 +30,7 @@ const statusTone = {
 };
 
 export default function OrderDetailsClient({ initialOrder }) {
+  const business = useBusiness();
   const [order, setOrder] = useState(initialOrder);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -89,15 +93,7 @@ export default function OrderDetailsClient({ initialOrder }) {
   }
 
   async function openRazorpay(payment) {
-    if (!window.Razorpay) {
-      await new Promise((resolve, reject) => {
-        const script = document.createElement("script");
-        script.src = "https://checkout.razorpay.com/v1/checkout.js";
-        script.onload = resolve;
-        script.onerror = () => reject(Error("Razorpay checkout could not load."));
-        document.body.appendChild(script);
-      });
-    }
+    await loadRazorpay();
     const rzp = new window.Razorpay({
       key: payment.keyId,
       amount: payment.amountPaise,
@@ -196,7 +192,7 @@ export default function OrderDetailsClient({ initialOrder }) {
             {(order.items || []).map((item) => (
               <li className="flex flex-wrap items-center gap-3 py-3.5" key={`${item.productId}-${item.sku}`}>
                 <Link className="h-[64px] w-[76px] shrink-0 overflow-hidden rounded-xl bg-[#eef3ec]" href={`/tyres/${item.slug}`}>
-                  {item.image ? <img alt={item.name} className="h-full w-full object-cover" src={item.image} /> : null}
+                  {item.image ? <img alt={item.name} className="h-full w-full object-cover" height={64} loading="lazy" src={item.image} width={76} /> : null}
                 </Link>
                 <span className="min-w-0 flex-1">
                   <Link className="block truncate text-[13px] font-extrabold hover:text-[#2d6840]" href={`/tyres/${item.slug}`}>{item.name}</Link>
@@ -251,7 +247,7 @@ export default function OrderDetailsClient({ initialOrder }) {
             <h2 className="flex items-center gap-2 text-[15px] font-extrabold text-[#173021]"><ShieldCheck size={16} className="text-[#2b6742]" /> Need help?</h2>
             <p className="mt-2">Call the shop with your order number and we will check fitting or delivery for you.</p>
             <div className="mt-3 flex flex-col gap-1.5 font-bold text-[#245b38]">
-              <a className="underline" href="tel:+918336819093">+91 83368 19093</a>
+              <a className="underline" href={business.phoneHref}>{business.phoneDisplay}</a>
               <Link className="underline" href="/find-tyres">Continue shopping</Link>
             </div>
           </section>
@@ -270,16 +266,12 @@ export default function OrderDetailsClient({ initialOrder }) {
       </div>
 
       {popup && (
-        <div
-          aria-modal="true"
-          className="fixed inset-0 z-[130] flex items-center justify-center bg-[#0d1f14]/55 px-4 backdrop-blur-sm [animation:jm-fade_.18s_ease]"
-          onClick={() => setPopup(null)}
-          role="dialog"
+        <Dialog
+          className="relative w-full max-w-[420px] rounded-[22px] border border-[#e0e9de] bg-white p-6 shadow-[0_40px_90px_-30px_rgba(11,32,20,.7)] [animation:jm-pop_.24s_cubic-bezier(.2,.8,.25,1)]"
+          labelledBy="order-popup-title"
+          onClose={() => setPopup(null)}
+          overlayClassName="z-[130] items-center justify-center bg-[#0d1f14]/55 px-4 backdrop-blur-sm"
         >
-          <div
-            className="relative w-full max-w-[420px] rounded-[22px] border border-[#e0e9de] bg-white p-6 shadow-[0_40px_90px_-30px_rgba(11,32,20,.7)] [animation:jm-pop_.24s_cubic-bezier(.2,.8,.25,1)]"
-            onClick={(event) => event.stopPropagation()}
-          >
             <button
               aria-label="Close"
               className="absolute right-3.5 top-3.5 grid h-8 w-8 place-items-center rounded-full text-[#6b7d70] transition hover:bg-[#eef3ec] hover:text-[#153c28]"
@@ -291,7 +283,7 @@ export default function OrderDetailsClient({ initialOrder }) {
             <span className={`grid h-12 w-12 place-items-center rounded-full ${popup.tone === "success" ? "bg-[#e5f4ea] text-[#1d6338]" : popup.tone === "cancelled" ? "bg-[#fdf3e2] text-[#8a5713]" : "bg-[#fbe9e8] text-[#8c2f27]"}`}>
               {popup.tone === "success" ? <CircleCheck size={22} /> : <XCircle size={22} />}
             </span>
-            <h2 className="mt-4 text-[21px] font-extrabold tracking-[-.05em] text-[#112418]">{popup.title}</h2>
+            <h2 className="mt-4 text-[21px] font-extrabold tracking-[-.05em] text-[#112418]" id="order-popup-title">{popup.title}</h2>
             <p className="mt-2 text-[12.5px] leading-relaxed text-[#5b6f60]">{popup.message}</p>
             <div className="mt-5 flex flex-col gap-2">
               {popup.tone !== "success" && payable && (
@@ -312,8 +304,7 @@ export default function OrderDetailsClient({ initialOrder }) {
                 {popup.tone === "success" ? "Done" : "Close"}
               </button>
             </div>
-          </div>
-        </div>
+        </Dialog>
       )}
     </div>
   );

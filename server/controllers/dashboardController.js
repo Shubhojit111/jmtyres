@@ -35,7 +35,8 @@ export async function dashboard(_req, res) {
     order.countDocuments(),
     order.countDocuments({ status: { $in: ['placed', 'confirmed', 'packed'] } }),
     order.find().sort({ createdAt: -1 }).limit(6).toArray(),
-    order.aggregate([{ $match: { paymentStatus: 'paid' } }, { $group: { _id: null, totalPaise: { $sum: '$totalPaise' }, count: { $sum: 1 } } }]).toArray(),
+    // Demo-mode orders are simulated and must not inflate real revenue.
+    order.aggregate([{ $match: { paymentStatus: 'paid', paymentMode: { $ne: 'demo' } } }, { $group: { _id: null, totalPaise: { $sum: '$totalPaise' }, count: { $sum: 1 } } }]).toArray(),
     product.aggregate([
       { $match: { active: true } },
       { $group: { _id: '$brand', stock: { $sum: '$stockQty' }, products: { $sum: 1 }, out: { $sum: { $cond: [{ $eq: ['$stockQty', 0] }, 1, 0] } } } },

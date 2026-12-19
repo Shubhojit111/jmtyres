@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import AccountDashboard from "./AccountDashboard";
+import { clearLocalUserData } from "@/lib/clearUserData";
 
 const inputClass =
   "block h-11 w-full rounded-xl border border-[#d5e2d4] bg-white pl-10 pr-3 text-[13px] text-[#152b1c] outline-none transition placeholder:text-[#8a9a8d] focus:border-[#3f7d55] focus:ring-4 focus:ring-[#3f7d55]/12";
@@ -68,6 +69,12 @@ export default function AuthPage({ admin = false, initialMode = "login" }) {
   const googleButton = useRef(null);
   const googleHandler = useRef(null);
 
+  async function dropSession() {
+    await fetch("/api/auth/logout", { method: "POST" });
+    clearLocalUserData();
+    window.dispatchEvent(new Event("jm-auth-changed"));
+  }
+
   useEffect(() => {
     const search = new URLSearchParams(window.location.search);
     const token = search.get("reset") || "";
@@ -105,7 +112,7 @@ export default function AuthPage({ admin = false, initialMode = "login" }) {
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw Error(data.error || "Google sign-in failed.");
       if (admin && data.user.role !== "admin") {
-        await fetch("/api/auth/logout", { method: "POST" });
+        await dropSession();
         setMessage("This account is not an admin account.");
         return;
       }
@@ -302,7 +309,7 @@ export default function AuthPage({ admin = false, initialMode = "login" }) {
         return;
       }
       if (admin && data.user.role !== "admin") {
-        await fetch("/api/auth/logout", { method: "POST" });
+        await dropSession();
         setUser(null);
         setMessage("This account is not an admin account.");
         return;
@@ -342,7 +349,7 @@ export default function AuthPage({ admin = false, initialMode = "login" }) {
   if (user?.role === "customer" && !admin && mode !== "reset")
     return (
       <div className="mx-auto w-full max-w-[1440px] px-5 py-4 pb-12 sm:px-8 sm:py-6 lg:px-10">
-        <AccountDashboard user={user} onLogout={() => setUser(null)} />
+        <AccountDashboard user={user} onLogout={() => setUser(null)} onUserUpdate={setUser} />
       </div>
     );
 
@@ -364,7 +371,7 @@ export default function AuthPage({ admin = false, initialMode = "login" }) {
             <button
               className="inline-flex min-h-[41px] items-center justify-center rounded-full bg-[#153c28] px-5 text-[12px] font-extrabold text-white transition hover:bg-[#1d5136]"
               onClick={async () => {
-                await fetch("/api/auth/logout", { method: "POST" });
+                await dropSession();
                 setUser(null);
               }}
               type="button"

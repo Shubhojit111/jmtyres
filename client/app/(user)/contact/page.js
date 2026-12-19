@@ -11,6 +11,7 @@ import { getBusiness } from "@/lib/backend";
 export const metadata = {
   title: "Call, WhatsApp & Directions | J.M. Tyre Services Mulund West",
   description: `Contact J.M. Tyre Services on ${defaultBusiness.phoneDisplay} or find the shop on Goshala Road, opposite Aishwarya Tower, Mulund West. Check current hours on Google Maps.`,
+  alternates: { canonical: "/contact" },
 };
 
 export default async function ContactPage() {

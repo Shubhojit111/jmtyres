@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Independent J.M. Tyres Express API with MongoDB, authentication, checkout and administration.",
   "engines": {
-    "node": ">=20.0.0"
+    "node": "24.x"
   },
   "scripts": {
     "dev": "node --watch server.js",
@@ -17,7 +17,8 @@
     "test:api": "node tests/test-api.cjs",
     "test:contracts": "node tests/test-contracts.cjs",
     "test:architecture": "node tools/verify-architecture.cjs",
-    "test:middleware": "node tests/test-middleware.cjs"
+    "test:middleware": "node tests/test-middleware.cjs",
+    "smoke": "node tools/smoke-check.cjs"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1171.0",
@@ -26,13 +27,13 @@
     "dotenv": "^16.5.0",
     "express": "^4.21.2",
     "jose": "^5.10.0",
-    "mongodb": "^6.22.0",
-    "nodemailer": "^7.0.13",
-    "sharp": "0.33.5",
-    "xlsx": "^0.18.5",
-    "zod": "^3.25.76"
+    "mongodb": "7.10.1",
+    "nodemailer": "10.6.8",
+    "sharp": "0.35.6",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz",
+    "zod": "4.6.7"
   },
   "devDependencies": {
-    "mongodb-memory-server": "^10.4.3"
+    "mongodb-memory-server": "12.1.0"
   }
 }

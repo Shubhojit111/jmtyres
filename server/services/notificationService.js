@@ -7,11 +7,15 @@ export { notificationMode, site };
 
 const ownerEmail = () => env.ownerEmail;
 const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' })[char]);
-export async function notify({ key, channel = 'email', recipient, subject, message, link }) {
+export async function notify({ key, channel = 'email', recipient, subject, message, link, sensitiveMessage = false, sensitiveLink = false }) {
   const db = await getDb();
+  // Deliver the real content to the transport, but never persist raw OTP codes
+  // or (in production) password-reset tokens in the notification log.
+  const storedMessage = sensitiveMessage ? '[redacted sensitive message]' : message;
+  const storedLink = sensitiveLink && env.production ? '' : (link || '');
   let doc;
   try {
-    const result = await notificationLogs(db).insertOne({ key, channel, recipient: recipient || 'NOT CONFIGURED', subject, message, link: link || '', status: 'pending', createdAt: new Date() });
+    const result = await notificationLogs(db).insertOne({ key, channel, recipient: recipient || 'NOT CONFIGURED', subject, message: storedMessage, link: storedLink, status: 'pending', createdAt: new Date() });
     doc = result.insertedId;
   } catch (error) {
     if (error.code === 11000) return { status: 'duplicate' };

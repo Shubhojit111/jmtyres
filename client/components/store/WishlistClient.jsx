@@ -1,11 +1,16 @@
 "use client";
+import { useEffect } from "react";
 import Link from "next/link";
 import { ArrowRight, Heart, ShoppingCart, Trash2 } from "lucide-react";
 import { useStore } from "@/components/store/StoreProvider";
 import { formatINR } from "@/lib/data/money";
 
 export default function WishlistClient() {
-  const { wishlist, toggleWishlist, addToCart, ready } = useStore();
+  const { wishlist, toggleWishlist, addToCart, notifyOutOfStock, refreshWishlist, ready } = useStore();
+
+  useEffect(() => {
+    if (ready) refreshWishlist().catch(() => {});
+  }, [ready, refreshWishlist]);
 
   if (!ready)
     return <div className="mx-auto w-full max-w-[1200px] px-5 py-16 text-[13px] sm:px-8 lg:px-10">Loading your wishlist…</div>;
@@ -35,40 +40,53 @@ export default function WishlistClient() {
         </div>
       ) : (
         <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {wishlist.map((item) => (
-            <article className="flex flex-col overflow-hidden rounded-[18px] border border-[#e2ebe1] bg-white" key={item.id}>
-              <Link className="block aspect-[4/3] overflow-hidden bg-[#eef3ec]" href={item.slug ? `/tyres/${item.slug}` : "/find-tyres"}>
-                {item.image ? (
-                  <img alt={item.name} className="h-full w-full object-cover" src={item.image} />
-                ) : (
-                  <span className="flex h-full items-center justify-center text-[12px] font-semibold text-[#5c7461]">Product photo coming soon</span>
-                )}
-              </Link>
-              <div className="flex flex-1 flex-col p-4">
-                <p className="text-[10px] font-extrabold uppercase tracking-[.14em] text-[#44734c]">{item.brand}</p>
-                <Link className="mt-1.5 line-clamp-2 text-[15px] font-extrabold leading-[1.22] hover:text-[#2d6840]" href={item.slug ? `/tyres/${item.slug}` : "/find-tyres"}>{item.name}</Link>
-                <p className="mt-1 text-[11.5px] font-semibold text-[#5b7060]">Size {item.size}</p>
-                <p className="mt-3 text-[18px] font-extrabold tracking-[-.05em]">{formatINR(item.pricePaise)}</p>
-                <div className="mt-auto grid grid-cols-[minmax(0,1fr)_auto] gap-2 pt-3">
-                  <button
-                    className="inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full bg-[#163b27] px-3 text-[11.5px] font-extrabold text-white hover:bg-[#286246]"
-                    onClick={() => addToCart({ id: item.id, slug: item.slug, name: item.name, brand: item.brand, category: item.category, tyre: { size: item.size }, images: item.image ? [{ url: item.image }] : [], pricePaise: item.pricePaise, stockQty: item.stockQty, isDemo: item.isDemo }, 1)}
-                    type="button"
-                  >
-                    <ShoppingCart aria-hidden="true" size={14} /> Add to cart
-                  </button>
-                  <button
-                    aria-label={`Remove ${item.name} from wishlist`}
-                    className="inline-flex h-[40px] w-[40px] items-center justify-center rounded-full border border-[#e0c9c4] text-[#9a3f34] hover:bg-[#fbeeeb]"
-                    onClick={() => toggleWishlist(item)}
-                    type="button"
-                  >
-                    <Trash2 aria-hidden="true" size={15} />
-                  </button>
+          {wishlist.map((item) => {
+            const outOfStock = Number(item.stockQty) <= 0;
+            const product = { id: item.id, slug: item.slug, name: item.name, brand: item.brand, category: item.category, tyre: { size: item.size }, images: item.image ? [{ url: item.image }] : [], pricePaise: item.pricePaise, stockQty: item.stockQty, isDemo: item.isDemo };
+            return (
+              <article className="flex flex-col overflow-hidden rounded-[18px] border border-[#e2ebe1] bg-white" key={item.id}>
+                <Link className="block aspect-[4/3] overflow-hidden bg-[#eef3ec]" href={item.slug ? `/tyres/${item.slug}` : "/find-tyres"}>
+                  {item.image ? (
+                    <img alt={item.name} className="h-full w-full object-cover" height={360} loading="lazy" src={item.image} width={480} />
+                  ) : (
+                    <span className="flex h-full items-center justify-center text-[12px] font-semibold text-[#5c7461]">Product photo coming soon</span>
+                  )}
+                </Link>
+                <div className="flex flex-1 flex-col p-4">
+                  <p className="text-[10px] font-extrabold uppercase tracking-[.14em] text-[#44734c]">{item.brand}</p>
+                  <Link className="mt-1.5 line-clamp-2 text-[15px] font-extrabold leading-[1.22] hover:text-[#2d6840]" href={item.slug ? `/tyres/${item.slug}` : "/find-tyres"}>{item.name}</Link>
+                  <p className="mt-1 text-[11.5px] font-semibold text-[#5b7060]">Size {item.size}</p>
+                  <p className="mt-3 flex flex-wrap items-center gap-2 text-[18px] font-extrabold tracking-[-.05em]">
+                    {formatINR(item.pricePaise)}
+                    {outOfStock && <span className="rounded-full bg-[#f4eae6] px-2 py-0.5 text-[9.5px] font-extrabold text-[#854332]">Out of stock</span>}
+                  </p>
+                  <div className="mt-auto grid grid-cols-[minmax(0,1fr)_auto] gap-2 pt-3">
+                    <button
+                      className={`inline-flex min-h-[40px] items-center justify-center gap-1.5 rounded-full px-3 text-[11.5px] font-extrabold transition ${outOfStock ? "border border-[#e0cfa9] bg-[#fdf3e2] text-[#8a5713] hover:bg-[#f7ead4]" : "bg-[#163b27] text-white hover:bg-[#286246]"}`}
+                      onClick={() => {
+                        if (outOfStock) {
+                          notifyOutOfStock(product);
+                          return;
+                        }
+                        addToCart(product, 1);
+                      }}
+                      type="button"
+                    >
+                      <ShoppingCart aria-hidden="true" size={14} /> {outOfStock ? "Contact us" : "Add to cart"}
+                    </button>
+                    <button
+                      aria-label={`Remove ${item.name} from wishlist`}
+                      className="inline-flex h-[40px] w-[40px] items-center justify-center rounded-full border border-[#e0c9c4] text-[#9a3f34] hover:bg-[#fbeeeb]"
+                      onClick={() => toggleWishlist(product)}
+                      type="button"
+                    >
+                      <Trash2 aria-hidden="true" size={15} />
+                    </button>
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+              </article>
+            );
+          })}
         </div>
       )}
     </div>

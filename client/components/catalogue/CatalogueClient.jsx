@@ -10,6 +10,9 @@ import {
   X,
 } from "lucide-react";
 import ProductCard from "./ProductCard";
+import Dialog from "@/components/ui/Dialog";
+
+const sizePattern = /^(\d{2,3})\s*\/\s*(\d{2})\s*[- ]?\s*R?\s*(\d{2})$/i;
 
 const emptyFilters = {
   q: "",
@@ -53,15 +56,33 @@ export default function CatalogueClient({ initial = {} }) {
     return () => { alive = false; };
   }, []);
 
+  const sizeText = String(filters.size || "").trim();
+  const sizeInvalid = sizeText !== "" && !sizePattern.test(sizeText);
+  const minNum = filters.minPrice === "" ? null : Number(filters.minPrice);
+  const maxNum = filters.maxPrice === "" ? null : Number(filters.maxPrice);
+  const priceInvalid = [minNum, maxNum].some((value) => value !== null && (!Number.isFinite(value) || value < 0));
+  const rangeInvalid = minNum !== null && maxNum !== null && Number.isFinite(minNum) && Number.isFinite(maxNum) && minNum > maxNum;
+  const validationMessage = sizeInvalid
+    ? "Enter a complete tyre size such as 205/55 R16."
+    : priceInvalid
+      ? "Enter valid price limits."
+      : rangeInvalid
+        ? "Minimum price cannot exceed maximum price."
+        : "";
+
   const filterKey = JSON.stringify(filters);
   useEffect(() => {
+    if (validationMessage) {
+      setBusy(false);
+      return undefined;
+    }
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       setBusy(true);
       setError("");
       const params = new URLSearchParams();
       Object.entries(filters).forEach(([key, value]) => {
-        if (value) params.set(key, value);
+        if (value) params.set(key, String(value).trim());
       });
       params.set("page", String(page));
       params.set("limit", "12");
@@ -80,12 +101,27 @@ export default function CatalogueClient({ initial = {} }) {
       } finally {
         if (!controller.signal.aborted) setBusy(false);
       }
-    }, filters.q ? 250 : 0);
+    }, 250);
     return () => {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [filterKey, page]);
+  }, [filterKey, page, validationMessage]);
+
+  // Back/forward navigation should restore the filters encoded in the URL.
+  useEffect(() => {
+    const onPop = () => {
+      const params = new URLSearchParams(window.location.search);
+      const next = { ...emptyFilters };
+      for (const key of Object.keys(emptyFilters)) {
+        if (params.has(key)) next[key] = params.get(key) || emptyFilters[key];
+      }
+      setFilters(next);
+      setPage(Math.max(1, Number(params.get("page")) || 1));
+    };
+    window.addEventListener("popstate", onPop);
+    return () => window.removeEventListener("popstate", onPop);
+  }, []);
 
   const change = (key, value) => {
     setFilters((prev) => ({ ...prev, [key]: value }));
@@ -166,8 +202,8 @@ export default function CatalogueClient({ initial = {} }) {
       <div>
         <span className="block text-[12px] font-bold">Price range (₹)</span>
         <div className="mt-1.5 grid grid-cols-2 gap-2">
-          <input aria-label="Minimum price" className={control} min="0" onChange={(e) => change("minPrice", e.target.value)} placeholder="Min" type="number" value={filters.minPrice} />
-          <input aria-label="Maximum price" className={control} min="0" onChange={(e) => change("maxPrice", e.target.value)} placeholder="Max" type="number" value={filters.maxPrice} />
+          <input aria-label="Minimum price" className={control} inputMode="numeric" min="0" onChange={(e) => change("minPrice", e.target.value.replace(/[^\d]/g, ""))} placeholder="Min" type="number" value={filters.minPrice} />
+          <input aria-label="Maximum price" className={control} inputMode="numeric" min="0" onChange={(e) => change("maxPrice", e.target.value.replace(/[^\d]/g, ""))} placeholder="Max" type="number" value={filters.maxPrice} />
         </div>
       </div>
 
@@ -246,7 +282,7 @@ export default function CatalogueClient({ initial = {} }) {
               DEMO PRODUCTS: sample stock, prices, names and images are fictional test data.
             </div>
           )}
-          {error && <p className="mt-5 rounded-lg border border-red-200 bg-red-50 p-4 text-[12px] text-red-800" role="alert">{error}</p>}
+          {(validationMessage || error) && <p className="mt-5 rounded-lg border border-red-200 bg-red-50 p-4 text-[12px] text-red-800" role="alert">{validationMessage || error}</p>}
 
           {data?.items?.length ? (
             <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
@@ -272,18 +308,21 @@ export default function CatalogueClient({ initial = {} }) {
       </div>
 
       {mobileFilters && (
-        <div aria-modal="true" className="fixed inset-0 z-50 flex bg-black/40 backdrop-blur-[2px] lg:hidden" role="dialog">
-          <div className="ml-auto flex h-full w-full max-w-[360px] flex-col bg-white shadow-2xl">
+        <Dialog
+          className="ml-auto flex h-full w-full max-w-[360px] flex-col rounded-none border-0 bg-white shadow-2xl"
+          labelledBy="catalogue-filter-title"
+          onClose={() => setMobileFilters(false)}
+          overlayClassName="z-50 bg-black/40 backdrop-blur-[2px] lg:hidden"
+        >
             <div className="flex items-center justify-between border-b border-[#e3eae0] px-5 py-4">
-              <strong className="text-[17px] font-extrabold">Filter tyres</strong>
+              <strong className="text-[17px] font-extrabold" id="catalogue-filter-title">Filter tyres</strong>
               <button aria-label="Close filters" className="flex h-8 w-8 items-center justify-center rounded-full bg-[#f1f4f0]" onClick={() => setMobileFilters(false)} type="button"><X size={17} /></button>
             </div>
             <div className="flex-1 overflow-y-auto p-5">{sidebar}</div>
             <div className="border-t border-[#e3eae0] p-4">
               <button className="min-h-[44px] w-full rounded-full bg-[#173d28] text-[13px] font-extrabold text-white" onClick={() => setMobileFilters(false)} type="button">Show {data?.total ?? ""} results</button>
             </div>
-          </div>
-        </div>
+        </Dialog>
       )}
     </div>
   );

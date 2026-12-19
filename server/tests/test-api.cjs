@@ -1,7 +1,7 @@
 /* End-to-end acceptance against the independent Express API + Mongo replica set.
  * Set ADMIN_EMAIL and ADMIN_PASSWORD for an existing admin. Can also be run
  * through the Next.js /api proxy with TEST_URL=http://localhost:3000. */
-const assert=require('node:assert/strict');const sharp=require('sharp');const {randomUUID}=require('crypto');
+const assert=require('node:assert/strict');const sharp=require('sharp');const {randomUUID}=require('crypto');const {MongoClient,ObjectId}=require('mongodb');
 require('dotenv').config({ path: require('node:path').join(__dirname, '../.env') });
 const base=process.env.TEST_URL||'http://127.0.0.1:4000';const uuid=randomUUID().slice(0,8);const qaClientIp=`198.18.${parseInt(uuid.slice(0,2),16)}.${parseInt(uuid.slice(2,4),16)}`;let admin='',customer='';let count=0;
 async function call(path,{method='GET',body,cookie='',status=200,form,origin}={}){
@@ -106,5 +106,58 @@ const check=(condition,label)=>{assert(condition,label);console.log(`PASS ${++co
   const deleted=(await call(`/api/admin/products/${created.id}`,{method:'DELETE',cookie:admin})).data;check(deleted.archived&&!(await call('/api/products?brand=QA%20Brand')).data.items.some(x=>x.id===created.id),'product with historical requests archived, not exposed publicly');
   await call('/api/admin/dashboard',{cookie:customer,status:401});await call('/api/payments/webhook',{method:'POST',body:{},status:health.payments.webhookReady?401:503});
   check(true,'password reset revokes old sessions; unsigned webhook fails closed');
+
+  // --- Hardening checks (H-02..H-05): order concurrency, expiry, unpaid cap, proxy-aware limits ---
+  const buyer=(await call('/api/auth/login',{method:'POST',body:{email:cEmail,password:'NewStrongPassword123!'}})).cookie;
+  const rawPost=(path,cookie,body={},ip=qaClientIp)=>fetch(`${base}${path}`,{method:'POST',headers:{'X-Forwarded-For':ip,Cookie:cookie,'Content-Type':'application/json'},body:JSON.stringify(body)}).then(async r=>({status:r.status,data:await r.json().catch(()=>({}))}));
+  const orderProduct={...product,name:`DEMO · QA Order Tyre ${uuid}`,sku:`QA-ORD-${uuid}`,stockQty:30,pricePaise:120000,images:[],featured:false};
+  const orderProductCreated=(await call('/api/admin/products',{method:'POST',cookie:admin,body:orderProduct,status:201})).data.product;
+  const address={name:'QA Customer',phone:'918300000000',email:cEmail,line1:'QA Flat 1',line2:'',city:'Mumbai',state:'Maharashtra',pincode:'400080',landmark:''};
+  const orderBody={items:[{productId:orderProductCreated.id,quantity:1}],address,paymentMethod:'upi',notes:''};
+  const placeOrder=()=>call('/api/orders',{method:'POST',cookie:buyer,body:orderBody,status:201});
+  const o1=(await placeOrder()).data.order;
+  const starts=await Promise.all([rawPost(`/api/orders/${o1.orderId}/payment`,buyer),rawPost(`/api/orders/${o1.orderId}/payment`,buyer)]);
+  check(starts.every(x=>x.status===200&&x.data.payment?.mode==='demo'&&x.data.payment?.amountPaise===120000),'parallel payment start returns one idempotent pending payment');
+  const payRace=await Promise.all([rawPost(`/api/orders/${o1.orderId}/payment/demo`,buyer),rawPost(`/api/orders/${o1.orderId}/payment/demo`,buyer)]);
+  check(payRace.map(x=>x.status).sort().join(',')==='200,409','parallel payment verification accepts exactly one winner');
+  const o2=(await placeOrder()).data.order;
+  await rawPost(`/api/orders/${o2.orderId}/payment`,buyer);
+  const cancelPayRace=await Promise.all([rawPost(`/api/orders/${o2.orderId}/cancel`,buyer,{reason:'QA race cancel'}),rawPost(`/api/orders/${o2.orderId}/payment/demo`,buyer)]);
+  const o2Final=(await call(`/api/orders/${o2.orderId}`,{cookie:buyer})).data.order;
+  check(cancelPayRace.map(x=>x.status).sort().join(',')==='200,409' && (o2Final.paymentStatus==='paid' ? o2Final.status==='confirmed' : o2Final.status==='cancelled'&&!o2Final.stockReserved),'concurrent cancel and payment leave one consistent final state');
+  const o3=(await placeOrder()).data.order;
+  const stockBeforeExpiry=(await call(`/api/products/${orderProductCreated.slug}`)).data.product.stockQty;
+  const mongo=new MongoClient(process.env.MONGODB_URI);await mongo.connect();
+  const testDb=mongo.db(process.env.MONGODB_DB||'jmtyres');
+  const windowMinutes=Math.max(5,Number(process.env.ORDER_PAYMENT_WINDOW_MINUTES||30)||30);
+  await testDb.collection('orders').updateOne({orderId:o3.orderId},{$set:{createdAt:new Date(Date.now()-(windowMinutes+1)*60000)}});
+  const o3Expired=(await call(`/api/orders/${o3.orderId}`,{cookie:buyer})).data.order;
+  const stockAfterExpiry=(await call(`/api/products/${orderProductCreated.slug}`)).data.product.stockQty;
+  const expiryAudit=await testDb.collection('audit_logs').findOne({type:'expire_order',orderId:new ObjectId(o3Expired.id)});
+  check(o3Expired.status==='cancelled'&&o3Expired.stockReserved===false&&stockAfterExpiry===stockBeforeExpiry+1&&!!expiryAudit,'stale unpaid online order expires, restores stock and writes an audit entry');
+  const maxActive=Math.max(1,Number(process.env.MAX_ACTIVE_UNPAID_ORDERS||5)||5);
+  if (maxActive<=10) {
+    const capOrders=[];
+    for (let i=0;i<maxActive;i+=1) capOrders.push((await placeOrder()).data.order);
+    const capped=await rawPost('/api/orders',buyer,orderBody);
+    check(capped.status===409&&/unpaid online orders/.test(capped.data.error||''),'active unpaid online order cap blocks new unpaid orders');
+    for (const order of capOrders) await rawPost(`/api/orders/${order.orderId}/cancel`,buyer,{reason:'QA cap cleanup'});
+  }
+  await mongo.close();
+  await call(`/api/admin/products/${orderProductCreated.id}`,{method:'DELETE',cookie:admin});
+  const rlEmail=`ratelimit-${uuid}@jmtyres.test`;
+  const rlStatuses=[];
+  for (let i=0;i<11;i+=1) {
+    const r=await fetch(`${base}/api/auth/login`,{method:'POST',headers:{'X-Forwarded-For':`198.51.100.${i+1}`,'Content-Type':'application/json'},body:JSON.stringify({email:rlEmail,password:'wrong-password'})});
+    rlStatuses.push(r.status);
+  }
+  check(rlStatuses.slice(0,10).every(s=>s===401)&&rlStatuses[10]===429,'login limit is enforced per account across different client IPs');
+  const otpStatuses=[];
+  for (let i=0;i<6;i+=1) {
+    const r=await fetch(`${base}/api/auth/otp/request`,{method:'POST',headers:{'X-Forwarded-For':`198.51.100.${200+i}, 203.0.113.202`,'Content-Type':'application/json'},body:JSON.stringify({phone:`91990000${String(1000+i).padStart(4,'0')}`})});
+    otpStatuses.push(r.status);
+  }
+  const freshIp=await fetch(`${base}/api/auth/otp/request`,{method:'POST',headers:{'X-Forwarded-For':'198.51.100.250, 203.0.113.203','Content-Type':'application/json'},body:JSON.stringify({phone:'919900002000'})});
+  check(otpStatuses.slice(0,5).every(s=>s===200)&&otpStatuses[5]===429&&freshIp.status===200,'trusted proxy hop count isolates client IPs and ignores spoofed left-most X-Forwarded-For');
   console.log(`\n${count} acceptance API checks passed against ${base}. QA records are DEMO and intentionally archived.\n`);
 })().catch(error=>{console.error('FAIL:',error);process.exit(1);});

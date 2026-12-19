@@ -19,6 +19,7 @@ export const metadata = {
   title: "Tyre & Wheel Services in Mulund West | J.M. Tyre Services",
   description:
     "Explore tyre fitting, puncture help, wheel alignment and balancing at J.M. Tyre Services in Mulund West. Confirm services, pricing and visit timing directly with the shop.",
+  alternates: { canonical: "/services" },
 };
 
 const visitSteps = [

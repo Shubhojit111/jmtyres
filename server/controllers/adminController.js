@@ -19,7 +19,8 @@ export async function seedDemo(req,res) {
 }
 export async function notifications(_req,res) {
   const db=await getDb();
-  const docs=await notificationLogs(db).find().sort({createdAt:-1}).limit(70).toArray();
+  // Explicit projection: never leak internal fields or future sensitive payloads.
+  const docs=await notificationLogs(db).find({},{projection:{key:1,channel:1,recipient:1,subject:1,message:1,link:1,status:1,error:1,createdAt:1,updatedAt:1}}).sort({createdAt:-1}).limit(70).toArray();
   send(res,{items:docs.map(({_id,...fields})=>({id:String(_id),...fields}))});
 }
 export async function audit(_req,res) {

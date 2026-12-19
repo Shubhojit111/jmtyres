@@ -15,7 +15,7 @@ export default function ProductCard({ product }) {
       <div className="relative overflow-hidden bg-[#eef3ec]">
         <a aria-label={`View ${product.name}`} className="block aspect-[4/3] overflow-hidden" href={`/tyres/${product.slug}`}>
           {photo ? (
-            <img alt={photo.alt || product.name} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" loading="lazy" src={photo.url} />
+            <img alt={photo.alt || product.name} className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.04]" height={360} loading="lazy" src={photo.url} width={480} />
           ) : (
             <span className="flex h-full items-center justify-center px-4 text-center text-[12px] font-semibold text-[#5c7461]">Product photo coming soon</span>
           )}

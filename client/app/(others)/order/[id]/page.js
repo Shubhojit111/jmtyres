@@ -6,16 +6,18 @@ export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Order details | J.M. Tyres",
+  robots: { index: false, follow: false },
 };
 
 export default async function OrderPage({ params }) {
+  const { id } = await params;
   const actor = await getSessionUser();
-  if (!["customer", "admin"].includes(actor?.role)) {
-    redirect(`/account?next=${encodeURIComponent(`/order/${params.id}`)}`);
+  if (!["customer"].includes(actor?.role)) {
+    redirect(`/account?next=${encodeURIComponent(`/order/${id}`)}`);
   }
   let order;
   try {
-    order = await getOrder(params.id);
+    order = await getOrder(id);
   } catch (error) {
     if (error.status === 404) notFound();
     throw error;

@@ -10,7 +10,9 @@ export default function ProductGallery({ images = [], name }) {
           <img
             alt={current.alt || name}
             className="h-full w-full object-cover"
+            height={430}
             src={current.url}
+            width={640}
           />
         ) : (
           <span className="text-[13px] font-semibold text-[#637967]">
@@ -35,7 +37,10 @@ export default function ProductGallery({ images = [], name }) {
               <img
                 alt={image.alt || `Thumbnail ${i + 1}`}
                 className="h-full w-full object-cover"
+                height={66}
+                loading="lazy"
                 src={image.url}
+                width={78}
               />
             </button>
           ))}

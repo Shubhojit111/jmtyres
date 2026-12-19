@@ -37,7 +37,7 @@ export default function CartPageClient() {
           {cart.map((item) => (
             <article className="flex flex-wrap items-center gap-4 rounded-2xl border border-[#e2ebe1] bg-white p-3.5 sm:flex-nowrap" key={item.id}>
               <Link className="h-[86px] w-[104px] shrink-0 overflow-hidden rounded-xl bg-[#eef3ec]" href={`/tyres/${item.slug}`}>
-                {item.image ? <img alt={item.name} className="h-full w-full object-cover" src={item.image} /> : <span className="flex h-full items-center justify-center px-2 text-center text-[10px] text-[#617566]">No photo</span>}
+                {item.image ? <img alt={item.name} className="h-full w-full object-cover" height={86} loading="lazy" src={item.image} width={104} /> : <span className="flex h-full items-center justify-center px-2 text-center text-[10px] text-[#617566]">No photo</span>}
               </Link>
               <div className="min-w-0 flex-1">
                 <p className="text-[9.5px] font-extrabold uppercase tracking-[.13em] text-[#44734c]">{item.brand}</p>

@@ -19,8 +19,10 @@ import {
   X,
   XCircle,
 } from "lucide-react";
+import Dialog from "@/components/ui/Dialog";
 import { useStore } from "@/components/store/StoreProvider";
 import { formatINR } from "@/lib/data/money";
+import { loadRazorpay } from "@/lib/razorpay";
 import { notify } from "@/lib/toast";
 
 const ADDRESS_KEY = "jm_address_v1";
@@ -46,7 +48,7 @@ const label = "block text-[11.5px] font-bold text-[#365440]";
 
 export default function CheckoutClient() {
   const router = useRouter();
-  const { cart, cartTotalPaise, cartCount, clearCart, updateQty, removeFromCart, ready } = useStore();
+  const { cart, cartTotalPaise, cartCount, clearCart, updateQty, removeFromCart, revalidateCart, ready } = useStore();
   const [user, setUser] = useState(undefined);
   const [address, setAddress] = useState(emptyAddress);
   const [saveAddress, setSaveAddress] = useState(true);
@@ -54,13 +56,16 @@ export default function CheckoutClient() {
   const [notes, setNotes] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [cartIssues, setCartIssues] = useState([]);
   const [pendingOrder, setPendingOrder] = useState(null);
   const [paymentNotice, setPaymentNotice] = useState(null);
 
   useEffect(() => {
+    let alive = true;
     fetch("/api/auth/me", { cache: "no-store" })
       .then((r) => r.json())
       .then((data) => {
+        if (!alive) return;
         if (!data.user) {
           router.replace(`/account?next=${encodeURIComponent("/checkout")}`);
           return;
@@ -76,27 +81,52 @@ export default function CheckoutClient() {
           email: saved?.email || data.user.email || "",
         });
       })
-      .catch(() => router.replace(`/account?next=${encodeURIComponent("/checkout")}`));
+      .catch(() => { if (alive) router.replace(`/account?next=${encodeURIComponent("/checkout")}`); });
+    return () => { alive = false; };
   }, [router]);
+
+  // Prices and stock can change after items were added; re-check on mount and
+  // whenever the tab regains focus so the displayed total matches the server (M-14).
+  useEffect(() => {
+    if (!ready) return;
+    let alive = true;
+    const check = async () => {
+      const result = await revalidateCart();
+      if (alive) setCartIssues(result.issues);
+    };
+    check();
+    const onFocus = () => { check(); };
+    window.addEventListener("focus", onFocus);
+    return () => {
+      alive = false;
+      window.removeEventListener("focus", onFocus);
+    };
+  }, [ready, revalidateCart]);
 
   const change = (key, value) => setAddress((prev) => ({ ...prev, [key]: value }));
   const cod = paymentMethod === "cod";
   const total = cartTotalPaise;
+  const stockOk = cart.every((item) => Number(item.stockQty) > 0 && item.qty <= Number(item.stockQty));
 
   const canSubmit = useMemo(
-    () => cart.length > 0 && address.name && address.phone && address.line1 && address.city && address.state && /^\d{6}$/.test(address.pincode),
-    [cart.length, address],
+    () => cart.length > 0 && stockOk && address.name && address.phone && address.line1 && address.city && address.state && /^\d{6}$/.test(address.pincode),
+    [cart.length, stockOk, address],
   );
 
   async function placeOrder(event) {
     event.preventDefault();
     setError("");
     if (!canSubmit) {
-      setError("Fill your delivery details, including a 6-digit PIN code.");
+      setError("Fill your delivery details, including a 6-digit PIN code, and remove any out-of-stock items.");
       return;
     }
     setBusy(true);
     try {
+      const check = await revalidateCart();
+      if (check.changed) {
+        setCartIssues(check.issues);
+        throw Error("Your cart was updated with current prices or stock. Review the total and place the order again.");
+      }
       const payload = {
         items: cart.map((item) => ({ productId: item.id, quantity: item.qty })),
         address,
@@ -160,15 +190,7 @@ export default function CheckoutClient() {
   }
 
   async function openRazorpay(order, payment) {
-    if (!window.Razorpay) {
-      await new Promise((resolve, reject) => {
-        const script = document.createElement("script");
-        script.src = "https://checkout.razorpay.com/v1/checkout.js";
-        script.onload = resolve;
-        script.onerror = () => reject(Error("Razorpay checkout could not load. Check your connection and try again."));
-        document.body.appendChild(script);
-      });
-    }
+    await loadRazorpay();
     let outcome = "";
     const rzp = new window.Razorpay({
       key: payment.keyId,
@@ -254,6 +276,14 @@ export default function CheckoutClient() {
       </div>
 
       {error && <p className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3.5 text-[12px] font-semibold text-red-800" role="alert">{error}</p>}
+      {cartIssues.length > 0 && (
+        <div aria-live="polite" className="mt-4 rounded-xl border border-[#e6d6ad] bg-[#fdf8ea] p-3.5 text-[12px] font-semibold text-[#7a5714]">
+          <strong className="block">Your cart was refreshed from the live catalogue:</strong>
+          <ul className="mt-1 list-disc space-y-0.5 pl-5 font-medium">
+            {cartIssues.map((issue, index) => <li key={`${issue.id}-${issue.type}-${index}`}>{issue.message}</li>)}
+          </ul>
+        </div>
+      )}
 
       <form className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_360px]" onSubmit={placeOrder}>
         <div className="space-y-5">
@@ -307,7 +337,7 @@ export default function CheckoutClient() {
             {cart.map((item) => (
               <li className="flex gap-2.5" key={item.id}>
                 <span className="h-[48px] w-[56px] shrink-0 overflow-hidden rounded-lg bg-[#e7eee4]">
-                  {item.image ? <img alt="" className="h-full w-full object-cover" src={item.image} /> : null}
+                  {item.image ? <img alt="" className="h-full w-full object-cover" height={48} loading="lazy" src={item.image} width={56} /> : null}
                 </span>
                 <span className="min-w-0 flex-1">
                   <strong className="block truncate text-[11.5px] font-extrabold">{item.name}</strong>
@@ -343,16 +373,12 @@ export default function CheckoutClient() {
       </form>
 
       {paymentNotice && (
-        <div
-          aria-modal="true"
-          className="fixed inset-0 z-[130] flex items-center justify-center bg-[#0d1f14]/55 px-4 backdrop-blur-sm [animation:jm-fade_.18s_ease]"
-          onClick={() => setPaymentNotice(null)}
-          role="dialog"
+        <Dialog
+          className="relative w-full max-w-[420px] rounded-[22px] border border-[#e0e9de] bg-white p-6 shadow-[0_40px_90px_-30px_rgba(11,32,20,.7)] [animation:jm-pop_.24s_cubic-bezier(.2,.8,.25,1)]"
+          labelledBy="payment-notice-title"
+          onClose={() => setPaymentNotice(null)}
+          overlayClassName="z-[130] items-center justify-center bg-[#0d1f14]/55 px-4 backdrop-blur-sm"
         >
-          <div
-            className="relative w-full max-w-[420px] rounded-[22px] border border-[#e0e9de] bg-white p-6 shadow-[0_40px_90px_-30px_rgba(11,32,20,.7)] [animation:jm-pop_.24s_cubic-bezier(.2,.8,.25,1)]"
-            onClick={(event) => event.stopPropagation()}
-          >
             <button
               aria-label="Close"
               className="absolute right-3.5 top-3.5 grid h-8 w-8 place-items-center rounded-full text-[#6b7d70] transition hover:bg-[#eef3ec] hover:text-[#153c28]"
@@ -364,7 +390,7 @@ export default function CheckoutClient() {
             <span className={`grid h-12 w-12 place-items-center rounded-full ${paymentNotice.tone === "cancelled" ? "bg-[#fdf3e2] text-[#8a5713]" : "bg-[#fbe9e8] text-[#8c2f27]"}`}>
               {paymentNotice.tone === "cancelled" ? <RotateCcw size={22} /> : <XCircle size={22} />}
             </span>
-            <h2 className="mt-4 text-[21px] font-extrabold tracking-[-.05em] text-[#112418]">
+            <h2 className="mt-4 text-[21px] font-extrabold tracking-[-.05em] text-[#112418]" id="payment-notice-title">
               {paymentNotice.tone === "cancelled" ? "Payment cancelled" : "Payment failed"}
             </h2>
             <p className="mt-2 text-[12.5px] leading-relaxed text-[#5b6f60]">
@@ -373,7 +399,8 @@ export default function CheckoutClient() {
                 : paymentNotice.message || "No payment was taken and nothing was charged. Your items are still in your cart."}
             </p>
             <p className="mt-2 text-[11.5px] text-[#6b7d70]">
-              Order <strong className="text-[#263c2c]">{paymentNotice.orderId}</strong> is saved as unpaid — you can pay later from your orders.
+              Order <strong className="text-[#263c2c]">{paymentNotice.orderId}</strong> is saved as unpaid
+              {pendingOrder?.totalPaise ? <> for <strong className="text-[#263c2c]">{formatINR(pendingOrder.totalPaise)}</strong></> : null} — you can pay later from your orders.
             </p>
             <div className="mt-5 flex flex-col gap-2">
               <button
@@ -397,8 +424,7 @@ export default function CheckoutClient() {
                 Keep shopping
               </button>
             </div>
-          </div>
-        </div>
+        </Dialog>
       )}
     </div>
   );

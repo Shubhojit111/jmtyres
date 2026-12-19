@@ -11,12 +11,14 @@ export const metadata = {
   title: "Find Tyres by Size, Brand or Vehicle | J.M. Tyres Mulund West",
   description:
     "Shop every tyre in the J.M. Tyres catalogue. Filter by tyre size, brand, category, price and stock, then buy online with delivery or fitting at Mulund West.",
+  alternates: { canonical: "/find-tyres" },
 };
 
 const value = (searchParams, key) =>
   typeof searchParams?.[key] === "string" ? searchParams[key] : "";
 
 export default async function FindTyresPage({ searchParams }) {
+  const resolvedSearchParams = (await searchParams) || {};
   const business = (await getBusiness()) || defaultBusiness;
   return (
     <>
@@ -72,19 +74,19 @@ export default async function FindTyresPage({ searchParams }) {
       {/* Results grid + filters */}
       <CatalogueClient
         initial={{
-          q: value(searchParams, "q"),
-          category: value(searchParams, "category"),
-          brand: value(searchParams, "brand"),
-          size: value(searchParams, "size"),
-          minPrice: value(searchParams, "minPrice"),
-          maxPrice: value(searchParams, "maxPrice"),
-          availability: value(searchParams, "availability"),
-          sort: value(searchParams, "sort") || "newest",
-          vehicleType: value(searchParams, "vehicleType"),
-          make: value(searchParams, "make"),
-          model: value(searchParams, "model"),
-          variant: value(searchParams, "variant"),
-          year: value(searchParams, "year"),
+          q: value(resolvedSearchParams, "q"),
+          category: value(resolvedSearchParams, "category"),
+          brand: value(resolvedSearchParams, "brand"),
+          size: value(resolvedSearchParams, "size"),
+          minPrice: value(resolvedSearchParams, "minPrice"),
+          maxPrice: value(resolvedSearchParams, "maxPrice"),
+          availability: value(resolvedSearchParams, "availability"),
+          sort: value(resolvedSearchParams, "sort") || "newest",
+          vehicleType: value(resolvedSearchParams, "vehicleType"),
+          make: value(resolvedSearchParams, "make"),
+          model: value(resolvedSearchParams, "model"),
+          variant: value(resolvedSearchParams, "variant"),
+          year: value(resolvedSearchParams, "year"),
         }}
       />
 

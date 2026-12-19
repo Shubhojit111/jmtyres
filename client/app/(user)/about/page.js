@@ -19,6 +19,7 @@ export const metadata = {
   title: "About J.M. Tyre Services | Local Tyre Shop in Mulund West",
   description:
     "Learn about J.M. Tyre Services on Goshala Road in Mulund West, Mumbai. Ask about tyres, fitting, punctures, wheel alignment and balancing.",
+  alternates: { canonical: "/about" },
 };
 
 export default async function AboutPage() {

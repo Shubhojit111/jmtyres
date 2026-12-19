@@ -2,6 +2,7 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, ArrowUpRight, CreditCard, ShieldCheck } from "lucide-react";
 import { formatDate, formatINR, statusLabel } from "@/lib/data/money";
+import { loadRazorpay } from "@/lib/razorpay";
 
 export default function RequestDetails({ id, admin = false }) {
   const [request, setRequest] = useState(null);
@@ -10,7 +11,11 @@ export default function RequestDetails({ id, admin = false }) {
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
   async function refresh() {
-    const r = await fetch(`/api/requests/${encodeURIComponent(id)}`, {
+    // Admins are not the request's customer, so they need the admin-scoped read (M-08).
+    const endpoint = admin
+      ? `/api/admin/requests/${encodeURIComponent(id)}`
+      : `/api/requests/${encodeURIComponent(id)}`;
+    const r = await fetch(endpoint, {
       cache: "no-store",
     });
     const d = await r.json().catch(() => ({}));
@@ -21,8 +26,15 @@ export default function RequestDetails({ id, admin = false }) {
     return d.request;
   }
   useEffect(() => {
-    refresh().catch((e) => setError(e.message));
-  }, [id]);
+    let alive = true;
+    setError("");
+    setRequest(null);
+    setAttempt(null);
+    setNotice("");
+    refresh().catch((e) => { if (alive) setError(e.message); });
+    return () => { alive = false; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id, admin]);
   async function run(endpoint, payload) {
     setError("");
     setNotice("");
@@ -59,16 +71,7 @@ export default function RequestDetails({ id, admin = false }) {
   }
   async function openRazorpay(payment) {
     try {
-      if (!window.Razorpay) {
-        await new Promise((resolve, reject) => {
-          const script = document.createElement("script");
-          script.src = "https://checkout.razorpay.com/v1/checkout.js";
-          script.onload = resolve;
-          script.onerror = () =>
-            reject(Error("Razorpay checkout could not load."));
-          document.body.appendChild(script);
-        });
-      }
+      await loadRazorpay();
       const rzp = new window.Razorpay({
         key: payment.keyId || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID,
         amount: payment.amountPaise,

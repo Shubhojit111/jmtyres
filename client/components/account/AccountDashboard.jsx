@@ -23,6 +23,7 @@ import { useStore } from "@/components/store/StoreProvider";
 import { useBusiness } from "@/components/store/BusinessProvider";
 import { formatDate, formatINR, statusLabel } from "@/lib/data/money";
 import { whatsappLink } from "@/lib/data/enquiry";
+import { clearLocalUserData } from "@/lib/clearUserData";
 
 /* jm_address_v1 is the single-object key that CheckoutClient reads. We keep it in
    sync with the currently-selected/ default address so checkout is unaffected. The
@@ -146,7 +147,7 @@ function OrderThumbs({ items }) {
           key={line.productId || index}
         >
           {line.image ? (
-            <img alt="" className="h-full w-full object-cover" src={line.image} />
+            <img alt="" className="h-full w-full object-cover" height={36} loading="lazy" src={line.image} width={36} />
           ) : (
             (line.brand || "Tyre").slice(0, 4)
           )}
@@ -156,7 +157,7 @@ function OrderThumbs({ items }) {
   );
 }
 
-export default function AccountDashboard({ user, onLogout }) {
+export default function AccountDashboard({ user, onLogout, onUserUpdate }) {
   const business = useBusiness();
   const { wishlist } = useStore();
 
@@ -353,6 +354,11 @@ export default function AccountDashboard({ user, onLogout }) {
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok) throw Error(data.error || "Could not save your profile.");
+      if (data.user) {
+        setProfile({ name: data.user.name || name, phone: data.user.phone || phone });
+        onUserUpdate?.(data.user);
+        window.dispatchEvent(new Event("jm-auth-changed"));
+      }
       setProfileNotice({ type: "success", text: "Profile saved." });
     } catch (error) {
       setProfileNotice({ type: "error", text: error.message });
@@ -363,6 +369,8 @@ export default function AccountDashboard({ user, onLogout }) {
 
   async function signOut() {
     await fetch("/api/auth/logout", { method: "POST" });
+    clearLocalUserData();
+    window.dispatchEvent(new Event("jm-auth-changed"));
     onLogout();
     window.location.assign("/account");
   }
