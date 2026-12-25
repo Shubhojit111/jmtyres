@@ -11,14 +11,18 @@ import {
   PanelLeftClose,
   PanelLeftOpen,
   PencilRuler,
+  RefreshCw,
   ShieldCheck,
   ShoppingBag,
+  Stethoscope,
   Store,
   Users,
 } from "lucide-react";
 import Assets from "@/assets/Assets";
 import AdminDashboard from "./Dashboard";
 import AdminProducts from "./Products";
+import AdminOemSync from "./OemSync";
+import AdminProductDoctor from "./ProductDoctor";
 import AdminOrders from "./Orders";
 import AdminRequests from "./Requests";
 import AdminEnquiries from "./Enquiries";
@@ -35,6 +39,8 @@ const groups = [
     "Inventory",
     [
       ["products", "Products & stock", Boxes],
+      ["oem-sync", "OEM sync", RefreshCw],
+      ["product-doctor", "Product Doctor", Stethoscope],
       ["orders", "Orders", ShoppingBag],
       ["requests", "Purchase requests", ClipboardList],
     ],
@@ -297,6 +303,10 @@ export default function AdminConsole({ section = "overview" }) {
                 <AdminDashboard />
               ) : section === "products" ? (
                 <AdminProducts />
+              ) : section === "oem-sync" ? (
+                <AdminOemSync />
+              ) : section === "product-doctor" ? (
+                <AdminProductDoctor />
               ) : section === "orders" ? (
                 <AdminOrders />
               ) : section === "requests" ? (

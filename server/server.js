@@ -4,6 +4,7 @@ import app from './app.js';
 import { env, validateEnvironment } from './config/env.js';
 import { connectDatabase, closeDatabase } from './config/db.js';
 import { expireStaleOrders } from './services/orderService.js';
+import { startOemSyncScheduler, stopOemSyncScheduler } from './services/oemSync/scheduler.js';
 
 let server;
 let expiryTimer;
@@ -17,6 +18,7 @@ try {
   // Release stock held by abandoned online orders (also swept lazily on reads).
   expiryTimer=setInterval(()=>{expireStaleOrders().catch(error=>console.error('Order expiry sweep failed',error));},5*60000);
   expiryTimer.unref?.();
+  startOemSyncScheduler();
   console.log(`J.M. Tyres Express API listening on 0.0.0.0:${env.port}`);
 } catch(error) {
   console.error('Backend startup failed:',error);
@@ -30,6 +32,7 @@ async function shutdown(signal) {
   shuttingDown=true;
   try {
     if (expiryTimer) clearInterval(expiryTimer);
+    stopOemSyncScheduler();
     if (server) await new Promise((resolve,reject)=>server.close(error=>error?reject(error):resolve()));
     await closeDatabase();
     console.log(`J.M. Tyres API stopped after ${signal}.`);

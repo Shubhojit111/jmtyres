@@ -28,12 +28,19 @@ const image = z.object({
 export const productSchema = z.object({
   name:text(120),sku:z.string().trim().min(2).max(64).regex(/^[a-zA-Z0-9._-]+$/),
   brand:text(60),category:text(60),description:text(3500),
-  pricePaise:z.coerce.number().int().min(100).max(200000000),
+  pricePaise:z.coerce.number().int().min(0).max(200000000),
+  mrpPaise:z.coerce.number().int().min(0).max(200000000).optional(),
+  contactOnly:z.boolean().default(false),
+  priceLocked:z.boolean().default(false),
+  warrantyYears:z.coerce.number().int().min(0).max(20).optional(),
   stockQty:z.coerce.number().int().min(0).max(100000),
   images:z.array(image).max(8).default([]),tyre,
   compatibility:z.array(compatibility).max(150).default([]),
   active:z.boolean().default(true),isDemo:z.boolean().default(false),featured:z.boolean().default(false),
-}).strict();
+}).strict().refine(value => value.contactOnly || value.pricePaise >= 100, {
+  message: 'Enter a price of at least ₹1 (or mark as contact-only).',
+  path: ['pricePaise'],
+});
 export const finderSchema = z.object({
   method:z.enum(['size','vehicle']),
   width:z.coerce.number().int().min(60).max(450).optional(),
