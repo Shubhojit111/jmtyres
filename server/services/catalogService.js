@@ -4,8 +4,12 @@ import { ApiError, escapeRegex, parse, safeInt } from '../utils/validation.js';
 
 export const formatSize = tyre => `${tyre.width}/${tyre.aspectRatio} R${tyre.rimDiameter}`;
 export function publicProduct(p) {
+  const contactOnly = !!p.contactOnly || !p.pricePaise;
   return { id:String(p._id), slug:p.slug, sku:p.sku, name:p.name, brand:p.brand, category:p.category,
-    description:p.description, images:p.images || [], pricePaise:p.pricePaise, stockQty:p.stockQty, stockStatus:p.stockQty === 0 ? 'Out of Stock' : 'Available',
+    description:p.description, images:p.images || [], pricePaise:p.pricePaise, mrpPaise:p.mrpPaise || p.pricePaise,
+    contactOnly, priceLocked:!!p.priceLocked, warrantyYears:p.warrantyYears ?? null,
+    sourceType:p.sourceType || 'manual',
+    stockQty:p.stockQty, stockStatus:contactOnly ? 'Contact for price' : p.stockQty === 0 ? 'On Order' : 'Available',
     tyre:p.tyre, compatibility:p.compatibility || [], active:p.active, isDemo:!!p.isDemo, featured:!!p.featured, createdAt:p.createdAt, updatedAt:p.updatedAt };
 }
 export async function listProducts(query) {

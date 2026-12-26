@@ -2,6 +2,7 @@ import { env } from '../config/env.js';
 import { ApiError } from '../utils/validation.js';
 
 const allowed = [
+  'https://jm-tyres-new.revexconsultancy.workers.dev',
   env.frontendOrigin,
   ...env.trustedOrigins,
   ...(env.production ? [] : [

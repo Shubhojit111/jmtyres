@@ -120,6 +120,9 @@ export async function createOrder(customer, input) {
       if (!id) throw new ApiError(400, 'One of the selected products is invalid.');
       const product = await products(db).findOne({ _id: id, active: true }, { session });
       if (!product) throw new ApiError(404, 'A selected tyre is no longer available.');
+      if (product.contactOnly || !product.pricePaise || product.pricePaise < 100) {
+        throw new ApiError(409, `${product.name} is priced on request — please submit a quote enquiry instead.`);
+      }
       if (product.stockQty < quantity) throw new ApiError(409, `${product.name} only has ${product.stockQty} in stock.`);
       validated.set(productId, product);
     }

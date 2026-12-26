@@ -1,0 +1,27 @@
+import { Router } from 'express';
+import * as oem from '../controllers/adminOemSyncController.js';
+import { jsonBody } from '../middleware/validationMiddleware.js';
+import { multipartBody, parseUpload } from '../middleware/uploadMiddleware.js';
+import { asyncRoute } from '../utils/http.js';
+
+const router = Router();
+router.get('/', asyncRoute(oem.overview));
+router.get('/review', asyncRoute(oem.reviewCatalog));
+router.get('/review/export', asyncRoute(oem.exportUnpriced));
+router.get('/review/export-unpriced', asyncRoute(oem.exportUnpriced));
+router.get('/review/check-images/status', oem.getImageCheckStatus);
+router.post('/review/check-images', jsonBody, asyncRoute(oem.checkReviewImages));
+router.post('/review/ban-image', jsonBody, asyncRoute(oem.banPlaceholderImage));
+router.patch('/review/:id', jsonBody, asyncRoute(oem.patchReviewItem));
+router.post('/review/:id/image-failure', jsonBody, asyncRoute(oem.reportReviewImageFailure));
+router.delete('/review/:id', asyncRoute(oem.deleteReviewItem));
+router.post('/run', jsonBody, asyncRoute(oem.run));
+router.get('/price-sheet/template', oem.priceSheetTemplate);
+router.post('/price-sheet', multipartBody, parseUpload, asyncRoute(oem.uploadPriceSheet));
+router.patch('/settings', jsonBody, asyncRoute(oem.patchSettings));
+router.patch('/warranty', jsonBody, asyncRoute(oem.patchWarranty));
+router.post('/warranty/check', jsonBody, asyncRoute(oem.checkWarranty));
+router.post('/webhook/test', jsonBody, asyncRoute(oem.testWebhook));
+router.patch('/alerts', jsonBody, asyncRoute(oem.patchAlert));
+router.patch('/alerts/:id', jsonBody, asyncRoute(oem.patchAlert));
+export default router;

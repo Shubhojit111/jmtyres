@@ -11,6 +11,7 @@ import requestRoutes from './adminRequestRoutes.js';
 import enquiryRoutes from './adminEnquiryRoutes.js';
 import customerRoutes from './adminCustomerRoutes.js';
 import orderRoutes from './adminOrderRoutes.js';
+import oemSyncRoutes from './adminOemSyncRoutes.js';
 
 const router=Router();
 router.use(requireAdmin);
@@ -18,8 +19,8 @@ router.use(requireAdmin);
 // credential stuffing, runaway clients and scripted scraping. Reads get a
 // generous budget (a dashboard page load issues several GETs), writes a
 // tighter one — a shop owner never performs 60 mutations in an hour.
-const readLimit=rateLimit(req=>`admin-read:${req.actor?._id||'unknown'}`,600);
-const writeLimit=rateLimit(req=>`admin-write:${req.actor?._id||'unknown'}`,60);
+const readLimit=rateLimit(req=>`admin-read:${req.actor?._id||'unknown'}`,2400);
+const writeLimit=rateLimit(req=>`admin-write:${req.actor?._id||'unknown'}`,240);
 router.use((req,res,next)=>(req.method==='GET'?readLimit:writeLimit)(req,res,next));
 router.get('/settings',settings);
 router.get('/health',asyncRoute(healthDetailed));
@@ -29,6 +30,7 @@ router.use('/content',contentRoutes);
 router.use('/products',productRoutes);
 router.use('/requests',requestRoutes);
 router.use('/orders',orderRoutes);
+router.use('/oem-sync',oemSyncRoutes);
 router.use('/enquiries',enquiryRoutes);
 router.use('/customers',customerRoutes);
 router.get('/notifications',asyncRoute(notifications));
