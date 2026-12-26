@@ -16,53 +16,60 @@ export default function FeaturedCatalogue({ content }) {
       .catch((e) => setError(e.message));
   }, []);
   return (
-    <section
-      aria-labelledby="featured-heading"
-      className="w-full rounded-[22px] bg-[#edf3ec] px-6 py-9 sm:px-9"
-    >
-      <div className="flex flex-wrap items-end justify-between gap-6">
-        <div>
-          <span className="rounded-full bg-[#dce9db] px-3 py-1 text-[10px] font-extrabold uppercase tracking-wide text-[#244b30]">
+    <section aria-labelledby="featured-heading" className="w-full">
+      <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1.5">
+          <span className="shrink-0 rounded-full bg-[#e0ebdb] px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[.08em] text-[#244b30] sm:px-3 sm:text-[10px]">
             From the catalogue
           </span>
           <h2
-            className="mt-4 text-[32px] font-extrabold leading-tight tracking-[-.075em] sm:text-[42px] max-[720px]:!text-[26px]"
+            className="text-[21px] font-extrabold leading-[1.05] tracking-[-.07em] sm:text-[34px]"
             id="featured-heading"
           >
             {content?.catalogueHeading || "Explore available tyres"}
           </h2>
-          <p className="mt-2 max-w-[610px] text-[13px] leading-relaxed text-[#49604f]">
-            {content?.catalogueDescription ||
-              "Browse tyre sizes and product details entered by the shop."}
-          </p>
         </div>
-        <a
-          className="inline-flex min-h-[42px] items-center gap-2 rounded-full bg-[#173e29] px-5 text-[12px] font-extrabold text-white hover:bg-[#2b6542]"
-          href="/find-tyres"
-        >
-          Browse all tyres <ArrowUpRight aria-hidden="true" size={16} />
-        </a>
+        <p className="hidden max-w-[330px] text-right text-[12px] leading-relaxed text-[#49604f] sm:block">
+          {content?.catalogueDescription ||
+            "Browse tyre sizes and product details entered by the shop."}
+        </p>
       </div>
       {data?.items?.some((item) => item.isDemo) && (
-        <p className="mt-5 rounded-lg border border-[#bbd3bb] bg-white px-4 py-3 text-[12px] font-semibold text-[#36563b]">
+        <p className="mt-4 rounded-lg border border-[#bbd3bb] bg-white px-4 py-2.5 text-[11px] font-semibold text-[#36563b] sm:text-[12px]">
           Demo catalogue: sample names, stock, prices and images are for testing
           only, not actual J.M. Tyres inventory or quotes.
         </p>
       )}
       {data?.items?.length ? (
-        <div className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <div className="no-scrollbar mt-4 flex snap-x gap-3 overflow-x-auto pb-2 sm:mt-5 sm:gap-3.5 xl:grid xl:grid-cols-4 xl:overflow-visible xl:pb-0">
           {data.items.map((item) => (
-            <ProductCard key={item.id} product={item} />
+            <div
+              className="w-[260px] shrink-0 snap-start sm:w-[280px] xl:w-auto"
+              key={item.id}
+            >
+              <ProductCard product={item} />
+            </div>
           ))}
         </div>
       ) : (
-        <div className="mt-6 rounded-2xl bg-white p-8 text-[13px] text-[#526857]">
+        <div className="mt-5 py-6 text-[13px] text-[#526857]">
           {error ||
             (data
               ? "No products have been added yet. The owner can add them in the admin panel."
               : "Loading current catalogue…")}
         </div>
       )}
+      <div className="mt-4 flex items-center justify-between gap-3 border-t border-[#d8e5d7] pt-4 sm:mt-5">
+        <span className="text-[11px] font-semibold text-[#49604f] sm:text-[12px]">
+          See full sizes, pricing &amp; stock
+        </span>
+        <a
+          className="inline-flex min-h-[38px] shrink-0 items-center gap-2 rounded-full bg-[#173e29] px-4 text-[11px] font-extrabold text-white transition hover:bg-[#2b6542] sm:min-h-[40px] sm:px-5 sm:text-[12px]"
+          href="/find-tyres"
+        >
+          Explore all tyres <ArrowUpRight aria-hidden="true" size={15} />
+        </a>
+      </div>
     </section>
   );
 }

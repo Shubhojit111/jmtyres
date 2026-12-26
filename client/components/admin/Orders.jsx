@@ -4,14 +4,24 @@ import {
   ArrowUpRight,
   Banknote,
   CheckCircle2,
+  FileText,
   MapPin,
   PackageCheck,
   RotateCcw,
   Search,
   ShoppingBag,
+  X,
 } from "lucide-react";
 import { api } from "./api";
 import { formatDate, formatINR, statusLabel } from "@/lib/data/money";
+import InvoiceModal from "@/components/ui/InvoiceModal";
+
+const CANCEL_REASONS = [
+  "Requested item is out of stock",
+  "Customer requested cancellation",
+  "Payment not verified or failed",
+  "Unable to confirm fitment or delivery slot",
+];
 
 const statuses = ["placed", "confirmed", "packed", "shipped", "delivered", "cancelled"];
 const tone = {
@@ -33,6 +43,10 @@ export default function AdminOrders() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [invoiceOrder, setInvoiceOrder] = useState(null);
+  const [cancelModal, setCancelModal] = useState(false);
+  const [cancelPreset, setCancelPreset] = useState(CANCEL_REASONS[0]);
+  const [customReason, setCustomReason] = useState("");
 
   async function load(nextPage = page) {
     try {
@@ -121,24 +135,37 @@ export default function AdminOrders() {
       <div className="mt-5 grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(380px,1.05fr)]">
         <div className="space-y-2.5">
           {data?.items?.map((item) => (
-            <button
-              className={`flex w-full flex-wrap items-center gap-3 rounded-2xl border p-4 text-left transition-all ${order?.orderId === item.orderId ? "border-[#4b8a5b] bg-[#edf6eb] shadow-sm" : "border-[#deebde] bg-white hover:border-[#94b999]"}`}
+            <div
+              className={`flex items-center gap-2 rounded-2xl border p-3 transition-all ${order?.orderId === item.orderId ? "border-[#4b8a5b] bg-[#edf6eb] shadow-sm" : "border-[#deebde] bg-white hover:border-[#94b999]"}`}
               key={item.orderId}
-              onClick={() => choose(item.orderId)}
-              type="button"
             >
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e3efe2] text-[#174129]"><PackageCheck size={17} /></span>
-              <span className="min-w-0 flex-1">
-                <strong className="block truncate text-[13px] font-extrabold text-[#162d1e]">{item.orderId}</strong>
-                <span className="mt-0.5 block truncate text-[11.5px] text-[#5f7864]">{item.address?.name} · {item.address?.phone}</span>
-                <small className="mt-0.5 block text-[10.5px] text-[#6a806f]">{formatDate(item.createdAt)} · {item.items?.length || 0} {item.items?.length === 1 ? "item" : "items"} · {item.paymentMethod?.toUpperCase()}</small>
-              </span>
-              <span className="text-right">
-                <strong className="block text-[12.5px]">{formatINR(item.totalPaise)}</strong>
-                <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[9.5px] font-extrabold ${tone[item.status] || tone.placed}`}>{statusLabel(item.status)}</span>
-              </span>
-              <ArrowUpRight aria-hidden="true" className="shrink-0 text-[#497556]" size={16} />
-            </button>
+              <button
+                className="flex min-w-0 flex-1 flex-wrap items-center gap-3 rounded-xl px-1 py-1 text-left"
+                onClick={() => choose(item.orderId)}
+                type="button"
+              >
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#e3efe2] text-[#174129]"><PackageCheck size={17} /></span>
+                <span className="min-w-0 flex-1">
+                  <strong className="block truncate text-[13px] font-extrabold text-[#162d1e]">{item.orderId}</strong>
+                  <span className="mt-0.5 block truncate text-[11.5px] text-[#5f7864]">{item.address?.name} · {item.address?.phone}</span>
+                  <small className="mt-0.5 block text-[10.5px] text-[#6a806f]">{formatDate(item.createdAt)} · {item.items?.length || 0} {item.items?.length === 1 ? "item" : "items"} · {item.paymentMethod?.toUpperCase()}</small>
+                </span>
+                <span className="text-right">
+                  <strong className="block text-[12.5px]">{formatINR(item.invoice?.totalPaise ?? item.totalPaise)}</strong>
+                  <span className={`mt-1 inline-block rounded-full px-2 py-0.5 text-[9.5px] font-extrabold ${tone[item.status] || tone.placed}`}>{statusLabel(item.status)}</span>
+                </span>
+                <ArrowUpRight aria-hidden="true" className="shrink-0 text-[#497556]" size={16} />
+              </button>
+              <button
+                aria-label={`Open invoice for ${item.orderId}`}
+                className="grid h-9 w-9 shrink-0 place-items-center rounded-full border border-[#c7d9c6] bg-white text-[#173d28] transition hover:bg-[#eef5ec]"
+                onClick={() => setInvoiceOrder(item)}
+                title="View / edit invoice"
+                type="button"
+              >
+                <FileText aria-hidden="true" size={15} />
+              </button>
+            </div>
           ))}
           {!data && <p className="text-[12px]">Loading orders…</p>}
           {data && !data.items.length && <p className="rounded-xl bg-white p-6 text-[12px] text-[#566e5c]">No orders match these filters yet.</p>}
@@ -188,7 +215,16 @@ export default function AdminOrders() {
                   aria-label="Update order status"
                   className="h-[38px] rounded-full border border-[#c7d9c6] bg-white px-3 text-[11.5px] font-bold"
                   disabled={busy}
-                  onChange={(e) => run(`/api/admin/orders/${encodeURIComponent(order.orderId)}/status`, "PATCH", { status: e.target.value }, `Order moved to ${statusLabel(e.target.value)}.`)}
+                  onChange={(e) => {
+                    const nextStatus = e.target.value;
+                    if (nextStatus === "cancelled") {
+                      setCancelPreset(CANCEL_REASONS[0]);
+                      setCustomReason("");
+                      setCancelModal(true);
+                      return;
+                    }
+                    run(`/api/admin/orders/${encodeURIComponent(order.orderId)}/status`, "PATCH", { status: nextStatus }, `Order moved to ${statusLabel(nextStatus)}.`);
+                  }}
                   value={order.status}
                 >
                   {statuses.map((value) => <option key={value} value={value}>{statusLabel(value)}</option>)}
@@ -204,6 +240,13 @@ export default function AdminOrders() {
                   </button>
                 )}
                 {order.paymentStatus === "paid" && <span className="inline-flex items-center gap-1 text-[10.5px] font-extrabold text-[#1d6338]"><CheckCircle2 size={13} /> Paid</span>}
+                <button
+                  className="inline-flex h-[38px] items-center gap-1.5 rounded-full border border-[#c7d9c6] bg-white px-3.5 text-[11px] font-extrabold text-[#173d28] hover:bg-[#eef5ec]"
+                  onClick={() => setInvoiceOrder(order)}
+                  type="button"
+                >
+                  <FileText size={13} /> View invoice
+                </button>
               </div>
 
               <h3 className="mt-5 text-[13px] font-extrabold">Timeline</h3>
@@ -225,6 +268,140 @@ export default function AdminOrders() {
           <button className="rounded-full border border-[#c3d6c3] bg-white px-3.5 py-1.5 disabled:opacity-45" disabled={page === 1} onClick={() => setPage(page - 1)} type="button">Previous</button>
           <span>Page {page} / {data.pages}</span>
           <button className="rounded-full border border-[#c3d6c3] bg-white px-3.5 py-1.5 disabled:opacity-45" disabled={page === data.pages} onClick={() => setPage(page + 1)} type="button">Next</button>
+        </div>
+      )}
+      <InvoiceModal
+        editable
+        onClose={() => setInvoiceOrder(null)}
+        onUpdated={(updated) => {
+          setInvoiceOrder(updated);
+          setSelected((prev) => (prev ? { order: updated } : prev));
+          load();
+        }}
+        order={invoiceOrder}
+      />
+      {cancelModal && order && (
+        <div
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4 backdrop-blur-[2px]"
+          onClick={(e) => {
+            if (e.target === e.currentTarget && !busy) setCancelModal(false);
+          }}
+          role="dialog"
+        >
+          <div className="w-full max-w-[460px] rounded-2xl border border-[#d6e4d5] bg-white p-6 shadow-2xl">
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <p className="text-[10px] font-extrabold uppercase tracking-[.14em] text-[#8c2f27]">
+                  Cancel order
+                </p>
+                <h2 className="mt-1 text-[18px] font-extrabold text-[#152d1d]">
+                  Why is {order.orderId} being cancelled?
+                </h2>
+              </div>
+              <button
+                aria-label="Close cancel modal"
+                className="grid h-8 w-8 place-items-center rounded-full bg-[#f3f6f2] text-[#284430] hover:bg-[#e5ede4]"
+                disabled={busy}
+                onClick={() => setCancelModal(false)}
+                type="button"
+              >
+                <X size={15} />
+              </button>
+            </div>
+
+            <div className="mt-4 space-y-2">
+              {CANCEL_REASONS.map((reason) => (
+                <label
+                  className={`flex cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-[12.5px] font-bold transition ${
+                    cancelPreset === reason
+                      ? "border-[#8c2f27] bg-[#fdf4f3] text-[#6d201a]"
+                      : "border-[#e0ebe0] bg-white text-[#233d2b] hover:bg-[#f7faf6]"
+                  }`}
+                  key={reason}
+                >
+                  <input
+                    checked={cancelPreset === reason}
+                    className="accent-[#8c2f27]"
+                    name="cancel-reason"
+                    onChange={() => setCancelPreset(reason)}
+                    type="radio"
+                    value={reason}
+                  />
+                  <span>{reason}</span>
+                </label>
+              ))}
+              <label
+                className={`flex cursor-pointer items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-[12.5px] font-bold transition ${
+                  cancelPreset === "custom"
+                    ? "border-[#8c2f27] bg-[#fdf4f3] text-[#6d201a]"
+                    : "border-[#e0ebe0] bg-white text-[#233d2b] hover:bg-[#f7faf6]"
+                }`}
+              >
+                <input
+                  checked={cancelPreset === "custom"}
+                  className="accent-[#8c2f27]"
+                  name="cancel-reason"
+                  onChange={() => setCancelPreset("custom")}
+                  type="radio"
+                  value="custom"
+                />
+                <span>Custom reason</span>
+              </label>
+            </div>
+
+            <div className="mt-3">
+              <label
+                className="block text-[11.5px] font-bold text-[#385340]"
+                htmlFor="custom-cancel-reason"
+              >
+                Custom cancellation note {cancelPreset === "custom" ? "(required)" : "(optional)"}
+              </label>
+              <input
+                className="mt-1.5 h-[42px] w-full rounded-xl border border-[#d6e2d5] bg-white px-3 text-[12.5px] font-semibold text-[#173020] focus:border-[#8c2f27] focus:outline-none"
+                id="custom-cancel-reason"
+                maxLength={280}
+                onChange={(e) => {
+                  setCustomReason(e.target.value);
+                  if (e.target.value.trim()) setCancelPreset("custom");
+                }}
+                placeholder="Type a custom reason to notify the customer…"
+                type="text"
+                value={customReason}
+              />
+            </div>
+
+            <div className="mt-5 flex justify-end gap-2">
+              <button
+                className="h-[40px] rounded-full border border-[#d6e2d5] bg-white px-4 text-[12px] font-bold text-[#2b4934] hover:bg-[#f4f8f3]"
+                disabled={busy}
+                onClick={() => setCancelModal(false)}
+                type="button"
+              >
+                Keep order
+              </button>
+              <button
+                className="h-[40px] rounded-full bg-[#8c2f27] px-5 text-[12px] font-extrabold text-white hover:bg-[#73241d] disabled:opacity-55"
+                disabled={busy || (cancelPreset === "custom" && !customReason.trim())}
+                onClick={async () => {
+                  const finalReason =
+                    cancelPreset === "custom"
+                      ? customReason.trim()
+                      : customReason.trim() || cancelPreset;
+                  await run(
+                    `/api/admin/orders/${encodeURIComponent(order.orderId)}/status`,
+                    "PATCH",
+                    { status: "cancelled", reason: finalReason },
+                    `Order cancelled (${finalReason}).`,
+                  );
+                  setCancelModal(false);
+                }}
+                type="button"
+              >
+                {busy ? "Cancelling…" : "Confirm cancellation"}
+              </button>
+            </div>
+          </div>
         </div>
       )}
     </div>

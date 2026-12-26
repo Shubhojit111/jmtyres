@@ -1,8 +1,9 @@
 "use client";
 /**
  * BusinessProvider.jsx — the owner-editable shop facts (phone, WhatsApp, address,
- * map link, rating) served by the backend. Values default to the environment
- * settings and refresh from the API so admin-panel edits reach the public site.
+ * map link, rating, invoice logo) served by the backend. Values default to the
+ * environment settings and refresh from the API so admin-panel edits reach the
+ * public site.
  */
 import { createContext, useContext, useEffect, useState } from "react";
 import { business as fallback } from "@/lib/data/business";
@@ -14,16 +15,21 @@ export function BusinessProvider({ initial, children }) {
 
   useEffect(() => {
     let alive = true;
-    fetch("/api/content/business", { cache: "no-store" })
-      .then((response) => response.json())
-      .then((data) => {
-        if (alive && data?.business) setValue({ ...fallback, ...data.business });
-      })
-      .catch(() => {
-        /* Keep the environment defaults if the API is unreachable. */
-      });
+    const load = () =>
+      fetch("/api/content/business", { cache: "no-store" })
+        .then((response) => response.json())
+        .then((data) => {
+          if (alive && data?.business) setValue({ ...fallback, ...data.business });
+        })
+        .catch(() => {
+          /* Keep the environment defaults if the API is unreachable. */
+        });
+    load();
+    const refresh = () => load();
+    window.addEventListener("jm-business-changed", refresh);
     return () => {
       alive = false;
+      window.removeEventListener("jm-business-changed", refresh);
     };
   }, []);
 

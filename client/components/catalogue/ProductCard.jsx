@@ -23,7 +23,7 @@ export default function ProductCard({ product }) {
         <button
           aria-label={saved ? "Remove from wishlist" : "Add to wishlist"}
           aria-pressed={saved}
-          className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/70 bg-white/90 backdrop-blur transition duration-200 hover:bg-white"
+          className="absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full border border-white/70 bg-white/90 backdrop-blur transition duration-200 hover:bg-white"
           onClick={() => toggleWishlist(product)}
           type="button"
         >

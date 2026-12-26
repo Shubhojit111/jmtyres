@@ -20,13 +20,35 @@ export async function listProducts(query) {
     const term = escapeRegex(q);
     filter.$or = [{ name:{ $regex:term, $options:'i' } }, { brand:{ $regex:term, $options:'i' } }, { sku:{ $regex:term, $options:'i' } }, { 'tyre.size':{ $regex:term, $options:'i' } }];
   }
-  if (query.get('brand')) filter.brand = { $regex:`^${escapeRegex(query.get('brand').slice(0,60))}$`, $options:'i' };
-  if (query.get('category')) filter.category = { $regex:`^${escapeRegex(query.get('category').slice(0,60))}$`, $options:'i' };
-  if (query.get('size')) {
-    const match = String(query.get('size')).trim().match(/^(\d{2,3})\s*\/\s*(\d{2})\s*[- ]?\s*R?\s*(\d{2})$/i);
-    if (!match) throw new ApiError(400,'Use a tyre size such as 205/55 R16.');
-    Object.assign(filter, { 'tyre.width':Number(match[1]), 'tyre.aspectRatio':Number(match[2]), 'tyre.rimDiameter':Number(match[3]) });
+  if (query.get('brand')) {
+    const brandList = String(query.get('brand'))
+      .split(',')
+      .map((b) => b.trim().slice(0, 60))
+      .filter(Boolean)
+      .slice(0, 20);
+    if (brandList.length === 1) {
+      filter.brand = { $regex: `^${escapeRegex(brandList[0])}$`, $options: 'i' };
+    } else if (brandList.length > 1) {
+      filter.brand = {
+        $in: brandList.map((b) => new RegExp(`^${escapeRegex(b)}$`, 'i')),
+      };
+    }
   }
+  if (query.get('category')) filter.category = { $regex:`^${escapeRegex(query.get('category').slice(0,60))}$`, $options:'i' };
+  const parseSizeTerm = (raw) => {
+    const match = String(raw || '').trim().match(/^(\d{2,3})\s*\/\s*(\d{2,3})\s*[- ]?\s*R?\s*(\d{2})$/i);
+    if (!match) return null;
+    return { 'tyre.width': Number(match[1]), 'tyre.aspectRatio': Number(match[2]), 'tyre.rimDiameter': Number(match[3]) };
+  };
+  if (query.get('size')) {
+    const parsedSize = parseSizeTerm(query.get('size'));
+    if (!parsedSize) throw new ApiError(400,'Use a tyre size such as 205/55 R16.');
+    Object.assign(filter, parsedSize);
+  }
+  const sizesParam = String(query.get('sizes') || '').trim();
+  const parsedSizes = sizesParam
+    ? sizesParam.split(',').map((s) => parseSizeTerm(s)).filter(Boolean).slice(0, 8)
+    : [];
   const min = query.get('minPrice') ? Number(query.get('minPrice')) : null;
   const max = query.get('maxPrice') ? Number(query.get('maxPrice')) : null;
   if ((min !== null && (!Number.isFinite(min) || min < 0)) || (max !== null && (!Number.isFinite(max) || max < 0))) throw new ApiError(400,'Enter valid price limits.');
@@ -37,18 +59,35 @@ export async function listProducts(query) {
   const vehicleType = String(query.get('vehicleType') || '').trim().slice(0, 30);
   const make = String(query.get('make') || '').trim().slice(0, 60);
   const model = String(query.get('model') || '').trim().slice(0, 70);
-  if (vehicleType && make && model) {
-    const variant = String(query.get('variant') || '').trim().slice(0, 70);
-    const year = Number(query.get('year'));
-    filter.compatibility = {
-      $elemMatch: {
-        vehicleType,
-        make: { $regex: `^${escapeRegex(make)}$`, $options: 'i' },
-        model: { $regex: `^${escapeRegex(model)}$`, $options: 'i' },
-        ...(variant ? { variant: { $regex: `^${escapeRegex(variant)}$`, $options: 'i' } } : {}),
-        ...(Number.isInteger(year) && year >= 1950 ? { $and: [{ $or: [{ yearFrom: null }, { yearFrom: { $lte: year } }] }, { $or: [{ yearTo: null }, { yearTo: { $gte: year } }] }] } : {}),
-      },
-    };
+  const compatMatch =
+    vehicleType && make && model
+      ? {
+          compatibility: {
+            $elemMatch: {
+              vehicleType,
+              make: { $regex: `^${escapeRegex(make)}$`, $options: 'i' },
+              model: { $regex: `^${escapeRegex(model)}$`, $options: 'i' },
+              ...(String(query.get('variant') || '').trim()
+                ? { variant: { $regex: `^${escapeRegex(String(query.get('variant')).trim().slice(0, 70))}$`, $options: 'i' } }
+                : {}),
+              ...(Number.isInteger(Number(query.get('year'))) && Number(query.get('year')) >= 1950
+                ? { $and: [{ $or: [{ yearFrom: null }, { yearFrom: { $lte: Number(query.get('year')) } }] }, { $or: [{ yearTo: null }, { yearTo: { $gte: Number(query.get('year')) } }] }] }
+                : {}),
+            },
+          },
+        }
+      : null;
+
+  if (!query.get('size')) {
+    if (compatMatch && parsedSizes.length > 0) {
+      filter.$and = [...(filter.$and || []), { $or: [compatMatch, ...parsedSizes] }];
+    } else if (compatMatch) {
+      Object.assign(filter, compatMatch);
+    } else if (parsedSizes.length === 1) {
+      Object.assign(filter, parsedSizes[0]);
+    } else if (parsedSizes.length > 1) {
+      filter.$and = [...(filter.$and || []), { $or: parsedSizes }];
+    }
   }
   const page = safeInt(query.get('page'),1,1,10000);
   const limit = safeInt(query.get('limit'),12,1,48);

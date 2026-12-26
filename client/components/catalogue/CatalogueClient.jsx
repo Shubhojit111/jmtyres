@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowRight,
+  Check,
   ChevronDown,
   Filter,
   PackageSearch,
@@ -12,17 +13,19 @@ import {
 import ProductCard from "./ProductCard";
 import Dialog from "@/components/ui/Dialog";
 
-const sizePattern = /^(\d{2,3})\s*\/\s*(\d{2})\s*[- ]?\s*R?\s*(\d{2})$/i;
+const sizePattern = /^(\d{2,3})\s*\/\s*(\d{2,3})\s*[- ]?\s*R?\s*(\d{2})$/i;
 
 const emptyFilters = {
   q: "",
   category: "",
   brand: "",
   size: "",
+  sizes: "",
   minPrice: "",
   maxPrice: "",
   availability: "",
   sort: "newest",
+  vehicleQuery: "",
   vehicleType: "",
   make: "",
   model: "",
@@ -41,6 +44,7 @@ export default function CatalogueClient({ initial = {} }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [mobileFilters, setMobileFilters] = useState(false);
+  const [brandSearch, setBrandSearch] = useState("");
   const topRef = useRef(null);
 
   useEffect(() => {
@@ -134,8 +138,51 @@ export default function CatalogueClient({ initial = {} }) {
   };
   const removeFilter = (key) => change(key, emptyFilters[key]);
 
-  const activeFilters = useMemo(() => Object.entries(filters).filter(([key, value]) => value && key !== "sort"), [filters]);
-  const hasVehicleFilter = filters.vehicleType && filters.make && filters.model;
+  const activeFilters = useMemo(
+    () =>
+      Object.entries(filters).filter(
+        ([key, value]) =>
+          value &&
+          key !== "sort" &&
+          key !== "sizes" &&
+          key !== "vehicleQuery",
+      ),
+    [filters],
+  );
+  const selectedBrands = useMemo(
+    () =>
+      String(filters.brand || "")
+        .split(",")
+        .map((b) => b.trim())
+        .filter(Boolean),
+    [filters.brand],
+  );
+  const toggleBrand = (name) => {
+    const exists = selectedBrands.some(
+      (b) => b.toLowerCase() === name.toLowerCase(),
+    );
+    const next = exists
+      ? selectedBrands.filter((b) => b.toLowerCase() !== name.toLowerCase())
+      : [...selectedBrands, name];
+    change("brand", next.join(","));
+  };
+  const clearVehicle = () => {
+    setFilters((prev) => ({
+      ...prev,
+      vehicleQuery: "",
+      vehicleType: "",
+      make: "",
+      model: "",
+      variant: "",
+      year: "",
+      size: "",
+      sizes: "",
+    }));
+    setPage(1);
+  };
+  const hasVehicleFilter =
+    Boolean(filters.vehicleQuery) ||
+    Boolean(filters.vehicleType && filters.make && filters.model);
   const demo = useMemo(() => data?.items?.some((p) => p.isDemo), [data]);
 
   const sidebar = (
@@ -188,16 +235,75 @@ export default function CatalogueClient({ initial = {} }) {
         </div>
       </label>
 
-      <label className="block text-[12px] font-bold" htmlFor="catalogue-brand">
-        Brand
-        <div className="relative">
-          <select className={`${control} appearance-none pr-9`} id="catalogue-brand" onChange={(e) => change("brand", e.target.value)} value={filters.brand}>
-            <option value="">All brands</option>
-            {options.brands.map((item) => <option key={item.name} value={item.name}>{item.name}</option>)}
-          </select>
-          <ChevronDown aria-hidden="true" className="pointer-events-none absolute right-3 top-4 text-[#58705d]" size={16} />
+      <div>
+        <div className="flex items-center justify-between">
+          <span className="text-[12px] font-bold">
+            Brands {selectedBrands.length > 0 ? `(${selectedBrands.length})` : ""}
+          </span>
+          {selectedBrands.length > 0 && (
+            <button
+              className="text-[10.5px] font-extrabold text-[#2b6742] underline"
+              onClick={() => change("brand", "")}
+              type="button"
+            >
+              Clear
+            </button>
+          )}
         </div>
-      </label>
+        {options.brands.length > 6 && (
+          <input
+            aria-label="Filter brand list"
+            className="mt-1.5 h-[34px] w-full rounded-lg border border-[#d8e4d8] bg-white px-2.5 text-[11.5px] font-semibold text-[#183424] focus:border-[#3a7750] focus:outline-none"
+            onChange={(e) => setBrandSearch(e.target.value)}
+            placeholder="Search brands…"
+            type="search"
+            value={brandSearch}
+          />
+        )}
+        <div className="mt-2 max-h-[180px] space-y-1 overflow-y-auto pr-1">
+          {options.brands
+            .filter((item) =>
+              !brandSearch.trim() ||
+              item.name.toLowerCase().includes(brandSearch.trim().toLowerCase()),
+            )
+            .map((item) => {
+              const checked = selectedBrands.some(
+                (b) => b.toLowerCase() === item.name.toLowerCase(),
+              );
+              return (
+                <button
+                  aria-pressed={checked}
+                  className={`flex w-full items-center justify-between rounded-lg px-2.5 py-1.5 text-left text-[12px] font-semibold transition ${
+                    checked
+                      ? "bg-[#e3f0e2] font-extrabold text-[#163d26]"
+                      : "text-[#2a4533] hover:bg-[#eef4ed]"
+                  }`}
+                  key={item.name}
+                  onClick={() => toggleBrand(item.name)}
+                  type="button"
+                >
+                  <span className="flex min-w-0 items-center gap-2">
+                    <span
+                      className={`grid h-4 w-4 shrink-0 place-items-center rounded border ${
+                        checked
+                          ? "border-[#173d28] bg-[#173d28] text-white"
+                          : "border-[#bfd0bf] bg-white"
+                      }`}
+                    >
+                      {checked && <Check aria-hidden="true" size={11} strokeWidth={3} />}
+                    </span>
+                    <span className="truncate">{item.name}</span>
+                  </span>
+                  {item.count != null && (
+                    <span className="ml-2 text-[10px] font-bold text-[#617b67]">
+                      {item.count}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+        </div>
+      </div>
 
       <div>
         <span className="block text-[12px] font-bold">Price range (₹)</span>
@@ -219,8 +325,10 @@ export default function CatalogueClient({ initial = {} }) {
       {hasVehicleFilter && (
         <div className="rounded-xl border border-[#cfe2cf] bg-[#eef6ec] p-3 text-[11.5px] text-[#31583a]">
           <strong className="block">Vehicle match active</strong>
-          <span className="mt-1 block">{filters.vehicleType} · {filters.make} {filters.model} {filters.variant} {filters.year}</span>
-          <button className="mt-2 inline-flex items-center gap-1 font-extrabold text-[#245b38] underline" onClick={() => setFilters((prev) => ({ ...prev, vehicleType: "", make: "", model: "", variant: "", year: "" }))} type="button">
+          <span className="mt-1 block">
+            {filters.vehicleQuery || `${filters.vehicleType} · ${filters.make} ${filters.model} ${filters.variant} ${filters.year}`}
+          </span>
+          <button className="mt-2 inline-flex items-center gap-1 font-extrabold text-[#245b38] underline" onClick={clearVehicle} type="button">
             <X size={12} /> Remove vehicle filter
           </button>
         </div>
@@ -229,11 +337,12 @@ export default function CatalogueClient({ initial = {} }) {
   );
 
   return (
-    <div className="mx-auto w-full max-w-[1440px] px-5 pb-14 pt-4 sm:px-8 sm:pt-6 lg:px-10 max-[720px]:!px-6" id="catalogue" ref={topRef}>
+    <>
+      <div className="mx-auto w-full max-w-[1440px] px-5 pb-14 pt-4 sm:px-8 sm:pt-6 lg:px-10 max-[720px]:!px-6" id="catalogue" ref={topRef}>
       <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#e4ebe2] pb-5">
         <div>
           <span className="text-[10px] font-extrabold uppercase tracking-[.16em] text-[#3d7650]">Shop all tyres</span>
-          <h1 className="mt-1.5 text-[36px] font-extrabold leading-[1.02] tracking-[-.075em] sm:text-[48px]">Find your next tyre.</h1>
+          <h2 className="mt-1.5 text-[36px] font-extrabold leading-[1.02] tracking-[-.075em] sm:text-[48px]">Find your next tyre.</h2>
           <p className="mt-2 max-w-[620px] text-[13px] leading-relaxed text-[#526857]">
             Browse every product in the shop. Newest listings appear first. Filter by size, brand, budget and stock.
           </p>
@@ -325,5 +434,6 @@ export default function CatalogueClient({ initial = {} }) {
         </Dialog>
       )}
     </div>
+    </>
   );
 }

@@ -12,4 +12,5 @@ export const business = {
   rating: '5.0',
   reviewCount: 922,
   verifiedAt: '6 November 2026',
+  invoiceLogo: '',
 };

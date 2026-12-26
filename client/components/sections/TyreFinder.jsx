@@ -1,23 +1,31 @@
 /* Existing finder layout: it now only collects inputs and forwards them to the Find Tyres page. */
 "use client";
-import { ArrowUpRight, ChevronDown, ScanSearch, Search } from "lucide-react";
+import { ArrowUpRight, Car, ChevronDown, ScanSearch, Search, SlidersHorizontal } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import Assets from "@/assets/Assets";
 import SectionTag from "@/components/ui/SectionTag";
 import { useBusiness } from "@/components/store/BusinessProvider";
+import {
+  findVehicleSpec,
+  getSearchSizesForSpec,
+  searchVehicleSuggestions,
+} from "@/lib/data/vehicleTyres";
 
 const vehicleTypes = {
   car: "Car / SUV",
   bike: "Bike / scooter",
   commercial: "Commercial",
 };
-const tyreSizePattern = /^(\d{2,3})\s*\/\s*(\d{2})\s*[- ]?\s*R?\s*(\d{2})$/i;
+const tyreSizePattern = /^(\d{2,3})\s*\/\s*(\d{2,3})\s*[- ]?\s*R?\s*(\d{2})$/i;
 
 export default function TyreFinder() {
   const business = useBusiness();
   const router = useRouter();
-  const [type, setType] = useState("car"),
+  const [searchMode, setSearchMode] = useState("vehicle"),
+    [vehicleQuery, setVehicleQuery] = useState(""),
+    [showSuggestions, setShowSuggestions] = useState(false),
+    [type, setType] = useState("car"),
     [make, setMake] = useState(""),
     [model, setModel] = useState(""),
     [variant, setVariant] = useState(""),
@@ -30,6 +38,7 @@ export default function TyreFinder() {
   const [optionsError, setOptionsError] = useState("");
   const [optionsAttempt, setOptionsAttempt] = useState(0);
   const modelRef = useRef(null);
+  const vehicleQueryRef = useRef(null);
 
   useEffect(() => {
     let alive = true;
@@ -95,9 +104,37 @@ export default function TyreFinder() {
     setYear("");
     setError("");
   };
+  const vehicleSuggestions = useMemo(
+    () => searchVehicleSuggestions(vehicleQuery, 6),
+    [vehicleQuery],
+  );
+
   function onSubmit(event) {
     event.preventDefault();
     setError("");
+    if (searchMode === "vehicle") {
+      const q = vehicleQuery.trim();
+      if (!q) {
+        setError("Enter your vehicle name or model, such as Hero Splendor or Maruti Swift.");
+        vehicleQueryRef.current?.focus();
+        return;
+      }
+      const spec = findVehicleSpec(q);
+      const params = new URLSearchParams();
+      params.set("vehicleQuery", q);
+      if (spec) {
+        const sizes = getSearchSizesForSpec(spec);
+        if (sizes.length === 1) {
+          params.set("size", sizes[0]);
+        } else if (sizes.length > 1) {
+          params.set("sizes", sizes.join(","));
+        }
+      }
+      if (brand) params.set("brand", brand);
+      router.push(`/find-tyres?${params.toString()}`);
+      return;
+    }
+
     const trimmedSize = size.trim();
     const trimmedModel = model.trim();
     if (trimmedSize) {
@@ -117,6 +154,11 @@ export default function TyreFinder() {
       params.set("model", trimmedModel);
       if (variant) params.set("variant", variant);
       if (year) params.set("year", year);
+      const spec = findVehicleSpec("", make, trimmedModel);
+      if (spec) {
+        const sizes = getSearchSizesForSpec(spec);
+        if (sizes.length) params.set("sizes", sizes.join(","));
+      }
     }
     if (trimmedSize) params.set("size", trimmedSize);
     if (brand) params.set("brand", brand);
@@ -125,7 +167,7 @@ export default function TyreFinder() {
   return (
     <section
       aria-labelledby="finder-heading"
-      className="finder-section section-inset [display:grid] [grid-template-columns:minmax(0,.83fr)_minmax(0,1fr)] [align-items:stretch] [gap:clamp(22px,3vw,48px)] [margin-top:24px] [padding:clamp(26px,3.5vw,52px)] [border-radius:22px] [background:#eff4ee] max-[970px]:[grid-template-columns:1fr] max-[970px]:[gap:28px] max-[720px]:[display:flex] max-[720px]:[flex-direction:column] max-[720px]:[gap:21px] max-[720px]:[margin-top:16px] max-[720px]:[padding:20px_14px] max-[720px]:[border-radius:17px]"
+      className="finder-section section-inset [display:grid] [grid-template-columns:minmax(0,.83fr)_minmax(0,1fr)] [align-items:stretch] [gap:clamp(22px,3vw,48px)] [margin-top:24px] [padding:clamp(26px,3.5vw,52px)] [border-radius:22px] [background:#eff4ee] max-[970px]:[grid-template-columns:1fr] max-[970px]:[gap:28px] max-[720px]:[display:flex] max-[720px]:[flex-direction:column] max-[720px]:[gap:18px] max-[720px]:[margin-top:16px] max-[720px]:[padding:0] max-[720px]:[border-radius:0] max-[720px]:[background:transparent]"
       id="find-tyres"
     >
       <div className="finder-story [display:flex] [flex-direction:column] [align-items:flex-start] [min-width:0] [padding:8px_0_1px] [&_h2]:[margin:25px_0_0] [&_h2]:[font-size:clamp(36px,3.8vw,56px)] [&_h2]:[line-height:1.06] [&_h2]:[letter-spacing:-.035em] [&_h2]:[font-weight:800] [&_h2_em]:[color:#386746] [&_h2_em]:[font-style:normal] [&>p]:[max-width:485px] [&>p]:[margin:19px_0_25px] [&>p]:[color:#394d3f] [&>p]:[font-size:15px] [&>p]:[line-height:1.55] [&>p]:[font-weight:570] max-[970px]:[&>p]:[max-width:700px] max-[720px]:[padding:3px_2px_0] max-[720px]:[&_h2]:[margin-top:15px] max-[720px]:[&_h2]:[font-size:clamp(31px,8.5vw,42px)] max-[720px]:[&>p]:[margin:13px_0_0] max-[720px]:[&>p]:[font-size:12.5px]"
@@ -168,7 +210,7 @@ export default function TyreFinder() {
           <ArrowUpRight aria-hidden="true" size={16} />
         </a>
       </div>
-      <div className="finder-panel [min-width:0] [padding:clamp(22px,2.6vw,37px)] [border:1px_solid_#e0e8de] [border-radius:19px] [background:#fff] [box-shadow:0_18px_46px_rgba(23,57,31,.055)] [&_h3]:[margin:24px_0_0] [&_h3]:[font-size:clamp(26px,2.4vw,35px)] [&_h3]:[line-height:1.08] [&_h3]:[letter-spacing:-.035em] [&_h3]:[font-weight:800] max-[720px]:[padding:20px_16px] max-[720px]:[border-radius:14px] max-[720px]:[&_h3]:[margin-top:17px] max-[720px]:[&_h3]:[font-size:27px]">
+      <div className="finder-panel [min-width:0] [padding:clamp(22px,2.6vw,37px)] [border:1px_solid_#e0e8de] [border-radius:19px] [background:#fff] [box-shadow:0_18px_46px_rgba(23,57,31,.055)] [&_h3]:[margin:24px_0_0] [&_h3]:[font-size:clamp(26px,2.4vw,35px)] [&_h3]:[line-height:1.08] [&_h3]:[letter-spacing:-.035em] [&_h3]:[font-weight:800] max-[720px]:[padding:0] max-[720px]:[border:0] max-[720px]:[border-radius:0] max-[720px]:[background:transparent] max-[720px]:[box-shadow:none] max-[720px]:[&_h3]:[margin-top:14px] max-[720px]:[&_h3]:[font-size:25px]">
         <div className="finder-panel-head [display:flex] [justify-content:space-between] [flex-wrap:wrap] [gap:6px] [color:#4c7055] [font-size:9px] [letter-spacing:.12em] [font-weight:800] max-[720px]:[font-size:8px] max-[390px]:[&>span:last-child]:[display:none]">
           <span>01 / A BETTER START</span>
           <span>J.M. TYRE SERVICES · MULUND WEST</span>
@@ -194,6 +236,158 @@ export default function TyreFinder() {
           </div>
         )}
         <form noValidate onSubmit={onSubmit}>
+          {/* Search mode switcher */}
+          <div
+            aria-label="Search method"
+            className="mb-5 grid grid-cols-2 gap-1.5 rounded-full bg-[#eef3ed] p-1"
+            role="tablist"
+          >
+            <button
+              aria-selected={searchMode === "vehicle"}
+              className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-full px-3 text-[12px] font-extrabold transition ${
+                searchMode === "vehicle"
+                  ? "bg-[#1e4630] text-white shadow-sm"
+                  : "text-[#496150] hover:text-[#183824]"
+              }`}
+              onClick={() => {
+                setSearchMode("vehicle");
+                setError("");
+              }}
+              role="tab"
+              type="button"
+            >
+              <Car aria-hidden="true" size={14} />
+              Vehicle model
+            </button>
+            <button
+              aria-selected={searchMode === "manual"}
+              className={`flex min-h-[40px] items-center justify-center gap-1.5 rounded-full px-3 text-[12px] font-extrabold transition ${
+                searchMode === "manual"
+                  ? "bg-[#1e4630] text-white shadow-sm"
+                  : "text-[#496150] hover:text-[#183824]"
+              }`}
+              onClick={() => {
+                setSearchMode("manual");
+                setError("");
+              }}
+              role="tab"
+              type="button"
+            >
+              <SlidersHorizontal aria-hidden="true" size={14} />
+              Manual / size search
+            </button>
+          </div>
+
+          {searchMode === "vehicle" ? (
+            <div className="space-y-4">
+              <div className="relative">
+                <label
+                  className="block text-[12px] font-extrabold text-[#1a2a1f]"
+                  htmlFor="finder-vehicle-query"
+                >
+                  Enter your vehicle model{" "}
+                  <small className="font-semibold text-[#78857b]">
+                    e.g. Hero Splendor, Honda Activa, Maruti Swift
+                  </small>
+                </label>
+                <div className="relative mt-2">
+                  <input
+                    autoComplete="off"
+                    className="h-[49px] w-full rounded-[11px] border border-[#d6e0d6] bg-[#fbfdfa] pl-4 pr-10 text-[13px] font-semibold text-[#1c2c20] focus:border-[#4e805d] focus:outline-none"
+                    id="finder-vehicle-query"
+                    maxLength="80"
+                    onBlur={() => setTimeout(() => setShowSuggestions(false), 150)}
+                    onChange={(e) => {
+                      setVehicleQuery(e.target.value);
+                      setShowSuggestions(true);
+                      setError("");
+                    }}
+                    onFocus={() => setShowSuggestions(true)}
+                    placeholder="Type Hero Splendor, Swift, Creta, Activa…"
+                    ref={vehicleQueryRef}
+                    type="text"
+                    value={vehicleQuery}
+                  />
+                  <Search
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-[#5c7461]"
+                    size={17}
+                  />
+                </div>
+                {showSuggestions && vehicleSuggestions.length > 0 && (
+                  <div className="absolute left-0 right-0 top-full z-20 mt-1.5 max-h-[220px] overflow-y-auto rounded-xl border border-[#d6e2d5] bg-white p-1.5 shadow-lg">
+                    {vehicleSuggestions.map((item) => (
+                      <button
+                        className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-[12px] font-bold text-[#193422] hover:bg-[#eef5ec]"
+                        key={item.id}
+                        onMouseDown={(e) => {
+                          e.preventDefault();
+                          setVehicleQuery(`${item.make} ${item.model}`);
+                          setShowSuggestions(false);
+                          setError("");
+                        }}
+                        type="button"
+                      >
+                        <span>
+                          {item.make} {item.model}
+                        </span>
+                        <span className="text-[10.5px] font-semibold text-[#5b7462]">
+                          {item.vehicleType}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
+              <div className="flex flex-wrap gap-1.5">
+                {["Hero Splendor", "Honda Activa", "Maruti Swift", "Hyundai Creta"].map(
+                  (preset) => (
+                    <button
+                      className="rounded-full border border-[#d8e4d7] bg-[#f6faf5] px-3 py-1 text-[11px] font-bold text-[#2b5739] transition hover:bg-[#e5f0e3]"
+                      key={preset}
+                      onClick={() => {
+                        setVehicleQuery(preset);
+                        setError("");
+                      }}
+                      type="button"
+                    >
+                      {preset}
+                    </button>
+                  ),
+                )}
+              </div>
+
+              <label
+                className="block text-[12px] font-extrabold text-[#1a2a1f]"
+                htmlFor="finder-vehicle-brand"
+              >
+                Preferred brand{" "}
+                <small className="font-semibold text-[#78857b]">if any</small>
+                <span className="finder-select relative block w-full">
+                  <select
+                    className="mt-2 block h-[47px] w-full cursor-pointer appearance-none rounded-[10px] border border-[#d6e0d6] bg-[#fbfdfa] px-3 pr-9 text-[12.5px] font-semibold text-[#1c2c20] focus:border-[#4e805d]"
+                    id="finder-vehicle-brand"
+                    onChange={(e) => setBrand(e.target.value)}
+                    value={brand}
+                  >
+                    <option value="">Any / no preference</option>
+                    {brands.map((item) => (
+                      <option key={item.name} value={item.name}>
+                        {item.name}
+                      </option>
+                    ))}
+                  </select>
+                  <ChevronDown
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-3 top-6 text-[#58705d]"
+                    size={17}
+                  />
+                </span>
+              </label>
+            </div>
+          ) : (
+            <>
           <fieldset className="finder-vehicle-type [padding:0] [margin:0] [border:0] [&_legend]:[color:#1a2a1f] [&_legend]:[font-size:12px] [&_legend]:[font-weight:800] [&>div]:[display:grid] [&>div]:[grid-template-columns:1fr_1fr] [&>div]:[gap:4px] [&>div]:[margin-top:9px] [&>div]:[padding:4px] [&>div]:[border-radius:99px] [&>div]:[background:#f1f4f0] [&_button]:[min-height:39px] [&_button]:[padding:6px_10px] [&_button]:[border:0] [&_button]:[border-radius:99px] [&_button]:[background:transparent] [&_button]:[color:#526256] [&_button]:[font-size:12px] [&_button]:[font-weight:800] [&_button]:[transition:background_.2s_ease,_color_.2s_ease,_box-shadow_.2s_ease] [&_button.selected]:[background:#1e4630] [&_button.selected]:[color:#fff] [&_button.selected]:[box-shadow:0_3px_10px_rgba(20,50,30,.12)]">
             <legend>Vehicle type</legend>
             <div aria-label="Vehicle type" role="group">
@@ -333,6 +527,8 @@ export default function TyreFinder() {
               </>
             )}
           </div>
+            </>
+          )}
           <p
             className="finder-error [margin:5px_0_0] [min-height:18px] [color:#ad3529] [font-size:11px] [font-weight:700]"
             id="finder-error"
@@ -346,11 +542,6 @@ export default function TyreFinder() {
           >
             Find my tyres <Search aria-hidden="true" size={18} />
           </button>
-          <p className="finder-caveat [margin:10px_0_0] [color:#637267] [font-size:10.5px] [line-height:1.5]">
-            Your details open the Find Tyres page with the size, brand and
-            vehicle filters already applied. The owner confirms installation
-            suitability and final terms.
-          </p>
         </form>
         <a
           className="finder-call [display:inline-flex] [align-items:center] [gap:4px] [margin-top:17px] [color:#2a5a3b] [font-size:11.5px] [font-weight:800] [text-decoration:underline] [text-underline-offset:3px]"

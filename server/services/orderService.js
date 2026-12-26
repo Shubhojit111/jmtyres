@@ -4,18 +4,51 @@ import { env } from '../config/env.js';
 import { liveReady, paymentMode, razorpay } from '../config/razorpay.js';
 import { ApiError, escapeRegex, parse, safeInt } from '../utils/validation.js';
 import { products } from '../models/ProductModel.js';
-import { orders, orderSchema, orderPaymentSchema, orderStatusSchema } from '../models/OrderModel.js';
+import { orders, orderSchema, orderPaymentSchema, orderStatusSchema, invoiceUpdateSchema } from '../models/OrderModel.js';
 import { users } from '../models/UserModel.js';
 import { auditLogs } from '../models/AuditLogModel.js';
 import { notifyLowStock, notifyOrderPlaced, notifyOrderStatus } from './notificationService.js';
 
 const now = () => new Date();
 export const makeOrderId = () => `JM-ORD-${new Date().toISOString().slice(2, 10).replace(/-/g, '')}-${randomBytes(4).toString('hex').toUpperCase()}`;
+export const makeInvoiceNumber = (orderId) => `INV-${String(orderId || '').replace(/^JM-ORD-/i, '')}`;
 const safeEqualHex = (given, expected) => /^[a-f\d]+$/i.test(given || '') && Buffer.byteLength(given, 'utf8') === expected.length && timingSafeEqual(Buffer.from(given, 'utf8'), Buffer.from(expected, 'utf8'));
 
-export function publicOrder(order) {
+const legacyInvoiceItem = (item) => ({
+  name: item.name,
+  details: [item.brand, item.tyre?.size, item.sku ? `SKU ${item.sku}` : ''].filter(Boolean).join(' · '),
+  quantity: item.quantity,
+  pricePaise: item.pricePaise,
+  totalPaise: item.totalPaise,
+});
+
+/** Effective invoice for an order. An owner-edited snapshot (order.invoice)
+ * wins; otherwise the order's original snapshot supplies the invoice fields. */
+function invoiceFor(order) {
+  const saved = order.invoice || null;
   return {
-    id: String(order._id), orderId: order.orderId, customerId: String(order.customerId),
+    number: saved?.number || order.invoiceNumber || makeInvoiceNumber(order.orderId),
+    date: saved?.date || order.invoiceDate || order.createdAt,
+    billedTo: saved?.billedTo || order.address || {},
+    items: saved?.items?.length ? saved.items : (order.items || []).map(legacyInvoiceItem),
+    subtotalPaise: saved?.subtotalPaise ?? order.subtotalPaise ?? 0,
+    shippingPaise: saved?.shippingPaise ?? order.shippingPaise ?? 0,
+    discountPaise: saved?.discountPaise ?? 0,
+    totalPaise: saved?.totalPaise ?? order.totalPaise ?? 0,
+    notes: saved?.notes ?? order.notes ?? '',
+    customised: Boolean(saved),
+    updatedAt: saved?.updatedAt || null,
+  };
+}
+
+export function publicOrder(order) {
+  const invoice = invoiceFor(order);
+  return {
+    id: String(order._id), orderId: order.orderId,
+    invoiceNumber: invoice.number,
+    invoiceDate: invoice.date,
+    invoice,
+    customerId: String(order.customerId),
     items: order.items || [], address: order.address, notes: order.notes || '',
     subtotalPaise: order.subtotalPaise, shippingPaise: order.shippingPaise || 0, totalPaise: order.totalPaise,
     paymentMethod: order.paymentMethod, paymentStatus: order.paymentStatus, paymentMode: order.paymentMode || '',
@@ -147,8 +180,10 @@ export async function createOrder(customer, input) {
       });
     }
     const isCod = data.paymentMethod === 'cod';
+    const orderCode = makeOrderId();
     const order = {
-      orderId: makeOrderId(), customerId: customer._id, items: snapshots, address: data.address,
+      orderId: orderCode, invoiceNumber: makeInvoiceNumber(orderCode), invoiceDate: time,
+      customerId: customer._id, items: snapshots, address: data.address,
       notes: data.notes, subtotalPaise, shippingPaise: 0, totalPaise: subtotalPaise,
       paymentMethod: data.paymentMethod, paymentStatus: isCod ? 'cod_pending' : 'pending',
       paymentMode: '', status: isCod ? 'confirmed' : 'placed', stockReserved: true,
@@ -187,6 +222,49 @@ export async function listOrders(actor, search, admin = false) {
     orders(db).countDocuments(filter),
   ]);
   return { items: items.map(publicOrder), total, page, pages: Math.ceil(total / limit) };
+}
+
+export async function listInvoices(search) {
+  await expireStaleOrders();
+  const db = await getDb();
+  const filter = {};
+  const paymentStatus = search.get('paymentStatus');
+  if (paymentStatus && paymentStatus !== 'all') filter.paymentStatus = paymentStatus;
+  if (search.get('q')) {
+    const q = String(search.get('q')).trim().slice(0, 70);
+    const term = escapeRegex(q);
+    filter.$or = [
+      { invoiceNumber: { $regex: term, $options: 'i' } },
+      { 'invoice.number': { $regex: term, $options: 'i' } },
+      { orderId: { $regex: term, $options: 'i' } },
+      { 'address.name': { $regex: term, $options: 'i' } },
+      { 'address.phone': { $regex: term, $options: 'i' } },
+      { 'address.email': { $regex: term, $options: 'i' } },
+      { 'invoice.billedTo.name': { $regex: term, $options: 'i' } },
+      { 'invoice.billedTo.phone': { $regex: term, $options: 'i' } },
+    ];
+  }
+  const page = safeInt(search.get('page'), 1, 1, 10000);
+  const limit = safeInt(search.get('limit'), 15, 1, 50);
+  const invoiceTotal = { $ifNull: ['$invoice.totalPaise', '$totalPaise'] };
+  const [items, total, summaryAgg] = await Promise.all([
+    orders(db).find(filter).sort({ createdAt: -1 }).skip((page - 1) * limit).limit(limit).toArray(),
+    orders(db).countDocuments(filter),
+    orders(db).aggregate([
+      { $match: { status: { $ne: 'cancelled' } } },
+      {
+        $group: {
+          _id: null,
+          totalCount: { $sum: 1 },
+          paidCount: { $sum: { $cond: [{ $eq: ['$paymentStatus', 'paid'] }, 1, 0] } },
+          paidTotalPaise: { $sum: { $cond: [{ $eq: ['$paymentStatus', 'paid'] }, invoiceTotal, 0] } },
+          pendingTotalPaise: { $sum: { $cond: [{ $ne: ['$paymentStatus', 'paid'] }, invoiceTotal, 0] } },
+        },
+      },
+    ]).toArray(),
+  ]);
+  const summary = summaryAgg[0] || { totalCount: 0, paidCount: 0, paidTotalPaise: 0, pendingTotalPaise: 0 };
+  return { items: items.map(publicOrder), total, page, pages: Math.ceil(total / limit), summary };
 }
 
 export async function getOrder(idOrCode, actor, admin = false) {
@@ -403,5 +481,67 @@ export async function markOrderRefunded(idOrCode, admin) {
     { returnDocument: 'after' },
   );
   if (!updated) throw new ApiError(409, 'Order changed; retry.');
+  return publicOrder(updated);
+}
+
+/** Edit the invoice document attached to an order (number, date, billed-to,
+ * line items, delivery, discount and notes). Stock, payment and the original
+ * order snapshot are never touched; totals are recomputed on the server. */
+export async function updateInvoice(idOrCode, admin, input) {
+  const data = parse(invoiceUpdateSchema, input);
+  const db = await getDb();
+  const order = await findOrder(idOrCode, admin, true);
+  const items = data.items.map((item) => ({
+    name: item.name,
+    details: item.details || '',
+    quantity: item.quantity,
+    pricePaise: item.pricePaise,
+    totalPaise: item.quantity * item.pricePaise,
+  }));
+  const subtotalPaise = items.reduce((sum, item) => sum + item.totalPaise, 0);
+  const shippingPaise = data.shippingPaise || 0;
+  const discountPaise = data.discountPaise || 0;
+  if (discountPaise > subtotalPaise + shippingPaise) {
+    throw new ApiError(400, 'Discount cannot be more than the subtotal plus delivery charge.');
+  }
+  const totalPaise = subtotalPaise + shippingPaise - discountPaise;
+  // Uniqueness also covers legacy orders that never stored invoiceNumber and
+  // derive their invoice number from the order ID.
+  const fallbackOrderId = /^INV-/i.test(data.invoiceNumber) ? `JM-ORD-${data.invoiceNumber.slice(4)}` : null;
+  const clash = await orders(db).findOne(
+    {
+      _id: { $ne: order._id },
+      $or: [
+        { 'invoice.number': data.invoiceNumber },
+        { invoiceNumber: data.invoiceNumber },
+        ...(fallbackOrderId
+          ? [{ orderId: fallbackOrderId, $or: [{ invoiceNumber: { $exists: false } }, { invoiceNumber: '' }, { invoiceNumber: null }] }]
+          : []),
+      ],
+    },
+    { projection: { _id: 1 } },
+  );
+  if (clash) throw new ApiError(409, 'Another order already uses this invoice number.');
+  const time = now();
+  const invoice = {
+    number: data.invoiceNumber,
+    date: data.invoiceDate,
+    billedTo: { ...data.billedTo, email: data.billedTo.email || '' },
+    items,
+    subtotalPaise,
+    shippingPaise,
+    discountPaise,
+    totalPaise,
+    notes: data.notes || '',
+    updatedAt: time,
+    updatedBy: admin._id,
+  };
+  const updated = await orders(db).findOneAndUpdate(
+    { _id: order._id },
+    { $set: { invoice, invoiceNumber: invoice.number, invoiceDate: invoice.date, updatedAt: time } },
+    { returnDocument: 'after' },
+  );
+  if (!updated) throw new ApiError(409, 'Order changed; retry.');
+  await auditLogs(db).insertOne({ type: 'update_invoice', actorId: admin._id, orderId: order._id, invoiceNumber: invoice.number, totalPaise, createdAt: time });
   return publicOrder(updated);
 }

@@ -4,19 +4,19 @@ This folder contains **two independently runnable applications**, not a Next.js 
 
 ```text
 JM TYRES FULLSTACK/
-├── client/               Next.js 14 / React site and owner console
+├── client/               Next.js 16 / React 19 site and owner console
 │   ├── app/                Public pages, account, purchase forms, admin UI
 │   ├── components/ assets/ public/
 │   ├── lib/backend.js      Server-rendered pages fetch the Express API
 │   ├── next.config.js      Same-origin /api/* and /uploads/* reverse proxies
 │   ├── package.json
 │   └── .env.example
-├── server/                Standalone Node.js 20 / Express API
+├── server/                Standalone Node.js 24 / Express API
 │   ├── app.js              Express middleware, static uploads and route mounting
 │   ├── server.js           Environment, MongoDB startup and graceful shutdown
 │   ├── config/             MongoDB, environment, email, Razorpay and R2
 │   ├── models/             One native-Mongo model/repository per existing collection
-│   ├── routes/             Thin feature routes (53 preserved method/path contracts)
+│   ├── routes/             Thin feature routes (99 method/path routes)
 │   ├── controllers/        Request processing and response envelopes
 │   ├── services/           Auth, catalogue, commerce, payments, uploads and outbox
 │   ├── middleware/         Cookies/roles, origin, rate limit, body and error handling
@@ -24,14 +24,14 @@ JM TYRES FULLSTACK/
 │   ├── tools/ tests/ public/uploads/
 │   ├── package.json
 │   └── .env.example
-└── docs/                   Pre-migration audit, contract evidence and final report
+└── docs/                   Audits, contract evidence and pre-production checklist
 ```
 
 **Connection:** Browser → `http://localhost:3000/api/...` → Next.js reverse proxy → `http://127.0.0.1:4000/api/...` → Express → MongoDB. Server-rendered Next.js pages call the same backend with `BACKEND_URL`. The browser never needs the private backend URL and session cookies remain on the frontend origin. Local `/uploads/...` paths proxy to Express; `/demo/...` and site images are served by Next.js. **No database driver, authentication logic, API route, payment logic, or Express code runs inside the frontend.**
 
 The modular backend retains the existing **native MongoDB driver and Zod validation**. Its 12 per-collection model/repository files preserve the BSON document shapes and all 39 observed indexes; no Mongoose schema conversion or database migration is needed. See [`docs/MIGRATION_AUDIT.md`](docs/MIGRATION_AUDIT.md) for the complete original feature/API/data map and [`docs/MIGRATION_REPORT.md`](docs/MIGRATION_REPORT.md) for the verified changes.
 
-## Run locally (Node.js 20+)
+## Run locally (Node.js 24)
 
 A **MongoDB replica set** is required for atomic stock reservations and payment transactions. You can use MongoDB Atlas or a locally configured replica set. A standalone MongoDB Compass connection is supported for local browsing and basic demo use, but multi-document order/payment changes cannot be atomic there; use the included local replica set for workflow and concurrency testing. An optional development-only `mongodb-memory-server` helper is included; it may download a MongoDB binary on its first launch. Never use the helper as production/durable storage.
 
@@ -105,9 +105,9 @@ With MongoDB and both apps running, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in yo
 
 ```bash
 cd "JM TYRES FULLSTACK/server"
-npm run test:architecture                             # 15 models, 74 routes, imports/cycles
+npm run test:architecture                             # 15 models, 99 routes, imports/cycles
 npm run test:api                                      # Direct Express API (45 checks)
-npm run test:contracts                                # 53 existing endpoint method/path checks
+npm run test:contracts                                # 56 method/path and role checks (53 core routes)
 npm run test:middleware                               # 11 body/origin/auth/error checks
 TEST_URL=http://127.0.0.1:3000 npm run test:api        # Same API through the Next.js proxy
 cd ../client
@@ -121,6 +121,19 @@ npm run build
 
 The browser tests accept `CHROME_PATH` if Chromium is already installed. Set your own QA `ADMIN_EMAIL` and `ADMIN_PASSWORD` in the shell before `test:contracts` or `test:middleware`; the contract script can optionally compare two live installations using `BASELINE_URL` (do not target a production database). Tests create clearly labelled demo QA records and should not run against live customer data. The refactored backend passed **37 API assertions direct, 37 via the unchanged frontend proxy, 37 in standalone production mode; 53/53 method/path response comparisons against the pre-migration backend; 10 additional middleware boundary checks; 16 browser feature groups covering 53 route/viewport combinations; five owner CRUD/upload checks; seven visual/content checks; unchanged Mongo indexes, asset lint and a successful Next.js production build.** Real external provider transactions cannot be verified without the shop's own credentials.
 
+**Latest verification (2026-12-26, local):** architecture (15 models, 99 routes, 74 modules), contracts (56 checks), middleware (11/11), API suite (45/45), smoke (8/8), asset lint (14 images / 133 files), `npm run build` (Next.js 16.5.3), and `npm audit --omit=dev` (0 vulnerabilities in both packages) all pass. Invoice editing/logo/print/customer view and Nodemailer settings/test-mail/502 paths were verified in-browser and via API. See [`docs/PRE_PRODUCTION_AUDIT_2026-12-26.md`](docs/PRE_PRODUCTION_AUDIT_2026-12-26.md) for the full audit, environment checklist and go-live runbook.
+
+### Production configuration checklist (2026-12-26)
+
+This is the short version; full detail, validation rules and deploy-day runbook are in [`docs/PRE_PRODUCTION_AUDIT_2026-12-26.md`](docs/PRE_PRODUCTION_AUDIT_2026-12-26.md).
+
+- **MongoDB Atlas (via ENV only):** `MONGODB_URI` (Atlas SRV URI with replica set), `MONGODB_DB`, `REQUIRE_REPLICA_SET=true`, `AUTH_SECRET` (≥32 random bytes), plus `ADMIN_EMAIL` / `ADMIN_PASSWORD` for a one-time `npm run admin:create`. Never commit the URI; rotate any previously exposed database credential.
+- **Razorpay (via ENV only):** `PAYMENT_MODE=live`, `RAZORPAY_KEY_ID` (`rzp_live_…`), `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`; point the Razorpay webhook at `https://<api-host>/api/payments/webhook` with the exact raw body. Keep `ALLOW_DEMO_PAYMENTS` and `ALLOW_WEBHOOK_DISABLED` unset/false.
+- **Nodemailer / SMTP (via ENV only):** `SMTP_HOST`, `SMTP_PORT` (587 STARTTLS or 465 TLS), `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, `OWNER_EMAIL`, `SITE_URL`. Production refuses to start without full SMTP unless `ALLOW_DEMO_EMAIL=true` is set deliberately. After deploy use **Admin → Mail settings → Send test email** and confirm delivery.
+- **Cloudflare R2 (for uploads):** `R2_ENDPOINT`, `R2_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_PUBLIC_BASE_URL`. Without R2, production uploads return 503; invoice logos can alternatively be set to a hosted URL or the built-in JM mark.
+- **Hosting / origins:** `NODE_ENV=production`, `FRONTEND_ORIGIN`, `TRUSTED_ORIGINS`, `SITE_URL`, `TRUST_PROXY` (hop count; empty when directly exposed), client `BACKEND_URL`, `NEXT_PUBLIC_SITE_URL`, contact numbers. Deploy client and server as separate Node 24 services over HTTPS.
+- **Go-live checks:** smoke check, real test email, one low-value live payment + webhook, one COD order, product image + invoice logo upload, invoice edit/print, customer read-only invoice view, phone check of mobile menu/home/find-tyres, uptime probe on `/api/health`.
+
 ### Deployment checklist
 
 - Deploy `client/` and `server/` **as separate Node.js services**; build/run each from its own directory and set a private `BACKEND_URL` on the frontend. Expose the frontend over HTTPS. Restrict direct backend access appropriately; configure `FRONTEND_ORIGIN` to the public HTTPS URL and `SITE_URL` for outbound links.
@@ -130,6 +143,7 @@ The browser tests accept `CHROME_PATH` if Chromium is already installed. Set you
 - **Runtime:** both apps pin Node 24 (`.nvmrc` and `engines.node`); set the hosting runtime to Node 24 as well.
 - **Uploads:** `vercel.json` rewrites `/uploads/*` to the server service, but serverless filesystems are read-only. Configure all `R2_*` variables before relying on admin image uploads in production; the 81 seeded images in `client/public/uploads/products/` are served as static frontend files.
 - **Production environment:** set `NODE_ENV=production`, `PAYMENT_MODE=live` with `rzp_live_...` keys (or explicitly accept simulated payments with `ALLOW_DEMO_PAYMENTS=true`), `RAZORPAY_WEBHOOK_SECRET` (or `ALLOW_WEBHOOK_DISABLED=true`), `REQUIRE_REPLICA_SET=true` for a MongoDB replica set, `TRUST_PROXY` to the number of reverse-proxy hops (for example `1` behind one proxy; leave empty when directly exposed), and `ORDER_PAYMENT_WINDOW_MINUTES` / `MAX_ACTIVE_UNPAID_ORDERS` if the defaults (30 minutes / 5) need changing. Startup fails fast when required production values are missing.
+- **Invoices & email:** every order generates an editable invoice (Admin → Invoices, or the invoice icon on Admin → Orders). The top-left invoice logo defaults to the built-in JM mark and can be changed in the invoice editor (upload/URL/reset) or in **Admin → Business details**; customer invoices are read-only. Mail templates and the test-mail button live in **Admin → Mail settings**.
 - **Observability and post-deploy smoke:**
   - Point an external uptime probe at `GET /api/health` (minimal public response: `{ ok, status, database: { status }, payments, notifications, images }`). Detailed diagnostics (uptime, latency, memory, replica-set state) live behind admin auth at `GET /api/admin/health`.
   - Watch server logs for 5xx responses, failed webhook verifications, order expiry sweeps and MongoDB connection warnings. Never log secrets or raw payment payloads.

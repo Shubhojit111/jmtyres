@@ -102,7 +102,7 @@ export default function QuoteEnquiry() {
       </div>
       <form
         aria-label="Send a tyre or wheel-care enquiry"
-        className="enquiry-form [min-width:0] [padding:26px] [border:1px_solid_#e1e9e0] [border-radius:19px] [background:#fff] [box-shadow:0_15px_45px_rgba(24,49,31,.06)] max-[1250px]:[padding:21px] max-[720px]:[padding:17px] max-[720px]:[border-radius:14px]"
+        className="enquiry-form [min-width:0] [padding:26px] [border:1px_solid_#e1e9e0] [border-radius:19px] [background:#fff] [box-shadow:0_15px_45px_rgba(24,49,31,.06)] max-[1250px]:[padding:21px] max-[720px]:[padding:0] max-[720px]:[border:0] max-[720px]:[border-radius:0] max-[720px]:[background:transparent] max-[720px]:[box-shadow:none]"
         onSubmit={submit}
       >
         <strong className="enquiry-form-title [display:block] [font-size:19px] [letter-spacing:-.055em] [font-weight:800] max-[720px]:[font-size:17px]">

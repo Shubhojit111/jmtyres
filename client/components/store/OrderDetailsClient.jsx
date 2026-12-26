@@ -8,6 +8,7 @@ import {
   Banknote,
   CircleCheck,
   Clock,
+  FileText,
   MapPin,
   PackageCheck,
   ShieldCheck,
@@ -19,6 +20,7 @@ import Dialog from "@/components/ui/Dialog";
 import { useBusiness } from "@/components/store/BusinessProvider";
 import { formatDate, formatINR, statusLabel } from "@/lib/data/money";
 import { loadRazorpay } from "@/lib/razorpay";
+import InvoiceModal from "@/components/ui/InvoiceModal";
 
 const statusTone = {
   placed: "bg-[#eef3ec] text-[#3c5a45]",
@@ -36,6 +38,7 @@ export default function OrderDetailsClient({ initialOrder }) {
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
   const [popup, setPopup] = useState(null);
+  const [showInvoice, setShowInvoice] = useState(false);
   const router = useRouter();
 
   useEffect(() => {
@@ -166,6 +169,13 @@ export default function OrderDetailsClient({ initialOrder }) {
             <span className={`rounded-full px-3 py-1.5 text-[11px] font-extrabold ${paid ? "bg-[#e5f4ea] text-[#1d6338]" : order.paymentMethod === "cod" ? "bg-[#fef4e2] text-[#8a5713]" : "bg-[#eef3ec] text-[#3c5a45]"}`}>
               {order.paymentMethod === "cod" ? "Cash on delivery" : "Online"} · {statusLabel(order.paymentStatus)}
             </span>
+            <button
+              className="mt-1 inline-flex min-h-[34px] items-center gap-1.5 rounded-full bg-[#173d28] px-3.5 text-[11.5px] font-extrabold text-white transition hover:bg-[#255a3b]"
+              onClick={() => setShowInvoice(true)}
+              type="button"
+            >
+              <FileText size={13} /> View / Print Invoice
+            </button>
           </div>
         </div>
       </div>
@@ -305,6 +315,9 @@ export default function OrderDetailsClient({ initialOrder }) {
               </button>
             </div>
         </Dialog>
+      )}
+      {showInvoice && (
+        <InvoiceModal onClose={() => setShowInvoice(false)} order={order} />
       )}
     </div>
   );

@@ -3,7 +3,6 @@
 import { ArrowLeft, ArrowRight, ArrowUpRight, Search } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import PhotoTile from "@/components/ui/PhotoTile";
-import SectionTag from "@/components/ui/SectionTag";
 import { products as presentation } from "@/lib/data/products";
 
 const curated = {
@@ -15,17 +14,13 @@ const curated = {
 export default function ProductRange() {
   const [search, setSearch] = useState("");
   const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState("next");
+  const [slideKey, setSlideKey] = useState(0);
   const [categories, setCategories] = useState(null);
-  const [brands, setBrands] = useState([]);
   useEffect(() => {
-    Promise.all([
-      fetch("/api/categories").then((r) => r.json()),
-      fetch("/api/brands").then((r) => r.json()),
-    ])
-      .then(([a, b]) => {
-        setCategories(a.items || []);
-        setBrands(b.items || []);
-      })
+    fetch("/api/categories")
+      .then((r) => r.json())
+      .then((a) => setCategories(a.items || []))
       .catch(() => setCategories([]));
   }, []);
   const mapped = useMemo(() => {
@@ -61,14 +56,19 @@ export default function ProductRange() {
   const visible = filtered.length
     ? [...filtered.slice(current), ...filtered.slice(0, current)].slice(0, 4)
     : [];
+  const step = (delta) => {
+    if (filtered.length < 2) return;
+    setDirection(delta > 0 ? "next" : "prev");
+    setSlideKey((key) => key + 1);
+    setIndex((value) => (value + delta + filtered.length) % filtered.length);
+  };
   return (
     <section
-      className="products-section [height:550px] [margin-top:52px] [padding:32px_24px_26px] [border-radius:22px] [background:linear-gradient(140deg,#f1f2f1_0%,#f6f6f4_55%,#f1f2f0_100%)] max-[970px]:[height:auto] max-[970px]:[min-height:550px] max-[720px]:[height:auto] max-[720px]:[margin-top:29px] max-[720px]:[padding:20px_13px_19px] max-[720px]:[border-radius:16px]"
+      className="products-section [height:550px] [margin-top:52px] [padding:32px_24px_26px] [border-radius:22px] [background:linear-gradient(140deg,#f1f2f1_0%,#f6f6f4_55%,#f1f2f0_100%)] max-[970px]:[height:auto] max-[970px]:[min-height:550px] max-[720px]:[height:auto] max-[720px]:[margin-top:29px] max-[720px]:[padding:0] max-[720px]:[border-radius:0] max-[720px]:[background:transparent]"
       id="tyres"
     >
-      <div className="products-header [display:flex] [align-items:center] [justify-content:space-between] [gap:20px] [height:60px] max-[970px]:[height:auto] max-[970px]:[min-height:60px] max-[970px]:[flex-wrap:wrap] max-[970px]:[row-gap:12px] max-[720px]:[display:flex] max-[720px]:[flex-direction:column] max-[720px]:[align-items:stretch] max-[720px]:[height:auto] max-[720px]:[gap:15px]">
-        <div className="products-title [display:flex] [align-items:center] [gap:19px] [&_h2]:[margin:0] [&_h2]:[font-size:31px] [&_h2]:[line-height:1] [&_h2]:[letter-spacing:-.077em] [&_h2]:[font-weight:800] [&_h2]:[white-space:nowrap] max-[970px]:[flex:1_1_310px] max-[720px]:[flex:none] max-[720px]:[gap:9px] max-[720px]:[&_h2]:[font-size:22px]">
-          <SectionTag>Products</SectionTag>
+      <div className="products-header [display:flex] [align-items:center] [justify-content:space-between] [gap:20px] [height:60px] max-[970px]:[height:auto] max-[970px]:[min-height:60px] max-[970px]:[flex-wrap:wrap] max-[970px]:[row-gap:12px] max-[720px]:[display:flex] max-[720px]:[flex-direction:column] max-[720px]:[align-items:stretch] max-[720px]:[height:auto] max-[720px]:[gap:12px]">
+        <div className="products-title [display:flex] [align-items:center] [gap:14px] [&_h2]:[margin:0] [&_h2]:[font-size:31px] [&_h2]:[line-height:1] [&_h2]:[letter-spacing:-.077em] [&_h2]:[font-weight:800] [&_h2]:[white-space:nowrap] max-[970px]:[flex:1_1_310px] max-[720px]:[flex:none] max-[720px]:[justify-content:space-between] max-[720px]:[&_h2]:[font-size:22px]">
           <h2>Explore our tyre range</h2>
         </div>
         <div className="products-tools [display:flex] [align-items:center] [gap:15px] max-[970px]:[flex:1_1_355px] max-[970px]:[justify-content:flex-end] max-[720px]:[flex:none] max-[720px]:[gap:8px] max-[720px]:[justify-content:flex-start]">
@@ -97,7 +97,8 @@ export default function ProductRange() {
       </div>
       <div
         aria-live="polite"
-        className={`products-grid [display:grid] [grid-template-columns:repeat(4,minmax(0,1fr))] [gap:16px] [height:330px] [margin-top:14px] max-[720px]:[grid-template-columns:repeat(2,minmax(0,1fr))] max-[720px]:[gap:9px] max-[720px]:[height:auto] max-[720px]:[margin-top:14px] ${visible.length < 4 ? "products-grid-filtered [grid-template-columns:repeat(4,minmax(0,1fr))] max-[720px]:[grid-template-columns:repeat(2,minmax(0,1fr))] max-[720px]:[gap:9px] max-[720px]:[height:auto] max-[720px]:[margin-top:14px]" : ""}`}
+        className={`products-grid ${visible.length < 4 ? "products-grid-filtered [grid-template-columns:repeat(4,minmax(0,1fr))] max-[720px]:[grid-template-columns:repeat(2,minmax(0,1fr))] max-[720px]:[gap:9px] max-[720px]:[height:auto] max-[720px]:[margin-top:14px]" : ""} [display:grid] [grid-template-columns:repeat(4,minmax(0,1fr))] [gap:16px] [height:330px] [margin-top:14px] max-[720px]:[grid-template-columns:repeat(2,minmax(0,1fr))] max-[720px]:[gap:9px] max-[720px]:[height:auto] max-[720px]:[margin-top:14px]`}
+        data-dir={direction}
       >
         {visible.map((item) => (
           <PhotoTile
@@ -106,7 +107,7 @@ export default function ProductRange() {
             copy={item.copy}
             href={`/find-tyres?category=${encodeURIComponent(item.category)}`}
             image={item.image}
-            key={item.id}
+            key={`${slideKey}-${item.id}`}
             title={item.title}
           />
         ))}
@@ -128,14 +129,12 @@ export default function ProductRange() {
           </div>
         )}
       </div>
-      <div className="products-bottom [display:flex] [align-items:center] [justify-content:space-between] [margin-top:20px] max-[720px]:[margin-top:14px]">
+      <div className="products-bottom [display:flex] [align-items:center] [justify-content:space-between] [gap:12px] [margin-top:20px] max-[720px]:[margin-top:14px]">
         <div className="products-arrows [display:flex] [gap:8px] [&_button]:[display:inline-flex] [&_button]:[align-items:center] [&_button]:[justify-content:center] [&_button]:[width:35px] [&_button]:[height:35px] [&_button]:[border:1px_solid_#808982] [&_button]:[border-radius:50%] [&_button]:[background:transparent] [&_button]:[transition:background_.2s_ease] [&_button:disabled]:[opacity:.42] [&_button:disabled]:[cursor:not-allowed] max-[720px]:[&_button]:[width:31px] max-[720px]:[&_button]:[height:31px]">
           <button
             aria-label="Previous tyre category"
             disabled={filtered.length < 2}
-            onClick={() =>
-              setIndex((v) => (v - 1 + filtered.length) % filtered.length)
-            }
+            onClick={() => step(-1)}
             type="button"
           >
             <ArrowLeft aria-hidden="true" size={19} />
@@ -143,27 +142,19 @@ export default function ProductRange() {
           <button
             aria-label="Next tyre category"
             disabled={filtered.length < 2}
-            onClick={() => setIndex((v) => (v + 1) % filtered.length)}
+            onClick={() => step(1)}
             type="button"
           >
             <ArrowRight aria-hidden="true" size={19} />
           </button>
         </div>
-        <span className="products-bottom-copy [font-size:11px] [font-weight:750] [letter-spacing:-.025em] max-[720px]:[max-width:180px] max-[720px]:[font-size:9px] max-[720px]:[text-align:right]">
-          {brands.length
-            ? `Explore ${brands
-                .slice(0, 5)
-                .map((b) => b.name)
-                .join(" · ")}.`
-            : "Brands appear when products are entered."}
-          <a
-            className="products-size-cta [display:inline-flex] [align-items:center] [gap:4px] [margin:6px_0_0_6px] [color:#235738] [font-weight:800] [text-decoration:underline] [text-underline-offset:3px] [&:hover]:[color:#122e20] max-[970px]:[display:flex] max-[970px]:[justify-content:flex-end]"
-            href="/find-tyres"
-          >
-            Have a specific size? Find tyres{" "}
-            <ArrowUpRight aria-hidden="true" size={13} />
-          </a>
-        </span>
+        <a
+          className="products-size-cta [display:inline-flex] [align-items:center] [gap:4px] [margin-left:auto] [color:#235738] [font-size:11px] [font-weight:800] [text-decoration:underline] [text-underline-offset:3px] [&:hover]:[color:#122e20] max-[720px]:[font-size:10px]"
+          href="/find-tyres"
+        >
+          Have a specific size? Find tyres{" "}
+          <ArrowUpRight aria-hidden="true" size={13} />
+        </a>
       </div>
     </section>
   );

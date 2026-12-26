@@ -28,5 +28,40 @@
     "officialSite": "https://www.jktyre.com/",
     "assetSource": "https://dwzytf8fljslz.cloudfront.net/Jk_Logo_Square_036aed0631.svg",
     "rights": "Manufacturer trademark. Used to identify brands in the sample catalogue; shop owner should confirm permission before commercial deployment."
+  },
+  "apollo": {
+    "officialSite": "https://www.apollotyres.com/",
+    "assetSource": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Apollo_Tyres_logo.svg",
+    "rights": "Manufacturer trademark sourced from Wikimedia Commons. Used to identify brands in the sample catalogue; shop owner should confirm permission before commercial deployment."
+  },
+  "bridgestone": {
+    "officialSite": "https://www.bridgestone.co.in/",
+    "assetSource": "https://upload.wikimedia.org/wikipedia/commons/5/54/Bridgestone_logo_full_color.svg",
+    "rights": "Manufacturer trademark sourced from Wikimedia Commons. Used to identify brands in the sample catalogue; shop owner should confirm permission before commercial deployment."
+  },
+  "michelin": {
+    "officialSite": "https://www.michelin.co.in/",
+    "assetSource": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Michelin_Wordmark.svg",
+    "rights": "Manufacturer wordmark sourced from Wikimedia Commons. Used to identify brands in the sample catalogue; shop owner should confirm permission before commercial deployment."
+  },
+  "tvs-eurogrip": {
+    "officialSite": "https://www.tvseurogrip.com/",
+    "assetSource": "https://website-files-new.s3.ap-south-1.amazonaws.com/assets/branding/eurogriptyres-logo-apr25.png",
+    "rights": "Manufacturer trademark from the brand's public site assets. Used to identify brands in the sample catalogue; shop owner should confirm permission before commercial deployment."
+  },
+  "zetta-alloys": {
+    "officialSite": "https://zettaalloys.com/",
+    "assetSource": "https://zettaalloys.com/static/front/logo/Zetta_Alloys_Black.png",
+    "rights": "Manufacturer trademark from the brand's public site. Used to identify brands in the sample catalogue; shop owner should confirm permission before commercial deployment."
+  },
+  "ital": {
+    "officialSite": "",
+    "assetSource": "Locally authored wordmark placeholder (client/public/brand-logos/ital.svg); replace with the official brand asset when supplied by the shop.",
+    "rights": "Placeholder wordmark created for this project. No official Ital Tyres logo has been copied."
+  },
+  "qa-brand": {
+    "officialSite": "",
+    "assetSource": "Locally authored demo wordmark (client/public/brand-logos/qa-brand.svg).",
+    "rights": "Demo-only placeholder for the fictional QA Brand used in sample catalogue data."
   }
 }

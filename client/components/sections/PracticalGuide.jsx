@@ -54,12 +54,9 @@ export default function PracticalGuide() {
           Use the tyre finder <ArrowUpRight size={15} aria-hidden="true" />
         </a>
       </div>
-      <div className="mt-7 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="mt-7 grid gap-x-6 gap-y-7 sm:grid-cols-2 xl:grid-cols-4">
         {(items || []).map(([n, title, copy, Icon]) => (
-          <div
-            className="rounded-[16px] border border-[#dfe9db] bg-white p-5"
-            key={n}
-          >
+          <div className="min-w-0" key={n}>
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-extrabold text-[#498055]">
                 {n}

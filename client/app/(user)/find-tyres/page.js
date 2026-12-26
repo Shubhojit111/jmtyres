@@ -71,17 +71,19 @@ export default async function FindTyresPage({ searchParams }) {
         </section>
       </div>
 
-      {/* Results grid + filters */}
+      {/* Results grid + vehicle details + filters */}
       <CatalogueClient
         initial={{
           q: value(resolvedSearchParams, "q"),
           category: value(resolvedSearchParams, "category"),
           brand: value(resolvedSearchParams, "brand"),
           size: value(resolvedSearchParams, "size"),
+          sizes: value(resolvedSearchParams, "sizes"),
           minPrice: value(resolvedSearchParams, "minPrice"),
           maxPrice: value(resolvedSearchParams, "maxPrice"),
           availability: value(resolvedSearchParams, "availability"),
           sort: value(resolvedSearchParams, "sort") || "newest",
+          vehicleQuery: value(resolvedSearchParams, "vehicleQuery"),
           vehicleType: value(resolvedSearchParams, "vehicleType"),
           make: value(resolvedSearchParams, "make"),
           model: value(resolvedSearchParams, "model"),

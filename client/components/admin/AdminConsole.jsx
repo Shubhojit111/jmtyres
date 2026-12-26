@@ -5,9 +5,11 @@ import {
   Bell,
   Boxes,
   ClipboardList,
+  FileText,
   LayoutDashboard,
   LogOut,
   Mail,
+  MailCheck,
   PanelLeftClose,
   PanelLeftOpen,
   PencilRuler,
@@ -24,11 +26,13 @@ import AdminProducts from "./Products";
 import AdminOemSync from "./OemSync";
 import AdminProductDoctor from "./ProductDoctor";
 import AdminOrders from "./Orders";
+import AdminInvoices from "./Invoices";
 import AdminRequests from "./Requests";
 import AdminEnquiries from "./Enquiries";
 import AdminCustomers from "./Customers";
 import AdminContent from "./Content";
 import AdminBusiness from "./Business";
+import AdminMailSettings from "./MailSettings";
 import AdminBell from "./AdminBell";
 import AdminNotifications from "./Notifications";
 import { clearLocalUserData } from "@/lib/clearUserData";
@@ -42,6 +46,7 @@ const groups = [
       ["oem-sync", "OEM sync", RefreshCw],
       ["product-doctor", "Product Doctor", Stethoscope],
       ["orders", "Orders", ShoppingBag],
+      ["invoices", "Invoices", FileText],
       ["requests", "Purchase requests", ClipboardList],
     ],
   ],
@@ -50,6 +55,7 @@ const groups = [
     "Content",
     [
       ["enquiries", "Customer enquiries", Mail],
+      ["mail", "Mail settings", MailCheck],
       ["content", "Website content", PencilRuler],
       ["business", "Business details", Store],
     ],
@@ -120,7 +126,7 @@ export default function AdminConsole({ section = "overview" }) {
         }`}
       >
         <aside
-          className={`flex flex-col bg-[#143b27] text-white lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto ${
+          className={`no-scrollbar flex flex-col bg-[#143b27] text-white lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto ${
             collapsed ? "p-2.5" : "p-3.5"
           }`}
         >
@@ -186,7 +192,7 @@ export default function AdminConsole({ section = "overview" }) {
 
           <nav
             aria-label="Admin navigation"
-            className="mt-4 flex gap-1 overflow-x-auto pb-1 lg:flex-col lg:gap-3 lg:overflow-visible lg:pb-0"
+            className="no-scrollbar mt-4 flex gap-1 overflow-x-auto pb-1 lg:flex-col lg:gap-3 lg:overflow-visible lg:pb-0"
           >
             {groups.map(([group, items]) => (
               <div
@@ -309,10 +315,14 @@ export default function AdminConsole({ section = "overview" }) {
                 <AdminProductDoctor />
               ) : section === "orders" ? (
                 <AdminOrders />
+              ) : section === "invoices" ? (
+                <AdminInvoices />
               ) : section === "requests" ? (
                 <AdminRequests />
               ) : section === "enquiries" ? (
                 <AdminEnquiries />
+              ) : section === "mail" ? (
+                <AdminMailSettings />
               ) : section === "customers" ? (
                 <AdminCustomers />
               ) : section === "content" ? (

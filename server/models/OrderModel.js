@@ -50,3 +50,33 @@ export const orderPaymentSchema = z.object({
   razorpay_signature: z.string().max(160).optional(),
   demo: z.boolean().optional().default(false),
 });
+
+const invoicePaise = z.coerce.number().int().min(0).max(1000000000);
+const invoiceItemSchema = z.object({
+  name: text(140),
+  details: cleanOptional(160),
+  quantity: z.coerce.number().int().min(1).max(999),
+  pricePaise: invoicePaise,
+}).strict();
+
+/** Owner-edited invoice snapshot. Kept separate from order items/address so
+ * stock reservation, cancellation restock and payment totals never change
+ * when an invoice is corrected. */
+export const invoiceUpdateSchema = z.object({
+  invoiceNumber: z.string().trim().min(1).max(60).regex(/^[A-Za-z0-9][A-Za-z0-9._/-]*$/, 'Enter a valid invoice number.'),
+  invoiceDate: z.union([z.string(), z.date()]).transform(value => new Date(value)).refine(value => !Number.isNaN(value.getTime()), 'Enter a valid invoice date.'),
+  billedTo: z.object({
+    name: text(90),
+    phone: cleanOptional(30),
+    email: z.union([z.string().trim().email().max(254), z.literal('')]).optional().default(''),
+    line1: cleanOptional(160),
+    line2: cleanOptional(160),
+    city: cleanOptional(80),
+    state: cleanOptional(80),
+    pincode: cleanOptional(12),
+  }).strict(),
+  items: z.array(invoiceItemSchema).min(1).max(50),
+  shippingPaise: invoicePaise.optional().default(0),
+  discountPaise: invoicePaise.optional().default(0),
+  notes: cleanOptional(500),
+}).strict();

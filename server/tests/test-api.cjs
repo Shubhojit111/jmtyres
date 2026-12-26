@@ -14,11 +14,11 @@ async function call(path,{method='GET',body,cookie='',status=200,form,origin}={}
 const check=(condition,label)=>{assert(condition,label);console.log(`PASS ${++count}: ${label}`);};
 (async()=>{
   const health=(await call('/api/health')).data;check(health.ok&&health.database?.status==='connected'&&['demo','live'].includes(health.payments.mode)&&(health.payments.mode==='demo'||health.payments.liveReady)&&health.notifications.whatsApp==='redirect_only','Mongo connected, configured payment mode and redirect-only WhatsApp');
-  const list=(await call('/api/products?brand=CEAT')).data;check(list.total>=1&&list.items.some(x=>x.isDemo),'demo fixtures visible from database');
+  const list=(await call('/api/products?brand=CEAT&q=DEMO')).data;check(list.total>=1&&list.items.some(x=>x.isDemo),'demo fixtures visible from database');
   const categories=(await call('/api/categories')).data;const brands=(await call('/api/brands')).data;check(categories.items.length>=4&&brands.items.length>=5,'dynamic category and brand APIs');
   const filter=(await call('/api/products?category=Bike&availability=available&sort=price_asc')).data;check(filter.items.length>0&&filter.items.every(x=>x.category==='Bike'&&x.stockQty>0)&&filter.items.every((x,i)=>i===0||x.pricePaise>=filter.items[i-1].pricePaise),'database category, stock and sort filtering');
   const sizeList=(await call('/api/products?size=205%2F55%20R16')).data;check(sizeList.items.some(x=>x.tyre.width===205),'structured size filter');
-  const finder=(await call('/api/tyre-finder/search',{method:'POST',body:{method:'size',width:205,aspectRatio:55,rimDiameter:16}})).data;check(finder.items.length>0&&finder.items.every(x=>x.tyre.size==='205/55 R16'),'size finder queries database');
+  const finder=(await call('/api/tyre-finder/search',{method:'POST',body:{method:'size',width:205,aspectRatio:55,rimDiameter:16}})).data;check(finder.items.length>0&&finder.items.every(x=>x.tyre.width===205&&x.tyre.aspectRatio===55&&x.tyre.rimDiameter===16),'size finder queries database');
   await call('/api/tyre-finder/search',{method:'POST',body:{method:'size',width:205},status:400});check(true,'incomplete finder request rejected');
   await call('/api/admin/dashboard',{status:401});await call('/api/requests',{method:'POST',body:{},status:401});check(true,'admin and purchase APIs protected');
   await call('/api/auth/login',{method:'POST',body:{email:'fake@example.test',password:'wrong'},status:401});
@@ -80,7 +80,7 @@ const check=(condition,label)=>{assert(condition,label);console.log(`PASS ${++co
   const concurrent=await Promise.all(pending.map(x=>call(`/api/admin/requests/${x.data.request.requestId}/approve`,{method:'PATCH',cookie:admin,body:{paymentType:'full'},status:200}).catch(e=>e)));
   const success=concurrent.filter(x=>x.data?.request?.status==='awaiting_payment');const failures=concurrent.filter(x=>x instanceof Error);
   check(success.length===1&&failures.length===1&&(await call(`/api/products/${created.slug}`)).data.product.stockQty===0,'concurrent approvals cannot oversell stock');
-  const detail=(await call(`/api/products/${created.slug}`)).data.product;check(detail.stockStatus==='Out of Stock','zero stock exposed to product CTA');
+  const detail=(await call(`/api/products/${created.slug}`)).data.product;check(detail.stockStatus==='On Order','zero stock exposed to product CTA');
   await call('/api/requests',{method:'POST',cookie:customer,body:requestBody,status:409});
   await call(`/api/admin/requests/${success[0].data.request.requestId}/cancel`,{method:'PATCH',cookie:admin,body:{reason:'QA cancellation with explicit restock'}});
   check((await call(`/api/products/${created.slug}`)).data.product.stockQty===1,'cancellation restores reserved stock explicitly');

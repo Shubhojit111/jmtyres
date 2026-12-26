@@ -71,6 +71,14 @@ export function validateEnvironment() {
   if (!Number.isSafeInteger(env.port) || env.port < 1 || env.port > 65535) throw Error('Set PORT to a valid TCP port.');
   if (!env.mongoUri) throw Error('Set MONGODB_URI before starting in production.');
   if (production && Buffer.byteLength(env.authSecret) < 32) throw Error('Set AUTH_SECRET to at least 32 random bytes before starting production.');
+  if (!Number.isInteger(env.smtp.port) || env.smtp.port < 1 || env.smtp.port > 65535) throw Error('Set SMTP_PORT to a valid TCP port (usually 587 or 465).');
+  const smtpAny = Boolean(env.smtp.host || env.smtp.user || env.smtp.pass || env.smtp.from);
+  const smtpReady = Boolean(env.smtp.host && env.smtp.from && env.smtp.user && env.smtp.pass);
+  if (smtpAny && !smtpReady) throw Error('SMTP is partially configured: set SMTP_HOST, SMTP_PORT, SMTP_SECURE, SMTP_USER, SMTP_PASS and SMTP_FROM together.');
+  if (env.ownerEmail && !/^\S+@\S+\.\S+$/.test(env.ownerEmail)) throw Error('OWNER_EMAIL must be a valid email address.');
+  if (production && !smtpReady && process.env.ALLOW_DEMO_EMAIL !== 'true') {
+    throw Error('Configure SMTP_HOST, SMTP_USER, SMTP_PASS and SMTP_FROM for order emails in production (or explicitly opt out with ALLOW_DEMO_EMAIL=true).');
+  }
   // A production frontend origin is needed for browser POST requests proxied by Next.
   if (production && !env.frontendOrigin && !env.trustedOrigins.length) throw Error('Set FRONTEND_ORIGIN to the public frontend origin in production.');
   if (production) {

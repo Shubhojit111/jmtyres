@@ -61,7 +61,7 @@ export default async function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: jsonLd }}
       />
-      <div className="mx-auto w-full max-w-[1440px] px-5 pt-5 sm:px-8 lg:px-10 max-[720px]:!px-6 max-[720px]:pt-0">
+      <div className="mx-auto w-full max-w-[1440px] px-5 pt-5 sm:px-8 lg:px-10 max-[720px]:!px-3 max-[720px]:pt-0">
         <Hero content={content} />
         <div className="mt-6 w-full space-y-10 sm:mt-[66px] lg:space-y-14">
           <LocalProof />

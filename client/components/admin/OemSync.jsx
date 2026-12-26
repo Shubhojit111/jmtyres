@@ -475,44 +475,46 @@ export default function AdminOemSync() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-xl font-extrabold text-[#143b27]">OEM Catalogue Sync</h1>
-          <p className="text-[12.5px] text-[#5c6d60]">
-            Manage all 10 official manufacturer feeds, pricing sheets, warranties, and schedules in one clean workspace.
-          </p>
+      {/* Pinned header + workspace tabs */}
+      <div className="sticky top-[57px] z-20 -mx-5 space-y-3 border-b border-[#e3eae0] bg-[#f4f8f2]/95 px-5 pb-3 pt-2 backdrop-blur-sm sm:-mx-7 sm:px-7">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h1 className="text-xl font-extrabold text-[#143b27]">OEM Catalogue Sync</h1>
+            <p className="text-[12.5px] text-[#5c6d60]">
+              Manage all 10 official manufacturer feeds, pricing sheets, warranties, and schedules in one clean workspace.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2">
+            <a
+              className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#d6e4d5] bg-white px-4 text-[12px] font-bold text-[#143b27] hover:bg-[#eff5ed]"
+              href="/admin/product-doctor"
+            >
+              <Stethoscope size={14} />
+              Product Doctor
+            </a>
+            {(() => {
+              const totalBrands = (data?.brands || []).length || 10;
+              const enabledCount = Math.max(0, totalBrands - disabledBrands.length);
+              return (
+                <button
+                  className={buttonClass}
+                  disabled={Boolean(busyBrand) || activeBrands.length > 0 || enabledCount === 0}
+                  onClick={() => runSync("all")}
+                  type="button"
+                >
+                  <RefreshCw className={activeBrands.length > 0 ? "animate-spin" : ""} size={14} />
+                  {activeBrands.length > 0
+                    ? `Syncing ${activeBrands.length} brand${activeBrands.length > 1 ? "s" : ""}…`
+                    : enabledCount === totalBrands
+                      ? `Sync all ${totalBrands} brands`
+                      : `Sync all (${enabledCount} enabled)`}
+                </button>
+              );
+            })()}
+          </div>
         </div>
-        <div className="flex flex-wrap items-center gap-2">
-          <a
-            className="inline-flex min-h-[40px] items-center gap-1.5 rounded-full border border-[#d6e4d5] bg-white px-4 text-[12px] font-bold text-[#143b27] hover:bg-[#eff5ed]"
-            href="/admin/product-doctor"
-          >
-            <Stethoscope size={14} />
-            Product Doctor
-          </a>
-          {(() => {
-            const totalBrands = (data?.brands || []).length || 10;
-            const enabledCount = Math.max(0, totalBrands - disabledBrands.length);
-            return (
-              <button
-                className={buttonClass}
-                disabled={Boolean(busyBrand) || activeBrands.length > 0 || enabledCount === 0}
-                onClick={() => runSync("all")}
-                type="button"
-              >
-                <RefreshCw className={activeBrands.length > 0 ? "animate-spin" : ""} size={14} />
-                {activeBrands.length > 0
-                  ? `Syncing ${activeBrands.length} brand${activeBrands.length > 1 ? "s" : ""}…`
-                  : enabledCount === totalBrands
-                    ? `Sync all ${totalBrands} brands`
-                    : `Sync all (${enabledCount} enabled)`}
-              </button>
-            );
-          })()}
-        </div>
-      </div>
 
-      {/* At-a-glance KPI summary strip */}
+        {/* At-a-glance KPI summary strip */}
       <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         <div className="rounded-2xl border border-[#e3eae0] bg-white px-4 py-3.5">
           <p className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#5c6d60]">Synced Tyres</p>
@@ -540,26 +542,29 @@ export default function AdminOemSync() {
         </div>
       </div>
 
-      {/* Clean horizontal workspace tabs */}
-      <div className="flex gap-1.5 overflow-x-auto rounded-2xl border border-[#e3eae0] bg-white p-1.5">
-        {tabs.map((t) => {
-          const isActive = activeTab === t.key;
-          return (
-            <button
-              key={t.key}
-              className={`shrink-0 rounded-xl px-4 py-2 text-[12px] font-bold transition ${
-                isActive
-                  ? "bg-[#143b27] text-white shadow-sm"
-                  : "text-[#3c5c43] hover:bg-[#eff5ed] hover:text-[#143b27]"
-              }`}
-              onClick={() => setActiveTab(t.key)}
-              type="button"
-            >
-              {t.label}
-            </button>
-          );
-        })}
+        {/* Clean horizontal workspace tabs */}
+        <div className="no-scrollbar flex gap-1.5 overflow-x-auto rounded-2xl border border-[#e3eae0] bg-white p-1.5 shadow-sm">
+          {tabs.map((t) => {
+            const isActive = activeTab === t.key;
+            return (
+              <button
+                key={t.key}
+                className={`shrink-0 rounded-xl px-4 py-2 text-[12px] font-bold transition ${
+                  isActive
+                    ? "bg-[#143b27] text-white shadow-sm"
+                    : "text-[#3c5c43] hover:bg-[#eff5ed] hover:text-[#143b27]"
+                }`}
+                onClick={() => setActiveTab(t.key)}
+                type="button"
+              >
+                {t.label}
+              </button>
+            );
+          })}
+        </div>
       </div>
+
+      
 
       {error && (
         <div className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-[12px] font-medium text-red-800">

@@ -3,6 +3,7 @@ import { env } from '../config/env.js';
 import { emailConfigured, mailTransport, notificationMode } from '../config/email.js';
 import { site } from '../utils/links.js';
 import { notificationLogs } from '../models/NotificationModel.js';
+import { getMailTemplates, renderMailTemplate } from './mailTemplateService.js';
 export { notificationMode, site };
 
 const ownerEmail = () => env.ownerEmail;
@@ -22,14 +23,16 @@ export async function notify({ key, channel = 'email', recipient, subject, messa
     throw error;
   }
   let status = 'demo_log_only'; let errorMessage = ''; let providerId = '';
+  // Header values must never contain line breaks (header injection guard).
+  const safeSubject = String(subject || '').replace(/[\r\n]+/g, ' ').trim().slice(0, 240);
   try {
     if (channel === 'email' && emailConfigured() && recipient) {
-      const result = await mailTransport().sendMail({ from: env.smtp.from, to: recipient, subject: `J.M. Tyres | ${subject}`, text: [message, link].filter(Boolean).join('\n\n'), html: `<div style="font-family:Arial,sans-serif;color:#153c28;max-width:570px;padding:28px;border:1px solid #dbe7dc;border-radius:18px"><strong style="font-size:19px">J.M. Tyre Services</strong><p style="white-space:pre-line;line-height:1.6;color:#263c2c">${escapeHtml(message)}</p>${link ? `<p><a href="${escapeHtml(link)}" style="color:#245b37">View details</a></p>` : ''}<small style="color:#5b6c60">Mulund West, Mumbai · This is a transactional message.</small></div>` });
+      const result = await mailTransport().sendMail({ from: env.smtp.from, to: recipient, replyTo: env.ownerEmail || undefined, subject: `J.M. Tyres | ${safeSubject}`, text: [message, link].filter(Boolean).join('\n\n'), html: `<div style="font-family:Arial,sans-serif;color:#153c28;max-width:570px;padding:28px;border:1px solid #dbe7dc;border-radius:18px"><strong style="font-size:19px">J.M. Tyre Services</strong><p style="white-space:pre-line;line-height:1.6;color:#263c2c">${escapeHtml(message)}</p>${link ? `<p><a href="${escapeHtml(link)}" style="color:#245b37">View details</a></p>` : ''}<small style="color:#5b6c60">Mulund West, Mumbai · This is a transactional message.</small></div>` });
       providerId = result.messageId; status = 'sent';
     }
   } catch (error) { status = 'failed'; errorMessage = String(error.message).slice(0, 280); }
   await notificationLogs(db).updateOne({ _id: doc }, { $set: { status, error: errorMessage, providerId, updatedAt: new Date() } });
-  return { status };
+  return { status, error: errorMessage };
 }
 export async function notifyRequestSubmitted(request, customer) {
   const url = `${site()}/admin/requests?request=${encodeURIComponent(request.requestId)}`;
@@ -51,23 +54,74 @@ export async function notifyRequestStatus(request, customer, event) {
 }
 export async function notifyOrderPlaced(order, customer) {
   const items = (order.items || []).map(item => `${item.name} × ${item.quantity}`).join('\n');
+  const totalStr = `₹${(order.totalPaise / 100).toLocaleString('en-IN')}`;
+  const invoiceNumber = order.invoiceNumber || `INV-${String(order.orderId || '').replace(/^JM-ORD-/i, '')}`;
   const url = `${site()}/admin/orders?order=${encodeURIComponent(order.orderId)}`;
-  const description = `${order.orderId}\n${order.address.name} · ${order.address.phone}\n${items}\nTotal ₹${(order.totalPaise / 100).toLocaleString('en-IN')}\nPayment: ${order.paymentMethod.toUpperCase()} · ${order.paymentStatus}\n${url}`;
-  return Promise.all([
+  const description = `${order.orderId}\n${order.address.name} · ${order.address.phone}\n${items}\nTotal ${totalStr}\nPayment: ${order.paymentMethod.toUpperCase()} · ${order.paymentStatus}\n${url}`;
+  const recipientEmail = customer?.email || order?.address?.email || '';
+
+  const tasks = [
     notify({ key: `order:${order.orderId}:owner`, recipient: ownerEmail(), subject: `New order ${order.orderId}`, message: description, link: url }),
-    notify({ key: `order:${order.orderId}:customer`, recipient: customer.email, subject: 'Order received', message: `Thanks ${customer.name}. Your order ${order.orderId} has been saved.\n\n${items}\nTotal ₹${(order.totalPaise / 100).toLocaleString('en-IN')}\n\nTrack it in your account.`, link: `${site()}/account` }),
-  ]);
+  ];
+
+  const db = await getDb();
+  const tpl = await getMailTemplates(db);
+  if (tpl.orderPlacedEnabled && recipientEmail) {
+    const vars = {
+      orderId: order.orderId,
+      invoiceNumber,
+      customerName: customer?.name || order.address?.name || 'Customer',
+      items,
+      total: totalStr,
+      paymentMethod: order.paymentMethod === 'cod' ? 'Cash on Delivery' : String(order.paymentMethod || '').toUpperCase(),
+      paymentStatus: String(order.paymentStatus || '').replace(/_/g, ' '),
+      address: [order.address?.line1, order.address?.city, order.address?.pincode].filter(Boolean).join(', '),
+    };
+    const subject = renderMailTemplate(tpl.orderPlacedSubject, vars);
+    const message = [
+      renderMailTemplate(tpl.orderPlacedGreeting, vars),
+      renderMailTemplate(tpl.orderPlacedBody, vars),
+      renderMailTemplate(tpl.orderPlacedFooter, vars),
+    ]
+      .filter((part) => String(part || '').trim())
+      .join('\n\n');
+    tasks.push(
+      notify({
+        key: `order:${order.orderId}:customer`,
+        recipient: recipientEmail,
+        subject,
+        message,
+        link: `${site()}/order/${encodeURIComponent(order.orderId)}`,
+      }),
+    );
+  }
+  return Promise.all(tasks);
 }
 export async function notifyOrderStatus(order, customer, event) {
-  const messages = {
+  const statusNotes = {
     paid: `Payment for order ${order.orderId} was recorded successfully.`,
     confirmed: `Order ${order.orderId} has been confirmed by the shop.`,
     packed: `Order ${order.orderId} is packed and ready for dispatch.`,
     shipped: `Order ${order.orderId} is on its way.`,
     delivered: `Order ${order.orderId} was delivered. Thank you for choosing J.M. Tyres.`,
-    cancelled: `Order ${order.orderId} was cancelled. Any reserved stock has been released.`,
+    cancelled: `Order ${order.orderId} was cancelled.${order.cancellationReason ? ` Reason: ${order.cancellationReason}.` : ''} Any reserved stock has been released.`,
   };
-  return notify({ key: `order:${order.orderId}:${event}`, recipient: customer.email, subject: `Order ${event}`, message: messages[event] || `Order ${order.orderId} status changed: ${event}.`, link: `${site()}/account` });
+  const db = await getDb();
+  const tpl = await getMailTemplates(db);
+  if (!tpl.orderStatusEnabled) return { status: 'disabled' };
+  const vars = {
+    orderId: order.orderId,
+    customerName: customer?.name || order.address?.name || 'Customer',
+    status: event,
+    statusNote: statusNotes[event] || `Order ${order.orderId} status changed: ${event}.`,
+  };
+  return notify({
+    key: `order:${order.orderId}:${event}`,
+    recipient: customer?.email || order?.address?.email || '',
+    subject: renderMailTemplate(tpl.orderStatusSubject, vars),
+    message: renderMailTemplate(tpl.orderStatusBody, vars),
+    link: `${site()}/order/${encodeURIComponent(order.orderId)}`,
+  });
 }
 export async function notifyLowStock(product, remaining) {
   const link = `${site()}/admin/products?product=${encodeURIComponent(product.sku)}`;

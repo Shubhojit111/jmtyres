@@ -1,7 +1,7 @@
 import { getDb } from '../config/db.js';
 import { parse } from '../utils/validation.js';
 import { siteContent, contentSchema, defaultHome } from '../models/SiteContentModel.js';
-import { businessSettings, businessSchema, defaultBusiness, toEditable, toPublic } from '../models/BusinessModel.js';
+import { businessSettings, businessSchema, invoiceLogoSchema, defaultBusiness, toEditable, toPublic } from '../models/BusinessModel.js';
 import { auditLogs } from '../models/AuditLogModel.js';
 
 export { defaultHome };
@@ -33,4 +33,13 @@ export async function updateBusiness(input, admin) {
   await businessSettings(db).updateOne({_id:'business'},{$set:{...data,updatedBy:admin._id,updatedAt:new Date()}},{upsert:true});
   await auditLogs(db).insertOne({type:'update_business_settings',actorId:admin._id,createdAt:new Date()});
   return toEditable(data);
+}
+/** Change (or clear, for the built-in mark) the invoice logo shown top-left
+ * on every invoice. Uploaded images come from POST /api/admin/products/images. */
+export async function updateInvoiceLogo(input, admin) {
+  const { logoUrl } = parse(invoiceLogoSchema, input);
+  const db = await getDb();
+  await businessSettings(db).updateOne({_id:'business'},{$set:{invoiceLogo:logoUrl,updatedBy:admin._id,updatedAt:new Date()}},{upsert:true});
+  await auditLogs(db).insertOne({type:'update_invoice_logo',actorId:admin._id,createdAt:new Date()});
+  return { invoiceLogo: logoUrl };
 }

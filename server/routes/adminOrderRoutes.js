@@ -9,4 +9,5 @@ router.get('/:idOrCode', asyncRoute(order.detail));
 router.patch('/:idOrCode/status', jsonBody, asyncRoute(order.updateStatus));
 router.patch('/:idOrCode/paid', jsonBody, asyncRoute(order.markPaid));
 router.patch('/:idOrCode/refund', jsonBody, asyncRoute(order.markRefunded));
+router.patch('/:idOrCode/invoice', jsonBody, asyncRoute(order.editInvoice));
 export default router;

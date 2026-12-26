@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from "react";
 import {
   ArrowUpRight,
   Check,
+  FileText,
   Heart,
   LayoutGrid,
   Loader2,
@@ -24,6 +25,7 @@ import { useBusiness } from "@/components/store/BusinessProvider";
 import { formatDate, formatINR, statusLabel } from "@/lib/data/money";
 import { whatsappLink } from "@/lib/data/enquiry";
 import { clearLocalUserData } from "@/lib/clearUserData";
+import InvoiceModal from "@/components/ui/InvoiceModal";
 
 /* jm_address_v1 is the single-object key that CheckoutClient reads. We keep it in
    sync with the currently-selected/ default address so checkout is unaffected. The
@@ -61,6 +63,7 @@ const NAV = [
   { id: "profile", label: "Profile", Icon: UserRound },
   { id: "addresses", label: "Addresses", Icon: MapPin },
   { id: "orders", label: "Orders", Icon: ShoppingBag },
+  { id: "invoices", label: "Invoices", Icon: FileText },
   { id: "requests", label: "Requests", Icon: PackageCheck },
 ];
 
@@ -174,6 +177,7 @@ export default function AccountDashboard({ user, onLogout, onUserUpdate }) {
   const [orderPage, setOrderPage] = useState(1);
   const [orderLoading, setOrderLoading] = useState(true);
   const [orderError, setOrderError] = useState("");
+  const [invoiceOrder, setInvoiceOrder] = useState(null);
 
   // Profile
   const [profile, setProfile] = useState({ name: user.name, phone: user.phone || "" });
@@ -602,7 +606,7 @@ export default function AccountDashboard({ user, onLogout, onUserUpdate }) {
               <p className="mt-1.5 text-[12px] text-[#59705e]">
                 Keep your contact details up to date so we can reach you about orders and fitting.
               </p>
-              <form className="mt-5 grid max-w-[520px] gap-4 sm:grid-cols-2" onSubmit={saveProfile}>
+              <form className="mt-5 grid w-full gap-4 sm:grid-cols-2" onSubmit={saveProfile}>
                 <label className={labelClass}>
                   Full name
                   <input
@@ -866,12 +870,14 @@ export default function AccountDashboard({ user, onLogout, onUserUpdate }) {
                 ) : (
                   <div className="mt-4 divide-y divide-[#e4ece2]">
                     {(orders.items || []).map((item) => (
-                      <a
-                        className="flex flex-wrap items-center justify-between gap-3 py-4 hover:text-[#25653c]"
-                        href={`/order/${item.orderId}`}
+                      <div
+                        className="flex flex-wrap items-center justify-between gap-3 py-4"
                         key={item.id}
                       >
-                        <span className="flex min-w-0 items-center gap-3">
+                        <a
+                          className="flex min-w-0 flex-1 items-center gap-3 hover:text-[#25653c]"
+                          href={`/order/${item.orderId}`}
+                        >
                           <OrderThumbs items={item.items} />
                           <span className="min-w-0">
                             <strong className="block truncate text-[13px]">{item.orderId}</strong>
@@ -880,15 +886,25 @@ export default function AccountDashboard({ user, onLogout, onUserUpdate }) {
                               {item.paymentMethod === "cod" ? "Cash on delivery" : "Online payment"}
                             </small>
                           </span>
-                        </span>
-                        <span className="text-right">
-                          <strong className="block text-[13px]">{formatINR(item.totalPaise)}</strong>
-                          <span className="mt-1 flex flex-wrap justify-end gap-1.5">
-                            <StatusChip value={item.status} />
-                            <StatusChip value={item.paymentStatus} />
-                          </span>
-                        </span>
-                      </a>
+                        </a>
+                        <div className="flex items-center gap-3">
+                          <button
+                            className="inline-flex min-h-[32px] items-center gap-1 rounded-full border border-[#c7d9c6] bg-white px-3 text-[11px] font-extrabold text-[#173d28] hover:bg-[#eef5ec]"
+                            onClick={() => setInvoiceOrder(item)}
+                            type="button"
+                          >
+                            <FileText aria-hidden="true" size={12} />
+                            Invoice
+                          </button>
+                          <div className="text-right">
+                            <strong className="block text-[13px]">{formatINR(item.totalPaise)}</strong>
+                            <span className="mt-1 flex flex-wrap justify-end gap-1.5">
+                              <StatusChip value={item.status} />
+                              <StatusChip value={item.paymentStatus} />
+                            </span>
+                          </div>
+                        </div>
+                      </div>
                     ))}
                   </div>
                 ))}
@@ -896,6 +912,93 @@ export default function AccountDashboard({ user, onLogout, onUserUpdate }) {
               {orders && (
                 <Pagination
                   labelledBy="Your order pages"
+                  onChange={setOrderPage}
+                  page={orderPage}
+                  pages={orders.pages}
+                />
+              )}
+            </section>
+          )}
+
+          {/* Invoices */}
+          {section === "invoices" && (
+            <section className="rounded-[19px] border border-[#dfeadd] bg-white p-6 sm:p-7">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="flex items-center gap-2 text-[20px] font-extrabold tracking-[-.05em]">
+                    <FileText aria-hidden="true" size={20} />
+                    Your invoices
+                  </h2>
+                  <p className="mt-1 text-[12px] text-[#5c7462]">
+                    View or print the invoice for any order you have placed.
+                  </p>
+                </div>
+                <a className="text-[12px] font-extrabold text-[#2d6840] underline" href="/find-tyres">
+                  Shop tyres <ArrowUpRight aria-hidden="true" className="inline" size={15} />
+                </a>
+              </div>
+
+              {orderError && (
+                <p className="mt-4 rounded-xl border border-red-200 bg-red-50 p-3.5 text-[12px] font-semibold text-red-800" role="alert">
+                  {orderError}
+                </p>
+              )}
+              {!orders && orderLoading && !orderError && <LoadingLine>Loading invoices…</LoadingLine>}
+
+              {orders &&
+                (!orders.items?.length ? (
+                  <p className="mt-4 rounded-xl bg-[#f3f7f2] p-5 text-[13px] text-[#4d6754]">
+                    No invoices yet. Invoices appear automatically as soon as you place an order.
+                  </p>
+                ) : (
+                  <div className="mt-4 divide-y divide-[#e4ece2]">
+                    {(orders.items || []).map((item) => {
+                      const invoice = item.invoice || {};
+                      const invoiceNo =
+                        invoice.number ||
+                        item.invoiceNumber ||
+                        `INV-${String(item.orderId || "").replace(/^JM-ORD-/i, "")}`;
+                      return (
+                      <div
+                        className="flex flex-wrap items-center justify-between gap-3 py-4"
+                        key={item.id}
+                      >
+                        <div className="min-w-0">
+                          <strong className="flex flex-wrap items-center gap-2 truncate text-[13.5px] font-extrabold text-[#163020]">
+                            {invoiceNo}
+                            {invoice.customised && (
+                              <span className="rounded-full bg-[#e9f2e7] px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-[#3d6f50]">
+                                Updated
+                              </span>
+                            )}
+                          </strong>
+                          <small className="mt-0.5 block text-[11px] text-[#67806c]">
+                            Order {item.orderId} · {formatDate(invoice.date || item.invoiceDate || item.createdAt)} · {invoice.items?.length || item.items.length} {(invoice.items?.length || item.items.length) === 1 ? "item" : "items"}
+                          </small>
+                        </div>
+                        <div className="flex items-center gap-3">
+                          <div className="text-right">
+                            <strong className="block text-[13px]">{formatINR(invoice.totalPaise ?? item.totalPaise)}</strong>
+                            <StatusChip value={item.paymentStatus} />
+                          </div>
+                          <button
+                            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-[#173d28] px-4 text-[11.5px] font-extrabold text-white transition hover:bg-[#255a3b]"
+                            onClick={() => setInvoiceOrder(item)}
+                            type="button"
+                          >
+                            <FileText aria-hidden="true" size={13} />
+                            View / Print
+                          </button>
+                        </div>
+                      </div>
+                      );
+                    })}
+                  </div>
+                ))}
+
+              {orders && (
+                <Pagination
+                  labelledBy="Your invoice pages"
                   onChange={setOrderPage}
                   page={orderPage}
                   pages={orders.pages}
@@ -978,6 +1081,7 @@ export default function AccountDashboard({ user, onLogout, onUserUpdate }) {
           )}
         </div>
       </div>
+      <InvoiceModal onClose={() => setInvoiceOrder(null)} order={invoiceOrder} />
     </div>
   );
 }

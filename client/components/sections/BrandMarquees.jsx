@@ -54,7 +54,7 @@ function LogoCard({ item, decorative = false }) {
 }
 
 export default function BrandMarquees({ brands = [] }) {
-  const current = brands.filter((item) => item.count > 0);
+  const current = brands.filter((item) => item.count > 0 && brandLogos[item.name]);
   const listed = current.length
     ? current
     : Object.keys(brandLogos).map((name) => ({ name, count: 0, demoCount: 0 }));

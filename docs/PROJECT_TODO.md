@@ -60,3 +60,27 @@ These entries may be intentional product boundaries rather than defects. Confirm
 ## Completion rule
 
 Close each item only when its verification criteria are met and evidence (test output, configuration check without secret disclosure, or owner-approved scope decision) is recorded. Reclassify unconfirmed risks as confirmed defects only after reproducing them. Add any additional issues discovered by runtime testing to the appropriate category with owner, priority, effort, due date, and acceptance criteria.
+
+---
+
+## Addendum — 2026-12-26 (current status supersedes the historical register above)
+
+Full audit, environment matrix and go-live runbook: [`docs/PRE_PRODUCTION_AUDIT_2026-12-26.md`](PRE_PRODUCTION_AUDIT_2026-12-26.md).
+
+**Verified locally on 2026-12-26**
+
+- UI/UX overhaul completed and browser-verified on desktop + mobile: brand wheel preloader, hero without reload flicker, mobile spacing, mobile menu selected state (light sage) with background scroll-through, hidden header call replaced by floating call/top FABs, product range, featured catalogue, local brand logo marquee (13 logos), TyreCare/Engineering clip reveals + gradients, shorter testimonials, plain "Good to know" cards, vehicle details removed from Find Tyres, wishlist heart moved off baked-in product spec text, full-width account profile, single `<h1>` per page.
+- Invoices: automatic per-order invoice snapshot; admin can edit invoice number/date/billed-to/items/qty/price/shipping/discount/notes (server recomputes totals; order items, totals, stock and address untouched); duplicate numbers rejected; customers see a read-only invoice; print sheet opens a self-contained escaped HTML page; top-left logo defaults to the JM mark and can be changed by upload/URL/reset in the invoice editor or Business details.
+- Nodemailer: pooled transport with timeouts + TLS 1.2 minimum; startup validation (`validateEnvironment`) fails fast on missing/partial config, invalid ports/emails/origins, unsafe production payment/email defaults; `ALLOW_DEMO_EMAIL=true` is the only way to run production without SMTP; mail-settings GET/PATCH/test endpoints verified; invalid recipient rejected; unreachable SMTP returns HTTP 502 quickly.
+- Tests passing: `test:architecture` (15 models, 99 routes, 74 modules), `test:contracts` (56 checks), `test:middleware` (11/11), `test:api` (45/45; three stale assertions updated for the current catalogue), smoke (8/8), `lint:assets` (14 images, 133 files), `next build` (Next.js 16.5.3), `npm audit --omit=dev` (0 vulnerabilities in both apps), Playwright route sweep (15 routes × 2 viewports) and invoice/browser E2E with zero console errors.
+- Historical register items status: BUG-02 (dependency advisories) — production dependency audit is clean at the pinned versions (`nodemailer 10.6.8`, `sharp 0.35.6`, `zod 4.6.7`); BUG-03 (install scripts) — image upload/processing works locally; BUG-04/GAP-02 live Razorpay failure/retry/webhook still require real sandbox credentials; GAP-01 local workflow tests now run against the replica set; GAP-03 SMTP code path verified, real inbox delivery still requires credentials; GAP-04 R2 still requires credentials.
+- Image 1 ("pink alert" in admin): not reproduced across all admin sections; no `role=alert` errors or API failures on load; friendly admin error boundary and inline alerts exist. Treat as unconfirmed/unreproduced pending a section URL/console capture if it recurs.
+
+**Still required before production (external configuration, not code)**
+
+- [ ] MongoDB Atlas connection via private ENV (`MONGODB_URI`, `MONGODB_DB`, `REQUIRE_REPLICA_SET=true`, `AUTH_SECRET` ≥32 bytes); rotate any previously exposed credential; restrict network/user permissions; enable backups.
+- [ ] Razorpay live keys via private ENV (`PAYMENT_MODE=live`, `RAZORPAY_KEY_ID=rzp_live_…`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`); webhook URL on the API host with raw body preserved; run a real low-value payment + webhook test.
+- [ ] SMTP via private ENV (`SMTP_HOST`, `SMTP_PORT`, `SMTP_SECURE`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM`, `OWNER_EMAIL`, `SITE_URL`); send test mail from Admin → Mail settings; confirm inbox delivery, SPF/DKIM/DMARC and password-reset links.
+- [ ] Cloudflare R2 via private ENV (`R2_ENDPOINT`, `R2_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_PUBLIC_BASE_URL`); test product image and invoice logo upload/replace/delete. Without R2 production uploads return 503.
+- [ ] Production origins/hosting: `NODE_ENV=production`, `FRONTEND_ORIGIN`, `TRUSTED_ORIGINS`, `TRUST_PROXY`, client `BACKEND_URL`, `NEXT_PUBLIC_SITE_URL`; separate Node 24 services over HTTPS; run `admin:create` on the fresh production database; do not copy local demo data.
+- [ ] Commit review/deployment of the uncommitted work on top of `66fb9e5`, then run the deploy-day smoke/runbook in the 2026-12-26 audit.
