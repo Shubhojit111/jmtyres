@@ -1,3 +1,4 @@
+import { env } from '../../config/env.js';
 import { normalizeSize } from './fetchers.mjs';
 
 const GROQ_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
@@ -8,7 +9,7 @@ const GROQ_VISION_MODEL = 'qwen/qwen3.8-27b';
  * Groq Vision. Never throws — returns [] when no key is set or extraction fails.
  */
 export async function extractSizesFromImage(imageUrl, groqApiKey, userAgent = 'Mozilla/5.0') {
-  const key = String(groqApiKey || process.env.GROQ_API_KEY || '').trim();
+  const key = String(groqApiKey || env.groqApiKey || '').trim();
   if (!key || !imageUrl || !/^https:\/\//i.test(imageUrl)) return [];
 
   try {

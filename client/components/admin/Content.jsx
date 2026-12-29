@@ -198,45 +198,47 @@ export default function AdminContent() {
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#3b7650]">
-            Website management
-          </span>
-          <h1 className="mt-1 text-[30px] font-extrabold tracking-[-.07em] sm:text-[34px]">
-            Website content
-          </h1>
-          <p className="mt-1.5 text-[12px] leading-relaxed text-[#607866]">
-            Manage homepage hero copy, catalogue section headings, and customer
-            testimonials.
-          </p>
-        </div>
+      <div className="admin-pin">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#3b7650]">
+              Website management
+            </span>
+            <h1 className="mt-1 text-[30px] font-extrabold tracking-[-.07em] sm:text-[34px]">
+              Website content
+            </h1>
+            <p className="mt-1.5 text-[12px] leading-relaxed text-[#607866]">
+              Manage homepage hero copy, catalogue section headings, and customer
+              testimonials.
+            </p>
+          </div>
 
-        <div className="inline-flex rounded-full border border-[#d6e4d5] bg-white p-1">
-          <button
-            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[12px] font-extrabold transition-colors ${
-              tab === "content"
-                ? "bg-[#163d28] text-white"
-                : "text-[#496250] hover:bg-[#f0f5ef]"
-            }`}
-            onClick={() => setTab("content")}
-            type="button"
-          >
-            <PencilRuler aria-hidden="true" size={14} />
-            Homepage Content
-          </button>
-          <button
-            className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[12px] font-extrabold transition-colors ${
-              tab === "testimonials"
-                ? "bg-[#163d28] text-white"
-                : "text-[#496250] hover:bg-[#f0f5ef]"
-            }`}
-            onClick={() => setTab("testimonials")}
-            type="button"
-          >
-            <MessageSquareQuote aria-hidden="true" size={14} />
-            Testimonials ({testimonials.length})
-          </button>
+          <div className="inline-flex rounded-full border border-[#d6e4d5] bg-white p-1">
+            <button
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[12px] font-extrabold transition-colors ${
+                tab === "content"
+                  ? "bg-[#163d28] text-white"
+                  : "text-[#496250] hover:bg-[#f0f5ef]"
+              }`}
+              onClick={() => setTab("content")}
+              type="button"
+            >
+              <PencilRuler aria-hidden="true" size={14} />
+              Homepage Content
+            </button>
+            <button
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-[12px] font-extrabold transition-colors ${
+                tab === "testimonials"
+                  ? "bg-[#163d28] text-white"
+                  : "text-[#496250] hover:bg-[#f0f5ef]"
+              }`}
+              onClick={() => setTab("testimonials")}
+              type="button"
+            >
+              <MessageSquareQuote aria-hidden="true" size={14} />
+              Testimonials ({testimonials.length})
+            </button>
+          </div>
         </div>
       </div>
 

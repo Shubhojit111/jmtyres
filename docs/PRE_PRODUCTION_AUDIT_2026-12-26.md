@@ -1,7 +1,7 @@
 # Pre-Production Audit & Launch Checklist — 2026-12-26
 
 **Project:** J.M. Tyres (Next.js 16 customer/owner frontend + Express/MongoDB API)
-**Working tree:** uncommitted UI/UX, invoice, and Nodemailer work on top of `66fb9e5` (commit before deploying).
+**Working tree:** audit baseline 2026-12-26; follow-up work (admin pinned headers, navbar scroll fix, env-only OEM Sync credentials) is uncommitted on top of `8914743`. See §8.
 **Audience:** project owner, deployer, and developer finishing production setup.
 
 > **Verdict:** The application code, build, and locally testable flows are in good shape. Production launch is now blocked only by **private infrastructure configuration and real-provider smoke tests** (MongoDB Atlas, Razorpay live keys/webhook, SMTP credentials, Cloudflare R2, public HTTPS domains). No code defect was reproduced for the "pink admin alert" screenshot; see [Open items](#open-items-and-risk-register). Nothing was deployed and no live transaction was performed as part of this audit.
@@ -166,6 +166,20 @@ SMTP go-live checklist:
 - [ ] HTTPS on both public endpoints; `/api/*` and `/uploads/*` proxied to Express with the same origin as the browser (the Next.js rewrite or `vercel.json` handles this).
 - [ ] Confirm no real secret is committed (`.env*` ignored; only `.env.example` tracked).
 
+### 3.6 OEM Sync providers and alerts (optional, ENV only)
+
+These are optional: catalogue sync runs without them, but warranty checks and alert webhooks stay disabled until the environment variables are set. They are read **only** from `process.env` via `server/config/env.js`; they are never stored in MongoDB and are not editable from the admin UI. Saving Automation settings also removes any legacy values that older builds may have stored in the database.
+
+| Variable | Value / purpose |
+| --- | --- |
+| `GROQ_API_KEY` | Groq API key. Used for warranty-page extraction (`openai/gpt-oss-20b`) and for Groq vision OCR of Bridgestone JPEG price charts. |
+| `CONTEXT_DEV_API_KEY` | Context.dev API key for structured warranty-page extraction (preferred when set; falls back to Groq). |
+| `ALERT_WEBHOOK_URL` | `https://…` endpoint that receives OEM Sync failure/drop alerts and the **Send test alert** button on **Admin → OEM sync → Automation & Schedule**. |
+
+- [ ] Set the variables on the API service only (never in client env or tracked files), restart the API, and confirm **Admin → OEM sync → Automation & Schedule** shows them as configured with masked tails.
+- [ ] Use **Send test alert** to verify webhook delivery, and **Check warranties** to verify Context.dev/Groq extraction.
+- [ ] Without any key, warranty checks fail fast with a clear "Set … in the server environment first." message; without the webhook URL, alerts are still recorded in the database but not delivered.
+
 ---
 
 ## 4. Startup validation matrix (enforced by `server/config/env.js`)
@@ -208,15 +222,15 @@ SMTP go-live checklist:
 
 | Item | Severity | Status / action |
 | --- | --- | --- |
-| **Image 1 (pink alert in admin screenshot)** | Low (unreproduced) | Full admin sweep (18 sections) and targeted probes reproduced **no** pink error alert or sidebar overlap; console/API error counts were zero. Admin already has a friendly error boundary (`app/(admin)/error.js`) and inline red-50 alerts for real API failures. Likely a transient API/DB-unavailable state, a now-removed UI issue, or the Next.js dev overlay. If it recurs, capture the section URL and browser console/network error. |
+| **Image 1 (pink alert in admin screenshot)** | Low (unreproduced) | Full admin sweep (18 sections), targeted probes and a fresh 2026-12-27 probe of all 14 admin sections reproduced **no** pink error alert, pink surface or sidebar overlap; console/API error counts were zero. Admin already has a friendly error boundary (`app/(admin)/error.js`) and inline red-50 alerts for real API failures. Likely a transient API/DB-unavailable state, a now-removed UI issue, or the Next.js dev overlay. If it recurs, capture the section URL and browser console/network error. |
 | Real-provider verification | High for launch | MongoDB Atlas, live Razorpay payment + webhook, real SMTP delivery and R2 uploads could not be exercised without credentials. Complete §3 and §5 before launch. |
 | Demo defaults in local `server/.env` | High if copied to production | Local env uses `PAYMENT_MODE=demo`, empty SMTP/R2 and local Mongo. Production validation blocks most unsafe combinations, but never upload local `.env` files or local DB data. |
 | Razorpay webhook raw body | High if misconfigured | Express verifies webhook signatures against the raw body; ensure the hosting proxy/Next rewrite does not re-serialize the payload. Test with a real webhook delivery. |
 | WhatsApp | Accepted limitation | Server sends no WhatsApp API messages; buttons open `wa.me` with a prefilled draft only. |
 | Brand logos / product imagery / trademarks | Medium (legal) | Logos are cached locally with provenance (`client/public/brand-logos/SOURCES.json`); Ital and QA Brand use authored placeholders. Confirm trademark/usage rights before commercial launch. Demo products are fictional and must not be presented as real stock. |
 | Catalogue quality | Medium (business) | 2,200+ OEM-synced products exist in the local DB with `stockQty: 0` (`On Order`) and prices; real stock/pricing must be verified by the owner before selling. Demo QA products/orders should be cleared from production. |
-| Outdated audit docs | Low | `docs/PROJECT_TODO.md` and older audits contain historical route counts (53/63) and pre-overhaul findings. This document and the README supersede them for current status. |
-| Uncommitted work | Medium (process) | All UI/invoice/email changes are uncommitted on top of `66fb9e5`. Review the diff and commit on a branch before deploying. |
+| Outdated audit docs | Low | Updated 2026-12-27 — `README.md`, this audit and the `docs/PROJECT_TODO.md` addendum reflect current status. Older audit files in `docs/` remain historical snapshots. |
+| Uncommitted work | Medium (process) | 2026-12-26 work is committed through `8914743`; follow-up changes (admin pinning, navbar scroll fix, env-only OEM Sync credentials, doc updates) remain uncommitted. Review the diff and commit on a branch before deploying. |
 
 ---
 
@@ -238,3 +252,44 @@ npm audit --omit=dev
 ```
 
 Local-only test artifacts used during this audit (Playwright probe scripts under `client/tools/_*.cjs`, `server/tools/_*.mjs`, and the stray `undefined/` screenshot folder) were removed after verification; the remaining files in `client/tools/` and `server/tools/` are the project's standard tooling.
+
+---
+
+## 8. Follow-up addendum — 2026-12-27
+
+### 8.1 Changes made
+
+| Area | Change | Files |
+| --- | --- | --- |
+| Admin pinned upper sections | Every admin tab's upper block (title, description, action buttons, tabs, filter/search rows, and OEM Sync's four KPI cards; Invoices' KPI strip) is wrapped in `.admin-pin`. The topbar now has a fixed 61 px height and the content wrapper has no top padding, so the pinned block sits at its sticky position (`top: 61px`) from first paint and does not travel or shift when scrolling. Pinned blocks are full-bleed with a solid `#f4f8f2` background, bottom border and subtle shadow, layered under the topbar. Pinning applies on desktop (≥1024 px, where the sidebar sits beside the content); on phone/tablet the block scrolls with the page so tall wrapped filters/KPIs never fill the viewport. | `client/app/globals.css`, `client/components/admin/AdminConsole.jsx`, all 12 tab components |
+| OEM Sync spacing shift | Replaced the old `sticky top-[57px]` translucent/blurred header with `.admin-pin`, removing the title jump (natural 89 px vs pinned 57 px) and the clipped heading. Notices and errors were moved below the pinned block on every tab; fixed-position modals remain outside it. | `client/components/admin/OemSync.jsx`, list/orders/invoices/requests/customers/content/mail/products components |
+| Sticky detail asides | Orders, Customers and Requests detail asides now use `.admin-aside` (sticky at ≥1280 px) with a measured top offset (`useAdminPinOffset` publishes `--admin-aside-top` from the pinned block's height), so they sit below the pinned block instead of overlapping it. The Mail settings preview column stays static because it is taller than the viewport below the pinned header (sticky would push its top under the pin near the end of the page). | `client/components/admin/useAdminPinOffset.js`, `Orders.jsx`, `Customers.jsx`, `Requests.jsx`, `MailSettings.jsx` |
+| OEM Sync credentials env-only | `GROQ_API_KEY`, `CONTEXT_DEV_API_KEY` and `ALERT_WEBHOOK_URL` are read only from `server/config/env.js` (`process.env`). `syncService` no longer stores them in MongoDB and `$unset`s legacy `webhookUrl` / `groqApiKey` / `contextApiKey` on save; warranty checks, Groq vision, scheduler and alert webhooks use the env values. `testWebhook` uses only `env.alertWebhookUrl`. The admin screen shows read-only env status (masked tails) and notes that values live in `server/.env`; key/webhook inputs were removed. | `server/config/env.js`, `server/services/oemSync/{syncService,warrantyChecker,vision}.js`, `server/controllers/adminOemSyncController.js`, `client/components/admin/OemSync.jsx`, `server/.env.example` |
+| Navbar scroll glitch | Header colour scheme/logo swap is atomic on scroll (no mid-scroll blend); only the shadow fades. Brand wrapper uses explicit pixel dimensions with a non-transitioning image. | `client/components/layout/Navbar.jsx`, `client/components/ui/Brand.jsx` |
+
+**Image upload stack (unchanged, documented for reference):** `express.raw({ limit: '6mb' })` + `Request.formData()` in `server/middleware/uploadMiddleware.js` (no multer) → `req.imageFile` → `server/services/storageService.js` validates JPEG/PNG/WebP ≤ 5 MB and processes with `sharp` (auto-rotate, fit inside 1600×1600, WebP quality 82, first frame only) → uploads `products/<uuid>.webp` to Cloudflare R2 via `@aws-sdk/client-s3` (`PutObjectCommand`) when `R2_*` env is configured; production without R2 returns 503; development falls back to `server/public/uploads/products/`. Deletes remove the stored object; uploads/deletes are audit-logged.
+
+### 8.2 Verification (2026-12-27, local)
+
+| Check | Result |
+| --- | --- |
+| `server`: `test:architecture` | **PASS** — 15 models, 99 routes, 74 import-clean acyclic modules |
+| `server`: `test:contracts` | **PASS** — 56 method/path & role checks |
+| `server`: `test:middleware` | **PASS** — 11/11 boundary checks |
+| `server`: `test:api` | **PASS** — 45/45 API acceptance checks |
+| Env-only OEM Sync API probe | **PASS** — GET `/api/admin/oem-sync` returns `hasWebhookUrl/hasGroqKey/hasContextKey` booleans and masked tails only; PATCH `/settings` with `webhookUrl`/`groqApiKey`/`contextApiKey` ignores and purges them; warranty check and webhook test without env return 400 with "Set … in the server environment first." |
+| Admin pinning probe (Playwright, all 14 sections @1600×900) | **PASS** — pinned block top = 61 px both before and after scrolling on every section; header 61 px; zero console errors. Orders/Customers/Requests asides sit at `61 + pinH + 16` px (261 px / 261 px / 337 px) with zero overlap at top, mid and bottom scroll on 1600×900 and 1280×800; Mail settings preview stays static. |
+| Admin pinning probe (390×844, 768×1024, 1024×768) | **PASS** — no horizontal overflow at any width; no pinning below 1024 px (progressive scroll); pinned at 1024 px; pin heights measured per tab (e.g. invoices 302 px desktop / 639 px mobile, OEM Sync 244 px desktop / 442 px mobile). |
+| `client`: `lint:assets` | **PASS** — 14 images, 134 source files |
+| `client`: `npm run build` | **PASS** — production build (Next.js 16.5.3) |
+
+**Known stale tooling:** `client/tools/test-admin-ui.cjs` still targets the pre-overhaul `/catalogue` search field and finder selectors (`#finder-make`, `.finder-submit`, `.finder-result`) and fails after its first product-create check; this is a test-script mismatch with the `/find-tyres` UI, not an application defect. It was not part of the 2026-12-26 verification set.
+
+### 8.3 Remaining items
+
+All items that blocked earlier were already external or process-related; the follow-up closed the non-credential code items it could (pinning, env-only credentials, docs, stale config notes). Still outstanding:
+
+- Credentials/infrastructure: MongoDB Atlas URI, live Razorpay keys + webhook, SMTP credentials, Cloudflare R2 credentials, public HTTPS origins, and optional OEM Sync env keys (`GROQ_API_KEY`, `CONTEXT_DEV_API_KEY`, `ALERT_WEBHOOK_URL`).
+- Process: commit the follow-up diff; update or retire the stale `test-admin-ui.cjs` script.
+- Content/legal: brand-logo and imagery trademark rights; catalogue stock/pricing verification; removing demo/local QA data before production.
+- Unreproduced: the "pink admin alert" screenshot (re-swept with zero alerts/console errors).

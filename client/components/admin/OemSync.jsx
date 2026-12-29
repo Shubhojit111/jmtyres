@@ -86,12 +86,10 @@ export default function AdminOemSync() {
   const [data, setData] = useState(null);
   const [discounts, setDiscounts] = useState({});
   const [disabledBrands, setDisabledBrands] = useState([]);
-  const [webhookUrl, setWebhookUrl] = useState("");
   const [testingWebhook, setTestingWebhook] = useState(false);
-  const [groqApiKey, setGroqApiKey] = useState("");
+  const [hasWebhookUrl, setHasWebhookUrl] = useState(false);
   const [hasGroqKey, setHasGroqKey] = useState(false);
   const [groqKeyMasked, setGroqKeyMasked] = useState("");
-  const [contextApiKey, setContextApiKey] = useState("");
   const [hasContextKey, setHasContextKey] = useState(false);
   const [contextKeyMasked, setContextKeyMasked] = useState("");
   const [warrantyProvider, setWarrantyProvider] = useState("auto");
@@ -143,6 +141,7 @@ export default function AdminOemSync() {
       setData(res);
       setActiveBrands(res.activeBrands || []);
       setProgress(res.progress || null);
+      setHasWebhookUrl(Boolean(res.settings?.hasWebhookUrl));
       setHasGroqKey(Boolean(res.settings?.hasGroqKey));
       setGroqKeyMasked(res.settings?.groqKeyMasked || "");
       setHasContextKey(Boolean(res.settings?.hasContextKey));
@@ -155,7 +154,6 @@ export default function AdminOemSync() {
           Object.fromEntries((res.brands || []).map((b) => [b.brand, b.discountPct ?? 0]))
         );
         setDisabledBrands(res.settings?.disabledBrands || []);
-        setWebhookUrl(res.settings?.webhookUrl || "");
         setWarrantyProvider(res.settings?.warrantyProvider || "auto");
         if (res.settings?.guardrails) setGuardrails(res.settings.guardrails);
         if (res.settings?.schedule) setSchedule(res.settings.schedule);
@@ -247,35 +245,14 @@ export default function AdminOemSync() {
       const payload = {
         discounts,
         disabledBrands,
-        webhookUrl,
         warrantyProvider,
         guardrails: numericGuardrails,
         schedule: numericSchedule,
         warrantyUrlOverrides: warrantyUrlEdits,
       };
-      if (groqApiKey.trim()) payload.groqApiKey = groqApiKey.trim();
-      if (contextApiKey.trim()) payload.contextApiKey = contextApiKey.trim();
       await api("/api/admin/oem-sync/settings", "PATCH", payload);
-      setGroqApiKey("");
-      setContextApiKey("");
-      setNotice("Saved schedule, guardrails, brand toggles, MRP rules, and API settings.");
+      setNotice("Saved schedule, guardrails, brand toggles, and MRP rules.");
       await load({ hydrateForms: true });
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setSaving(false);
-    }
-  }
-
-  async function clearContextKey() {
-    setSaving(true);
-    setError("");
-    setNotice("");
-    try {
-      await api("/api/admin/oem-sync/settings", "PATCH", { clearContextKey: true });
-      setContextApiKey("");
-      setNotice("Cleared Context.dev API key.");
-      await load();
     } catch (err) {
       setError(err.message);
     } finally {
@@ -288,7 +265,7 @@ export default function AdminOemSync() {
     setError("");
     setNotice("");
     try {
-      await api("/api/admin/oem-sync/webhook/test", "POST", { webhookUrl });
+      await api("/api/admin/oem-sync/webhook/test", "POST", {});
       setNotice("Test alert sent to your webhook successfully.");
     } catch (err) {
       setError(err.message);
@@ -395,22 +372,6 @@ export default function AdminOemSync() {
     }
   }
 
-  async function clearGroqKey() {
-    setSaving(true);
-    setError("");
-    setNotice("");
-    try {
-      await api("/api/admin/oem-sync/settings", "PATCH", { clearGroqKey: true });
-      setGroqApiKey("");
-      setNotice("Cleared Groq API key.");
-      await load();
-    } catch (err) {
-      setError(err.message);
-    } finally {
-      setSaving(false);
-    }
-  }
-
   async function resolveAlert(alertId, resolveAll = false) {
     try {
       await api(
@@ -476,7 +437,7 @@ export default function AdminOemSync() {
   return (
     <div className="space-y-5">
       {/* Pinned header + workspace tabs */}
-      <div className="sticky top-[57px] z-20 -mx-5 space-y-3 border-b border-[#e3eae0] bg-[#f4f8f2]/95 px-5 pb-3 pt-2 backdrop-blur-sm sm:-mx-7 sm:px-7">
+      <div className="admin-pin space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 className="text-xl font-extrabold text-[#143b27]">OEM Catalogue Sync</h1>
@@ -893,7 +854,7 @@ export default function AdminOemSync() {
               className="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-[#d6e4d5] bg-white px-4 text-[12px] font-bold text-[#143b27] hover:bg-[#eff5ed] disabled:opacity-50"
               disabled={checkingWarranty || (!hasContextKey && !hasGroqKey)}
               onClick={checkWarrantyPages}
-              title={hasContextKey || hasGroqKey ? "Check all 10 official OEM warranty pages" : "Add a Context.dev or Groq API key below first"}
+              title={hasContextKey || hasGroqKey ? "Check all 10 official OEM warranty pages" : "Set CONTEXT_DEV_API_KEY or GROQ_API_KEY in the server environment first"}
               type="button"
             >
               <RefreshCw className={checkingWarranty ? "animate-spin" : ""} size={13} />
@@ -1134,7 +1095,7 @@ export default function AdminOemSync() {
         <div>
           <h2 className="text-[14px] font-extrabold text-[#143b27]">Automation Settings, Schedule & Guardrails</h2>
           <p className="text-[12px] text-[#5c6d60]">
-            Control when OEM sync runs automatically, safety thresholds before removing discontinued tyres, alert notifications, and extraction API keys.
+            Control when OEM sync runs automatically, safety thresholds before removing discontinued tyres, alert notifications, and the warranty-check provider.
           </p>
         </div>
 
@@ -1342,28 +1303,33 @@ export default function AdminOemSync() {
         </div>
 
         <div className="space-y-3">
-          <h3 className="text-[12.5px] font-extrabold text-[#143b27]">Alerts & Extraction Providers</h3>
+          <div>
+            <h3 className="text-[12.5px] font-extrabold text-[#143b27]">Alerts & Extraction Providers</h3>
+            <p className="mt-0.5 text-[11.5px] text-[#5c6d60]">
+              API keys and the alert webhook are configured only in the server environment
+              (<code className="font-mono text-[11px]">server/.env</code>). They are never stored in the
+              database or editable from this screen.
+            </p>
+          </div>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div className="space-y-1.5">
-              <label className="block text-[12px] font-bold text-[#2b4433]" htmlFor="alert-webhook">
-                Alert Webhook URL (optional)
-                <input
-                  className={inputClass}
-                  id="alert-webhook"
-                  placeholder="https://hooks.slack.com/services/..."
-                  type="url"
-                  value={webhookUrl}
-                  onChange={(e) => setWebhookUrl(e.target.value)}
-                />
-              </label>
-              <button
-                className="text-[11px] font-bold text-[#1d5e37] underline disabled:opacity-50"
-                disabled={testingWebhook || !webhookUrl.trim()}
-                onClick={testWebhook}
-                type="button"
-              >
-                {testingWebhook ? "Sending test…" : "Send test alert"}
-              </button>
+            <div className="rounded-xl border border-[#e3eae0] bg-[#f7faf6] p-3">
+              <p className="text-[11.5px] font-bold text-[#2b4433]">Alert webhook</p>
+              <p className="mt-0.5 text-[11px] text-[#5c6d60]">
+                Environment variable <code className="font-mono">ALERT_WEBHOOK_URL</code>
+              </p>
+              <div className="mt-1.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                <span className={hasWebhookUrl ? "font-semibold text-[#1d5e37]" : "font-semibold text-[#8a5713]"}>
+                  {hasWebhookUrl ? "Configured in server env" : "Not set in server env"}
+                </span>
+                <button
+                  className="font-bold text-[#1d5e37] underline disabled:opacity-50"
+                  disabled={testingWebhook || !hasWebhookUrl}
+                  onClick={testWebhook}
+                  type="button"
+                >
+                  {testingWebhook ? "Sending test…" : "Send test alert"}
+                </button>
+              </div>
             </div>
             <label className="block text-[12px] font-bold text-[#2b4433]" htmlFor="warranty-provider">
               Warranty Check Provider
@@ -1378,59 +1344,23 @@ export default function AdminOemSync() {
                 <option value="groq">Groq only</option>
               </select>
             </label>
-            <div className="space-y-1.5">
-              <label className="block text-[12px] font-bold text-[#2b4433]" htmlFor="context-api-key">
-                Context.dev API Key (structured warranty JSON)
-                <input
-                  autoComplete="off"
-                  className={inputClass}
-                  id="context-api-key"
-                  placeholder={hasContextKey ? `Saved (${contextKeyMasked}) — enter new key to replace` : "ctxt_secret_..."}
-                  type="password"
-                  value={contextApiKey}
-                  onChange={(e) => setContextApiKey(e.target.value)}
-                />
-              </label>
-              {hasContextKey && (
-                <div className="flex items-center justify-between text-[11px]">
-                  <span className="font-semibold text-[#1d5e37]">Configured: {contextKeyMasked}</span>
-                  <button
-                    className="font-bold text-red-700 underline hover:text-red-900"
-                    disabled={saving}
-                    onClick={clearContextKey}
-                    type="button"
-                  >
-                    Clear key
-                  </button>
-                </div>
-              )}
+            <div className="rounded-xl border border-[#e3eae0] bg-[#f7faf6] p-3">
+              <p className="text-[11.5px] font-bold text-[#2b4433]">Context.dev API key</p>
+              <p className="mt-0.5 text-[11px] text-[#5c6d60]">
+                Environment variable <code className="font-mono">CONTEXT_DEV_API_KEY</code> (structured warranty JSON)
+              </p>
+              <p className={hasContextKey ? "mt-1.5 text-[11px] font-semibold text-[#1d5e37]" : "mt-1.5 text-[11px] font-semibold text-[#8a5713]"}>
+                {hasContextKey ? `Configured in server env: ${contextKeyMasked}` : "Not set in server env"}
+              </p>
             </div>
-            <div className="space-y-1.5">
-              <label className="block text-[12px] font-bold text-[#2b4433]" htmlFor="groq-api-key">
-                Groq API Key (optional · JPEG charts & fallback)
-                <input
-                  autoComplete="off"
-                  className={inputClass}
-                  id="groq-api-key"
-                  placeholder={hasGroqKey ? `Saved (${groqKeyMasked}) — enter new key to replace` : "gsk_..."}
-                  type="password"
-                  value={groqApiKey}
-                  onChange={(e) => setGroqApiKey(e.target.value)}
-                />
-              </label>
-              {hasGroqKey && (
-                <div className="flex items-center justify-between text-[11px]">
-                  <span className="font-semibold text-[#1d5e37]">Configured: {groqKeyMasked}</span>
-                  <button
-                    className="font-bold text-red-700 underline hover:text-red-900"
-                    disabled={saving}
-                    onClick={clearGroqKey}
-                    type="button"
-                  >
-                    Clear key
-                  </button>
-                </div>
-              )}
+            <div className="rounded-xl border border-[#e3eae0] bg-[#f7faf6] p-3">
+              <p className="text-[11.5px] font-bold text-[#2b4433]">Groq API key</p>
+              <p className="mt-0.5 text-[11px] text-[#5c6d60]">
+                Environment variable <code className="font-mono">GROQ_API_KEY</code> (optional · JPEG charts & fallback)
+              </p>
+              <p className={hasGroqKey ? "mt-1.5 text-[11px] font-semibold text-[#1d5e37]" : "mt-1.5 text-[11px] font-semibold text-[#8a5713]"}>
+                {hasGroqKey ? `Configured in server env: ${groqKeyMasked}` : "Not set in server env"}
+              </p>
             </div>
           </div>
         </div>

@@ -1933,3 +1933,66 @@ img {
   }
 }
 
+/* ---------- Admin pinned upper sections ----------
+   The admin topbar has a fixed height so every tab's upper section can pin
+   flush beneath it. Content padding starts at zero top: the pinned block is
+   already at its sticky position on first paint, so it never shifts when the
+   page scrolls (matching Product Doctor's stationary upper section). */
+.admin-app {
+  --admin-topbar-h: 61px;
+  --admin-pad-x: 20px;
+}
+@media (min-width: 640px) {
+  .admin-app {
+    --admin-pad-x: 28px;
+  }
+}
+.admin-topbar {
+  height: var(--admin-topbar-h);
+}
+.admin-pin {
+  margin-left: calc(var(--admin-pad-x) * -1);
+  margin-right: calc(var(--admin-pad-x) * -1);
+  padding: 14px var(--admin-pad-x) 12px;
+  background: #f4f8f2;
+  border-bottom: 1px solid #dde7db;
+}
+/* Phones/tablets scroll the header normally: wrapping filters and KPI cards
+   can make a pinned block taller than the viewport. Pinning starts on desktop
+   where the sidebar sits beside the content and the block stays compact. */
+@media (min-width: 1024px) {
+  .admin-pin {
+    position: sticky;
+    top: var(--admin-topbar-h);
+    z-index: 20;
+    box-shadow: 0 12px 18px -18px rgba(20, 59, 39, 0.55);
+  }
+}
+.admin-aside {
+  position: static;
+}
+@media (min-width: 1280px) {
+  .admin-aside {
+    position: sticky;
+    top: calc(var(--admin-topbar-h) + var(--admin-aside-top, 180px) + 16px);
+  }
+}
+
+.small-scrollbar::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.small-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.small-scrollbar::-webkit-scrollbar-thumb {
+  background: #a3a3a3;
+  border-radius: 10px;
+}
+
+.small-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: #a3a3a3 transparent;
+}

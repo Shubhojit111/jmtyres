@@ -120,28 +120,30 @@ export default function AdminMailSettings() {
 
   return (
     <div className="space-y-5">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#3c7650]">
-            Customer Communications
-          </span>
-          <h1 className="mt-1 text-[30px] font-extrabold tracking-[-.07em] sm:text-[34px]">
-            Order Mail Settings
-          </h1>
-          <p className="mt-1.5 text-[12px] text-[#5e7563]">
-            Configure the automatic email text sent to customers when they place
-            an order or when an order status changes.
-          </p>
-        </div>
-        <div
-          className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[11.5px] font-extrabold ${
-            smtpConfigured
-              ? "border-[#bfe0be] bg-[#eaf6ea] text-[#1c5b33]"
-              : "border-amber-200 bg-amber-50 text-amber-800"
-          }`}
-        >
-          <Mail aria-hidden="true" size={14} />
-          {smtpConfigured ? "Live SMTP active" : "Demo log mode (no SMTP set)"}
+      <div className="admin-pin">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#3c7650]">
+              Customer Communications
+            </span>
+            <h1 className="mt-1 text-[30px] font-extrabold tracking-[-.07em] sm:text-[34px]">
+              Order Mail Settings
+            </h1>
+            <p className="mt-1.5 text-[12px] text-[#5e7563]">
+              Configure the automatic email text sent to customers when they place
+              an order or when an order status changes.
+            </p>
+          </div>
+          <div
+            className={`inline-flex items-center gap-2 rounded-full border px-4 py-2 text-[11.5px] font-extrabold ${
+              smtpConfigured
+                ? "border-[#bfe0be] bg-[#eaf6ea] text-[#1c5b33]"
+                : "border-amber-200 bg-amber-50 text-amber-800"
+            }`}
+          >
+            <Mail aria-hidden="true" size={14} />
+            {smtpConfigured ? "Live SMTP active" : "Demo log mode (no SMTP set)"}
+          </div>
         </div>
       </div>
 
@@ -323,8 +325,10 @@ export default function AdminMailSettings() {
           </div>
         </form>
 
-        {/* Live Preview & Test Send */}
-        <aside className="space-y-4 lg:sticky lg:top-20">
+        {/* Live Preview & Test Send. Not sticky: the preview column is taller
+            than the viewport below the pinned header, so stickiness would push
+            its top behind the pinned block near the end of the page. */}
+        <aside className="space-y-4">
           <div className="rounded-[18px] border border-[#deebde] bg-white p-5">
             <p className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#3c7650]">
               Live Email Preview

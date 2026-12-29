@@ -1,4 +1,5 @@
 import dns from 'node:dns';
+import { env } from '../../config/env.js';
 import { products } from '../../models/ProductModel.js';
 import {
   fetchApollo,
@@ -365,9 +366,10 @@ function mergeWarrantyUrls(overrides = {}) {
 
 export async function getSettings(db) {
   const doc = await syncSettingsCol(db).findOne({ _id: SETTINGS_ID });
-  const rawGroq = String(doc?.groqApiKey || process.env.GROQ_API_KEY || '').trim();
+  // API keys and webhook secrets are configured through server env vars only.
+  const rawGroq = env.groqApiKey;
   const groqKeyMasked = rawGroq ? `${rawGroq.slice(0, 6)}…${rawGroq.slice(-4)}` : '';
-  const rawContext = String(doc?.contextApiKey || process.env.CONTEXT_DEV_API_KEY || '').trim();
+  const rawContext = env.contextDevApiKey;
   const contextKeyMasked = rawContext ? `${rawContext.slice(0, 6)}…${rawContext.slice(-4)}` : '';
   const guardrails = mergeGuardrails(doc?.guardrails);
   const schedule = mergeSchedule(doc?.schedule);
@@ -388,7 +390,7 @@ export async function getSettings(db) {
     schedule,
     nextScheduledRunAt: computeNextRunAt(schedule),
     warrantyProvider,
-    webhookUrl: doc?.webhookUrl || process.env.ALERT_WEBHOOK_URL || '',
+    hasWebhookUrl: Boolean(env.alertWebhookUrl),
     hasGroqKey: Boolean(rawGroq),
     groqKeyMasked,
     hasContextKey: Boolean(rawContext),
@@ -397,9 +399,8 @@ export async function getSettings(db) {
   };
 }
 
-export async function getRawContextKey(db) {
-  const doc = await syncSettingsCol(db).findOne({ _id: SETTINGS_ID }, { projection: { contextApiKey: 1 } });
-  return String(doc?.contextApiKey || process.env.CONTEXT_DEV_API_KEY || '').trim();
+export async function getRawContextKey(_db) {
+  return env.contextDevApiKey;
 }
 
 export async function updateWarrantyPolicies(db, policies = {}, applyNow = true) {
@@ -465,9 +466,8 @@ export async function updateWarrantyPolicies(db, policies = {}, applyNow = true)
   };
 }
 
-export async function getRawGroqKey(db) {
-  const doc = await syncSettingsCol(db).findOne({ _id: SETTINGS_ID }, { projection: { groqApiKey: 1 } });
-  return String(doc?.groqApiKey || process.env.GROQ_API_KEY || '').trim();
+export async function getRawGroqKey(_db) {
+  return env.groqApiKey;
 }
 
 export async function updateSettings(db, patch = {}) {
@@ -508,24 +508,6 @@ export async function updateSettings(db, patch = {}) {
     ? patch.warrantyProvider
     : (['auto', 'context', 'groq'].includes(doc?.warrantyProvider) ? doc.warrantyProvider : 'auto');
 
-  const webhookUrl = patch.webhookUrl !== undefined
-    ? String(patch.webhookUrl || '').trim().slice(0, 500)
-    : String(doc?.webhookUrl || process.env.ALERT_WEBHOOK_URL || '');
-
-  // Only update API keys when explicitly provided or cleared.
-  let groqApiKey = String(doc?.groqApiKey || '');
-  if (patch.clearGroqKey) {
-    groqApiKey = '';
-  } else if (typeof patch.groqApiKey === 'string' && patch.groqApiKey.trim()) {
-    groqApiKey = patch.groqApiKey.trim().slice(0, 200);
-  }
-  let contextApiKey = String(doc?.contextApiKey || '');
-  if (patch.clearContextKey) {
-    contextApiKey = '';
-  } else if (typeof patch.contextApiKey === 'string' && patch.contextApiKey.trim()) {
-    contextApiKey = patch.contextApiKey.trim().slice(0, 200);
-  }
-
   const updatedAt = new Date();
   await syncSettingsCol(db).updateOne(
     { _id: SETTINGS_ID },
@@ -537,10 +519,13 @@ export async function updateSettings(db, patch = {}) {
         guardrails,
         schedule,
         warrantyProvider,
-        webhookUrl,
-        groqApiKey,
-        contextApiKey,
         updatedAt,
+      },
+      // Purge any legacy secrets that older builds may have stored here.
+      $unset: {
+        webhookUrl: '',
+        groqApiKey: '',
+        contextApiKey: '',
       },
     },
     { upsert: true },
@@ -829,7 +814,7 @@ export async function syncBrand(db, brand) {
         message: `Failed ${threshold} consecutive runs (${outcome.status}): ${outcome.error || 'empty'}`,
         runId,
         createdAt: outcome.finishedAt,
-      }, settings.webhookUrl);
+      }, env.alertWebhookUrl);
     }
   }
   if (outcome.error && /finalize skipped/i.test(outcome.error)) {
@@ -840,7 +825,7 @@ export async function syncBrand(db, brand) {
       message: outcome.error,
       runId,
       createdAt: outcome.finishedAt,
-    }, settings.webhookUrl);
+    }, env.alertWebhookUrl);
   }
   if (outcome.status === 'ok' && prevItems >= 10 && outcome.items > 0 && outcome.items < prevItems * (1 - DROP_THRESHOLD)) {
     const pct = Math.round(((prevItems - outcome.items) / prevItems) * 100);
@@ -851,7 +836,7 @@ export async function syncBrand(db, brand) {
       message: `Item count dropped ${pct}% (${prevItems} -> ${outcome.items}).`,
       runId,
       createdAt: outcome.finishedAt,
-    }, settings.webhookUrl);
+    }, env.alertWebhookUrl);
   }
 
   return outcome;

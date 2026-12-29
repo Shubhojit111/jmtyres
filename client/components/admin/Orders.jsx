@@ -15,6 +15,7 @@ import {
 import { api } from "./api";
 import { formatDate, formatINR, statusLabel } from "@/lib/data/money";
 import InvoiceModal from "@/components/ui/InvoiceModal";
+import { useAdminPinOffset } from "./useAdminPinOffset";
 
 const CANCEL_REASONS = [
   "Requested item is out of stock",
@@ -88,49 +89,51 @@ export default function AdminOrders() {
   }
 
   const order = selected?.order;
+  const pinRef = useAdminPinOffset();
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#3c7650]">Storefront fulfilment</span>
-          <h1 className="mt-1 text-[30px] font-extrabold tracking-[-.07em] sm:text-[34px]">Orders</h1>
-          <p className="mt-1.5 text-[12px] text-[#5e7563]">Track online and cash-on-delivery orders, confirm payment and move each order through fulfilment.</p>
-        </div>
-        {data && (
-          <div className="flex items-center gap-2 rounded-full border border-[#d6e5d5] bg-white px-4 py-2 text-[12px] font-bold text-[#183d28]">
-            <ShoppingBag aria-hidden="true" size={15} />
-            <span>{data.total} {data.total === 1 ? "order" : "orders"}</span>
+      <div className="admin-pin space-y-3" ref={pinRef}>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#3c7650]">Storefront fulfilment</span>
+            <h1 className="mt-1 text-[30px] font-extrabold tracking-[-.07em] sm:text-[34px]">Orders</h1>
+            <p className="mt-1.5 text-[12px] text-[#5e7563]">Track online and cash-on-delivery orders, confirm payment and move each order through fulfilment.</p>
           </div>
-        )}
+          {data && (
+            <div className="flex items-center gap-2 rounded-full border border-[#d6e5d5] bg-white px-4 py-2 text-[12px] font-bold text-[#183d28]">
+              <ShoppingBag aria-hidden="true" size={15} />
+              <span>{data.total} {data.total === 1 ? "order" : "orders"}</span>
+            </div>
+          )}
+        </div>
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="relative min-w-[220px] flex-1">
+            <Search aria-hidden="true" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#66816c]" size={15} />
+            <input
+              aria-label="Search orders"
+              className="h-[42px] w-full rounded-xl border border-[#d6e2d5] bg-white pl-10 pr-4 text-[12.5px] font-semibold text-[#173020] focus:border-[#39754d] focus:outline-none"
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => { if (e.key === "Enter") { setSearch(query); setPage(1); } }}
+              placeholder="Search order ID, name, phone or email…"
+              value={query}
+            />
+          </div>
+          <select
+            aria-label="Filter by order status"
+            className="h-[42px] rounded-xl border border-[#d6e2d5] bg-white px-3 text-[12px] font-bold text-[#24452f]"
+            onChange={(e) => { setStatus(e.target.value); setPage(1); }}
+            value={status}
+          >
+            <option value="all">All statuses</option>
+            {statuses.map((value) => <option key={value} value={value}>{statusLabel(value)}</option>)}
+          </select>
+          <button className="h-[42px] rounded-full bg-[#193f2b] px-4 text-[12px] font-extrabold text-white" onClick={() => { setSearch(query); setPage(1); }} type="button">Search</button>
+        </div>
       </div>
 
       {notice && <p aria-live="polite" className="mt-4 rounded-xl bg-[#e4f1e1] p-3.5 text-[12px] font-semibold text-[#2e5c3c]">{notice}</p>}
       {error && <p className="mt-4 rounded-xl bg-red-50 p-3.5 text-[12px] font-semibold text-red-800" role="alert">{error}</p>}
-
-      <div className="mt-5 flex flex-wrap items-center gap-2.5">
-        <div className="relative min-w-[220px] flex-1">
-          <Search aria-hidden="true" className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#66816c]" size={15} />
-          <input
-            aria-label="Search orders"
-            className="h-[42px] w-full rounded-xl border border-[#d6e2d5] bg-white pl-10 pr-4 text-[12.5px] font-semibold text-[#173020] focus:border-[#39754d] focus:outline-none"
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => { if (e.key === "Enter") { setSearch(query); setPage(1); } }}
-            placeholder="Search order ID, name, phone or email…"
-            value={query}
-          />
-        </div>
-        <select
-          aria-label="Filter by order status"
-          className="h-[42px] rounded-xl border border-[#d6e2d5] bg-white px-3 text-[12px] font-bold text-[#24452f]"
-          onChange={(e) => { setStatus(e.target.value); setPage(1); }}
-          value={status}
-        >
-          <option value="all">All statuses</option>
-          {statuses.map((value) => <option key={value} value={value}>{statusLabel(value)}</option>)}
-        </select>
-        <button className="h-[42px] rounded-full bg-[#193f2b] px-4 text-[12px] font-extrabold text-white" onClick={() => { setSearch(query); setPage(1); }} type="button">Search</button>
-      </div>
 
       <div className="mt-5 grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(380px,1.05fr)]">
         <div className="space-y-2.5">
@@ -171,7 +174,7 @@ export default function AdminOrders() {
           {data && !data.items.length && <p className="rounded-xl bg-white p-6 text-[12px] text-[#566e5c]">No orders match these filters yet.</p>}
         </div>
 
-        <aside className="rounded-[18px] border border-[#deebde] bg-white p-6 lg:sticky lg:top-20">
+        <aside className="admin-aside rounded-[18px] border border-[#deebde] bg-white p-6">
           {!order ? (
             <div className="py-8 text-center">
               <p className="text-[13px] font-bold text-[#35543e]">Select an order</p>

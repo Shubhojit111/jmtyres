@@ -255,30 +255,32 @@ export default function AdminProducts() {
   const label = "block text-[11px] font-bold text-[#3f5946]";
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <span className="text-[10px] font-extrabold uppercase tracking-wide text-[#39754d]">
-            Database-driven inventory
-          </span>
-          <h2 className="mt-1 text-[30px] font-extrabold tracking-[-.07em]">
-            Products & stock
-          </h2>
+      <div className="admin-pin">
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <span className="text-[10px] font-extrabold uppercase tracking-wide text-[#39754d]">
+              Database-driven inventory
+            </span>
+            <h2 className="mt-1 text-[30px] font-extrabold tracking-[-.07em]">
+              Products & stock
+            </h2>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <button className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full border border-[#bcd0bc] bg-white px-4 text-[12px] font-extrabold text-[#254b33] hover:bg-[#f0f6ee]" onClick={() => { setBulkOpen(true); setBulkResult(null); setBulkError(""); }} type="button">
+              <FileSpreadsheet aria-hidden="true" size={16} />
+              Bulk import
+            </button>
+            <button className={buttonClass} onClick={() => open()} type="button">
+              <Plus aria-hidden="true" size={16} />
+              Add product
+            </button>
+          </div>
         </div>
-        <div className="flex flex-wrap gap-2">
-          <button className="inline-flex min-h-[40px] items-center justify-center gap-2 rounded-full border border-[#bcd0bc] bg-white px-4 text-[12px] font-extrabold text-[#254b33] hover:bg-[#f0f6ee]" onClick={() => { setBulkOpen(true); setBulkResult(null); setBulkError(""); }} type="button">
-            <FileSpreadsheet aria-hidden="true" size={16} />
-            Bulk import
-          </button>
-          <button className={buttonClass} onClick={() => open()} type="button">
-            <Plus aria-hidden="true" size={16} />
-            Add product
-          </button>
-        </div>
+        <p className="mt-2 text-[12px] leading-relaxed text-[#5d7261]">
+          Prices and stock on customer pages come from these records. Only enter
+          verified vehicle compatibility.
+        </p>
       </div>
-      <p className="mt-2 text-[12px] leading-relaxed text-[#5d7261]">
-        Prices and stock on customer pages come from these records. Only enter
-        verified vehicle compatibility.
-      </p>
       {notice && (
         <p
           aria-live="polite"

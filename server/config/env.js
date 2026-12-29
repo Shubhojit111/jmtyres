@@ -56,6 +56,11 @@ export const env = Object.freeze({
     accessKeyId:process.env.R2_ACCESS_KEY_ID || '', secretAccessKey:process.env.R2_SECRET_ACCESS_KEY || '',
     publicBaseUrl:process.env.R2_PUBLIC_BASE_URL || '',
   }),
+  // Third-party API credentials are read from the server environment only;
+  // they are never stored in MongoDB or editable from the admin UI.
+  groqApiKey: (process.env.GROQ_API_KEY || '').trim(),
+  contextDevApiKey: (process.env.CONTEXT_DEV_API_KEY || '').trim(),
+  alertWebhookUrl: (process.env.ALERT_WEBHOOK_URL || '').trim(),
 });
 
 function validOrigin(value) {

@@ -78,7 +78,7 @@ export default function Navbar() {
   return (
     <>
     <header
-      className={`site-header sticky top-0 z-40 w-full h-20 transition-all duration-300 border- ${
+      className={`site-header sticky top-0 z-40 w-full h-20  transition-shadow duration-300 ${
         heroOverlay
           ? "is-top border-transparent bg-gradient-to-b from-black/45 to-transparent text-white"
           : scrolled
@@ -90,7 +90,7 @@ export default function Navbar() {
         <Brand light={heroOverlay} />
         <nav
           aria-label="Primary navigation"
-          className={`header-nav [display:flex] [align-items:center] [justify-content:center] [gap:3px] [margin:0_auto] [&>a]:[display:inline-flex] [&>a]:[align-items:center] [&>a]:[justify-content:center] [&>a]:[min-height:32px] [&>a]:[padding:0_13px] [&>a]:[border-radius:999px] [&>a]:[font-size:12px] [&>a]:[font-weight:700] [&>a]:[white-space:nowrap] [&>a]:[transition:background_.2s_ease,_color_.2s_ease] ${
+          className={`header-nav [display:flex] [align-items:center] [justify-content:center] [gap:3px] [margin:0_auto] [&>a]:[display:inline-flex] [&>a]:[align-items:center] [&>a]:[justify-content:center] [&>a]:[min-height:32px] [&>a]:[padding:0_13px] [&>a]:[border-radius:999px] [&>a]:[font-size:12px] [&>a]:[font-weight:700] [&>a]:[white-space:nowrap] ${
             heroOverlay
               ? "[&>a]:[background:rgba(255,255,255,.22)] [&>a]:[color:#fff] [&>a]:[backdrop-filter:blur(8px)] [&>a:hover]:[background:rgba(255,255,255,.32)] [&>a:hover]:[color:#fff] [&>a[aria-current=page]]:![background:#153b29] [&>a[aria-current=page]]:![color:#fff] [&>a[aria-current=page]]:![box-shadow:0_4px_14px_rgba(0,0,0,.22)]"
               : "[&>a]:[background:#f3f4f2] [&>a]:[color:#161c18] [&>a:hover]:[background:#dfe9dc] [&>a:hover]:[color:#143723] [&>a[aria-current=page]]:![background:#153b29] [&>a[aria-current=page]]:![color:#fff] [&>a[aria-current=page]]:![box-shadow:0_4px_12px_rgba(16,44,29,.18)] [&>a[aria-current=page]:hover]:![background:#153b29] [&>a[aria-current=page]:hover]:![color:#fff]"
@@ -128,7 +128,7 @@ export default function Navbar() {
         <div className="header-actions [display:flex] [align-items:center] [gap:9px] [white-space:nowrap] max-[970px]:[margin-left:auto] max-[1080px]:[margin-left:auto]">
           <a
             aria-label={`Wishlist${wishlist.length ? `, ${wishlist.length} saved` : ""}`}
-            className={`header-icon [position:relative] [display:inline-flex] [align-items:center] [justify-content:center] [width:38px] [height:38px] [border-radius:999px] [transition:background_.2s_ease,_border-color_.2s_ease,_color_.2s_ease] max-[720px]:[display:none] ${
+            className={`header-icon [position:relative] [display:inline-flex] [align-items:center] [justify-content:center] [width:38px] [height:38px] [border-radius:999px] max-[720px]:[display:none] ${
               heroOverlay
                 ? "border border-white/30 bg-white/15 text-white backdrop-blur-md hover:bg-white/25"
                 : "border border-[#c8d0c9] bg-white text-[#183e2a] hover:bg-[#eff5ed]"
@@ -145,7 +145,7 @@ export default function Navbar() {
           </a>
           <a
             aria-label={`Cart${cartCount ? `, ${cartCount} items` : ""}`}
-            className={`header-icon [position:relative] [display:inline-flex] [align-items:center] [justify-content:center] [width:38px] [height:38px] [border-radius:999px] [transition:background_.2s_ease,_border-color_.2s_ease,_color_.2s_ease] max-[720px]:[width:34px] max-[720px]:[height:34px] ${
+            className={`header-icon [position:relative] [display:inline-flex] [align-items:center] [justify-content:center] [width:38px] [height:38px] [border-radius:999px] max-[720px]:[width:34px] max-[720px]:[height:34px] ${
               heroOverlay
                 ? "border border-white/30 bg-white/15 text-white backdrop-blur-md hover:bg-white/25"
                 : "border border-[#c8d0c9] bg-white text-[#183e2a] hover:bg-[#eff5ed]"
@@ -161,7 +161,7 @@ export default function Navbar() {
             )}
           </a>
           <a
-            className={`header-find [display:inline-flex] [align-items:center] [justify-content:center] [gap:9px] [height:38px] [padding:0_16px] [border-radius:999px] [font-size:12px] [font-weight:750] [transition:transform_.2s_ease,_background_.2s_ease,_color_.2s_ease] [&:hover]:[transform:translateY(-2px)] max-[1250px]:[padding:0_11px] max-[1250px]:[font-size:10px] max-[970px]:[display:none] max-[1080px]:[display:none] ${
+            className={`header-find [display:inline-flex] [align-items:center] [justify-content:center] [gap:9px] [height:38px] [padding:0_16px] [border-radius:999px] [font-size:12px] [font-weight:750] [transition:transform_.2s_ease] [&:hover]:[transform:translateY(-2px)] max-[1250px]:[padding:0_11px] max-[1250px]:[font-size:10px] max-[970px]:[display:none] max-[1080px]:[display:none] ${
               heroOverlay
                 ? "border border-white/30 bg-white/15 text-white backdrop-blur-md hover:bg-white/25"
                 : "border border-[#c8d0c9] bg-white text-[#183e2a]"
@@ -174,7 +174,7 @@ export default function Navbar() {
             shop
           </a>
           <a
-            className={`header-call [display:inline-flex] [align-items:center] [justify-content:center] [gap:9px] [height:38px] [padding:0_18px] [border-radius:999px] [font-size:12px] [font-weight:750] [transition:transform_.2s_ease,_background_.2s_ease,_color_.2s_ease] [&:hover]:[transform:translateY(-2px)] max-[1250px]:[padding:0_11px] max-[1250px]:[font-size:10px] max-[720px]:[height:34px] max-[720px]:[padding:0_11px] max-[720px]:[font-size:10px] max-[720px]:[gap:3px] max-[720px]:[&_svg]:[width:13px] max-[375px]:[font-size:9px] max-[375px]:[padding:0_8px] ${
+            className={`header-call [display:inline-flex] [align-items:center] [justify-content:center] [gap:9px] [height:38px] [padding:0_18px] [border-radius:999px] [font-size:12px] [font-weight:750] [transition:transform_.2s_ease,_background_.2s_ease] [&:hover]:[transform:translateY(-2px)] max-[1250px]:[padding:0_11px] max-[1250px]:[font-size:10px] max-[720px]:[height:34px] max-[720px]:[padding:0_11px] max-[720px]:[font-size:10px] max-[720px]:[gap:3px] max-[720px]:[&_svg]:[width:13px] max-[375px]:[font-size:9px] max-[375px]:[padding:0_8px] ${
               heroOverlay
                 ? "bg-[#102c1d] text-white hover:bg-[#245135]"
                 : "bg-[#102c1d] text-white hover:bg-[#245135]"
@@ -192,7 +192,7 @@ export default function Navbar() {
                   ? "Open my account"
                   : "Sign in or create an account"
             }
-            className={`header-account [display:inline-flex] [align-items:center] [justify-content:center] [gap:6px] [height:38px] [padding:0_12px] [border-radius:999px] [font-size:11px] [font-weight:800] [white-space:nowrap] [transition:background_.2s_ease,_color_.2s_ease] max-[720px]:[width:34px] max-[720px]:[height:34px] max-[720px]:[padding:0] max-[720px]:[gap:0] ${
+            className={`header-account [display:inline-flex] [align-items:center] [justify-content:center] [gap:6px] [height:38px] [padding:0_12px] [border-radius:999px] [font-size:11px] [font-weight:800] [white-space:nowrap] max-[720px]:[width:34px] max-[720px]:[height:34px] max-[720px]:[padding:0] max-[720px]:[gap:0] ${
               heroOverlay
                 ? "border border-white/30 bg-white/15 text-white backdrop-blur-md hover:bg-white/25"
                 : "border border-[#c8d0c9] bg-white text-[#183e2a] hover:bg-[#eff5ed]"

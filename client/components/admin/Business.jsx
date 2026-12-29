@@ -86,17 +86,19 @@ export default function AdminBusiness() {
 
   return (
     <div>
-      <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#3b7650]">
-        Shop details
-      </span>
-      <h1 className="mt-1 text-[30px] font-extrabold tracking-[-.07em] sm:text-[34px]">
-        Business details
-      </h1>
-      <p className="mt-1.5 max-w-[620px] text-[12px] leading-relaxed text-[#607866]">
-        These values are used across the website — call buttons, WhatsApp links,
-        the address panel, map link and review ratings. Defaults come from the
-        server environment; anything you save here overrides them.
-      </p>
+      <div className="admin-pin">
+        <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#3b7650]">
+          Shop details
+        </span>
+        <h1 className="mt-1 text-[30px] font-extrabold tracking-[-.07em] sm:text-[34px]">
+          Business details
+        </h1>
+        <p className="mt-1.5 max-w-[620px] text-[12px] leading-relaxed text-[#607866]">
+          These values are used across the website — call buttons, WhatsApp links,
+          the address panel, map link and review ratings. Defaults come from the
+          server environment; anything you save here overrides them.
+        </p>
+      </div>
 
       {error && (
         <p

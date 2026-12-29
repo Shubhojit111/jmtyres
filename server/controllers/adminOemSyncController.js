@@ -1,6 +1,7 @@
 import crypto from 'node:crypto';
 import sharp from 'sharp';
 import { getDb } from '../config/db.js';
+import { env } from '../config/env.js';
 import { auditLogs } from '../models/AuditLogModel.js';
 import { products } from '../models/ProductModel.js';
 import { send } from '../utils/http.js';
@@ -934,7 +935,7 @@ export async function checkWarranty(req, res) {
     ? req.body.provider
     : settings.warrantyProvider || 'auto';
   if (!contextApiKey && !groqApiKey) {
-    throw new ApiError(400, 'Add a Context.dev or Groq API key in Automation Settings first.');
+    throw new ApiError(400, 'Set CONTEXT_DEV_API_KEY or GROQ_API_KEY in the server environment first.');
   }
   const single = String(req.body?.brand || '').trim();
   const brands = single && OEM_BRANDS.includes(single) ? [single] : OEM_BRANDS;
@@ -966,12 +967,10 @@ export async function checkWarranty(req, res) {
   send(res, { ok: true, results });
 }
 
-export async function testWebhook(req, res) {
-  const db = await getDb();
-  const settings = await getSettings(db);
-  const url = String(req.body?.webhookUrl || settings.webhookUrl || '').trim();
+export async function testWebhook(_req, res) {
+  const url = env.alertWebhookUrl;
   if (!url || !/^https?:\/\//i.test(url)) {
-    throw new ApiError(400, 'Enter a valid http/https webhook URL first.');
+    throw new ApiError(400, 'Set ALERT_WEBHOOK_URL in the server environment first.');
   }
   const text = '[TEST] J.M. Tyres OEM Sync alert webhook is connected.';
   const response = await fetch(url, {

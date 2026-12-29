@@ -1,3 +1,4 @@
+import { env } from '../../config/env.js';
 import { UA } from './fetchers.mjs';
 
 const GROQ_ENDPOINT = 'https://api.groq.com/openai/v1/chat/completions';
@@ -259,10 +260,10 @@ async function checkOneBrand(brand, url, current, { contextApiKey, groqApiKey, p
 
   if (!tryContext && !tryGroq) {
     base.error = provider === 'context'
-      ? 'Add a Context.dev API key first.'
+      ? 'Set CONTEXT_DEV_API_KEY in the server environment first.'
       : provider === 'groq'
-        ? 'Add a Groq API key first.'
-        : 'Add a Context.dev or Groq API key first.';
+        ? 'Set GROQ_API_KEY in the server environment first.'
+        : 'Set CONTEXT_DEV_API_KEY or GROQ_API_KEY in the server environment first.';
     return base;
   }
 
@@ -290,10 +291,10 @@ async function checkOneBrand(brand, url, current, { contextApiKey, groqApiKey, p
 }
 
 export async function checkAllWarrantyPolicies({ brands, urls, policies, contextApiKey = '', groqApiKey = '', provider = 'auto' }) {
-  const ctxKey = String(contextApiKey || process.env.CONTEXT_DEV_API_KEY || '').trim();
-  const grqKey = String(groqApiKey || process.env.GROQ_API_KEY || '').trim();
+  const ctxKey = String(contextApiKey || env.contextDevApiKey || '').trim();
+  const grqKey = String(groqApiKey || env.groqApiKey || '').trim();
   if (!ctxKey && !grqKey) {
-    throw new Error('Add a Context.dev or Groq API key in /admin/oem-sync first.');
+    throw new Error('Set CONTEXT_DEV_API_KEY or GROQ_API_KEY in the server environment first.');
   }
   const results = [];
   for (const brand of brands) {

@@ -11,6 +11,7 @@ import {
   UserCheck,
 } from "lucide-react";
 import { api } from "./api";
+import { useAdminPinOffset } from "./useAdminPinOffset";
 import { formatDate, formatINR, statusLabel } from "@/lib/data/money";
 
 export default function AdminCustomers() {
@@ -86,27 +87,44 @@ export default function AdminCustomers() {
       .join("")
       .toUpperCase();
 
+  const pinRef = useAdminPinOffset();
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#3c7650]">
-            Customer directory
-          </span>
-          <h1 className="mt-1 text-[30px] font-extrabold tracking-[-.07em] sm:text-[34px]">
-            Customers
-          </h1>
-          <p className="mt-1.5 text-[12px] text-[#5e7563]">
-            View registered customer profiles and inspect their purchase request
-            history.
-          </p>
-        </div>
-        {data && (
-          <div className="flex items-center gap-2 rounded-full border border-[#d6e5d5] bg-white px-4 py-2 text-[12px] font-bold text-[#183d28]">
-            <UserCheck aria-hidden="true" size={15} />
-            <span>{data.total ?? data.items.length} registered</span>
+      <div className="admin-pin space-y-3" ref={pinRef}>
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#3c7650]">
+              Customer directory
+            </span>
+            <h1 className="mt-1 text-[30px] font-extrabold tracking-[-.07em] sm:text-[34px]">
+              Customers
+            </h1>
+            <p className="mt-1.5 text-[12px] text-[#5e7563]">
+              View registered customer profiles and inspect their purchase request
+              history.
+            </p>
           </div>
-        )}
+          {data && (
+            <div className="flex items-center gap-2 rounded-full border border-[#d6e5d5] bg-white px-4 py-2 text-[12px] font-bold text-[#183d28]">
+              <UserCheck aria-hidden="true" size={15} />
+              <span>{data.total ?? data.items.length} registered</span>
+            </div>
+          )}
+        </div>
+        <div className="relative max-w-[420px]">
+          <Search
+            aria-hidden="true"
+            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#66816c]"
+            size={15}
+          />
+          <input
+            aria-label="Filter customers"
+            className="h-[42px] w-full rounded-xl border border-[#d6e2d5] bg-white pl-10 pr-4 text-[12.5px] font-semibold text-[#173020] focus:border-[#39754d] focus:outline-none"
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Filter by name, email or phone…"
+            value={query}
+          />
+        </div>
       </div>
 
       {notice && (
@@ -122,21 +140,6 @@ export default function AdminCustomers() {
           {error}
         </p>
       )}
-
-      <div className="mt-5 relative max-w-[420px]">
-        <Search
-          aria-hidden="true"
-          className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#66816c]"
-          size={15}
-        />
-        <input
-          aria-label="Filter customers"
-          className="h-[42px] w-full rounded-xl border border-[#d6e2d5] bg-white pl-10 pr-4 text-[12.5px] font-semibold text-[#173020] focus:border-[#39754d] focus:outline-none"
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Filter by name, email or phone…"
-          value={query}
-        />
-      </div>
 
       <div className="mt-5 grid items-start gap-5 xl:grid-cols-[minmax(0,1fr)_minmax(340px,1.05fr)]">
         <div className="space-y-2.5">
@@ -183,7 +186,7 @@ export default function AdminCustomers() {
           {!data && <p className="text-[12px]">Loading customers…</p>}
         </div>
 
-        <aside className="rounded-[18px] border border-[#deebde] bg-white p-6 lg:sticky lg:top-20">
+        <aside className="admin-aside rounded-[18px] border border-[#deebde] bg-white p-6">
           {selected ? (
             <>
               <div className="flex items-center gap-3.5 border-b border-[#e8efe7] pb-4">

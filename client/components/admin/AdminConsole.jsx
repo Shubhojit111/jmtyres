@@ -281,7 +281,7 @@ export default function AdminConsole({ section = "overview" }) {
         </aside>
 
         <div className="flex min-w-0 flex-col">
-          <header className="sticky top-0 z-30 flex items-center justify-between gap-3 border-b border-[#e3eae0] bg-white/95 px-5 py-3 backdrop-blur-sm sm:px-7">
+          <header className="admin-topbar sticky top-0 z-30 flex shrink-0 items-center justify-between gap-3 border-b border-[#e3eae0] bg-white px-5 sm:px-7">
             <div className="flex items-center gap-3">
               <p className="truncate text-[10px] font-extrabold uppercase tracking-[.14em] text-[#3d7650]">
                 {labelOf(section)}
@@ -303,8 +303,8 @@ export default function AdminConsole({ section = "overview" }) {
               </span>
             </div>
           </header>
-          <div className="min-w-0 px-5 py-6 sm:px-7">
-            <div className="mt-1">
+          <div className="min-w-0 px-5 pb-6 sm:px-7">
+            <div>
               {section === "overview" ? (
                 <AdminDashboard />
               ) : section === "products" ? (

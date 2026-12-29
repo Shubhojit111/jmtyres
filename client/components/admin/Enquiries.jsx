@@ -47,37 +47,39 @@ export default function AdminEnquiries() {
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#3a754c]">
-            Customer inbox
-          </span>
-          <h1 className="mt-1 text-[30px] font-extrabold tracking-[-.07em] sm:text-[34px]">
-            Customer enquiries
-          </h1>
-          <p className="mt-1.5 text-[12px] text-[#5e7563]">
-            Review customer questions and update follow-up status.
-          </p>
-        </div>
-        <div className="flex flex-wrap items-center gap-1.5 rounded-full border border-[#dce6db] bg-white p-1">
-          {["all", "new", "contacted", "closed"].map((x) => (
-            <button
-              className={`rounded-full px-3.5 py-1.5 text-[11px] font-extrabold capitalize transition-colors ${
-                status === x
-                  ? "bg-[#163d28] text-white"
-                  : "text-[#496250] hover:bg-[#f0f5ef]"
-              }`}
-              key={x}
-              onClick={() => {
-                setStatus(x);
-                setPage(1);
-                load(x, 1);
-              }}
-              type="button"
-            >
-              {x === "all" ? "All" : x}
-            </button>
-          ))}
+      <div className="admin-pin">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#3a754c]">
+              Customer inbox
+            </span>
+            <h1 className="mt-1 text-[30px] font-extrabold tracking-[-.07em] sm:text-[34px]">
+              Customer enquiries
+            </h1>
+            <p className="mt-1.5 text-[12px] text-[#5e7563]">
+              Review customer questions and update follow-up status.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5 rounded-full border border-[#dce6db] bg-white p-1">
+            {["all", "new", "contacted", "closed"].map((x) => (
+              <button
+                className={`rounded-full px-3.5 py-1.5 text-[11px] font-extrabold capitalize transition-colors ${
+                  status === x
+                    ? "bg-[#163d28] text-white"
+                    : "text-[#496250] hover:bg-[#f0f5ef]"
+                }`}
+                key={x}
+                onClick={() => {
+                  setStatus(x);
+                  setPage(1);
+                  load(x, 1);
+                }}
+                type="button"
+              >
+                {x === "all" ? "All" : x}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 

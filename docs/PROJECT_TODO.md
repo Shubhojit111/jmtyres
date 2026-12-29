@@ -84,3 +84,24 @@ Full audit, environment matrix and go-live runbook: [`docs/PRE_PRODUCTION_AUDIT_
 - [ ] Cloudflare R2 via private ENV (`R2_ENDPOINT`, `R2_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`, `R2_PUBLIC_BASE_URL`); test product image and invoice logo upload/replace/delete. Without R2 production uploads return 503.
 - [ ] Production origins/hosting: `NODE_ENV=production`, `FRONTEND_ORIGIN`, `TRUSTED_ORIGINS`, `TRUST_PROXY`, client `BACKEND_URL`, `NEXT_PUBLIC_SITE_URL`; separate Node 24 services over HTTPS; run `admin:create` on the fresh production database; do not copy local demo data.
 - [ ] Commit review/deployment of the uncommitted work on top of `66fb9e5`, then run the deploy-day smoke/runbook in the 2026-12-26 audit.
+
+---
+
+## Addendum — 2026-12-27 (admin pinning, navbar scroll fix, env-only OEM Sync credentials)
+
+**Completed and verified locally on 2026-12-27**
+
+- **Admin pinned upper sections:** every admin tab (Overview, Products & stock, OEM Sync, Product Doctor, Orders, Invoices, Purchase requests, Customers, Customer enquiries, Mail settings, Website content, Business details, Notification log, Admin activity) now pins its upper block — title, description, action buttons, tabs, filter/search rows, and where present the KPI cards (OEM Sync's four cards, Invoices' KPI strip) — directly beneath the fixed 61 px admin topbar. The content wrapper has no top padding, so the pin sits at `y = 61px` from first paint and shows zero movement before vs after scrolling (matching the Product Doctor behaviour). Pinning is active on desktop ≥1024 px; on phones/tablets the block scrolls with the page so tall wrapped filters/KPIs never crowd out content. Notices/errors sit below the pinned block, and fixed modals stay outside it. Sticky detail asides on Orders, Customers and Requests stick below the measured pinned block on ≥1280 px (`useAdminPinOffset` → `--admin-aside-top`). The Mail settings preview column stays static because it is taller than the available viewport below the pinned header.
+- **OEM Sync spacing shift:** replaced the old translucent `sticky top-[57px]` header (which jumped from a natural 89 px to 57 px on scroll and clipped the heading) with the solid `.admin-pin` block; verified stationary at 61 px before/after scroll.
+- **Credentials env-only:** `GROQ_API_KEY`, `CONTEXT_DEV_API_KEY` and `ALERT_WEBHOOK_URL` are read only from `server/config/env.js` (`process.env`). `syncService` / `warrantyChecker` / `vision` / `adminOemSyncController` use those env values; `updateSettings` no longer stores keys or the webhook and `$unset`s legacy `webhookUrl` / `groqApiKey` / `contextApiKey` on the next save. Admin → OEM sync → Automation & Schedule shows read-only env status (masked tails) with a note that values live in `server/.env`; key inputs were removed and the test-alert button is disabled unless `ALERT_WEBHOOK_URL` is set. SMTP credentials were already env-only (see 2026-12-26 addendum).
+- **Navbar scroll glitch:** header colour scheme and logo swap atomically on scroll; only the shadow fades. Brand wrapper uses explicit pixel dimensions with a non-transitioning image. Re-verified at 1920/1440/1100/768/390 widths, mobile menu and `/find-tyres` with zero console errors.
+- **Image upload stack (for reference):** raw multipart via `express.raw` + `Request.formData()` (no multer); `sharp` validation/conversion to WebP (auto-rotate, ≤1600×1600, ≤5 MB input); Cloudflare R2 via `@aws-sdk/client-s3` in production (503 without R2); dev fallback to `server/public/uploads/products/`.
+- **Verification:** architecture (15 models, 99 routes, 74 modules), contracts (56 checks), middleware (11/11), API suite (45/45, incl. env-only OEM Sync API probe: injected keys/webhook ignored and purged, 400 guidance messages without env), asset lint (14 images, 134 source files), Next.js production build, Playwright admin-pin probe across all 14 sections at 1600×900 and 390/768/1024 widths (pin stationary at 61 px, no horizontal overflow, zero console errors).
+- **Audit items status:** "pink admin alert" remains unreproduced after a fresh sweep of all 14 sections (zero role=alert errors, zero console errors). Docs updated (`README.md`, `docs/PRE_PRODUCTION_AUDIT_2026-12-26.md` §3.6/§6/§8, this addendum). `client/tools/test-admin-ui.cjs` is stale relative to the `/find-tyres` UI and fails after its first product-create step; it needs updating or retirement.
+
+**Still required (external configuration / process)**
+
+- [ ] Commit the 2026-12-27 follow-up diff before deploying.
+- [ ] MongoDB Atlas, Razorpay live, SMTP, R2 and public HTTPS origins as listed above.
+- [ ] Optional OEM Sync providers in server env only: `GROQ_API_KEY`, `CONTEXT_DEV_API_KEY`, `ALERT_WEBHOOK_URL`; verify test alert and warranty check from Admin → OEM sync.
+- [ ] Brand-logo/trademark confirmation, real stock/pricing verification, and demo/local data cleanup before production.

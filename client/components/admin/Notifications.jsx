@@ -12,22 +12,24 @@ export default function AdminNotifications({ audit = false }) {
   }, [audit]);
   return (
     <div>
-      <span className="text-[10px] font-extrabold uppercase text-[#3a7650]">
-        {audit
-          ? "Owner activity trail"
-          : "Delivery status, not delivery promises"}
-      </span>
-      <h2 className="mt-1 text-[30px] font-extrabold tracking-[-.07em]">
-        {audit ? "Admin activity" : "Notification log"}
-      </h2>
-      {!audit && (
-        <p className="mt-2 text-[12px] text-[#5e7562]">
-          Emails are sent only when SMTP and an owner email are configured;
-          otherwise they appear as demo logs. WhatsApp is never sent by the
-          server. Customer buttons open WhatsApp with a draft, and the customer
-          chooses whether to tap Send.
-        </p>
-      )}
+      <div className="admin-pin">
+        <span className="text-[10px] font-extrabold uppercase text-[#3a7650]">
+          {audit
+            ? "Owner activity trail"
+            : "Delivery status, not delivery promises"}
+        </span>
+        <h2 className="mt-1 text-[30px] font-extrabold tracking-[-.07em]">
+          {audit ? "Admin activity" : "Notification log"}
+        </h2>
+        {!audit && (
+          <p className="mt-2 text-[12px] text-[#5e7562]">
+            Emails are sent only when SMTP and an owner email are configured;
+            otherwise they appear as demo logs. WhatsApp is never sent by the
+            server. Customer buttons open WhatsApp with a draft, and the customer
+            chooses whether to tap Send.
+          </p>
+        )}
+      </div>
       {error && (
         <p className="mt-4 text-[12px] text-red-800" role="alert">
           {error}

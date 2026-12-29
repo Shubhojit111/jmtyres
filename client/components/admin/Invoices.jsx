@@ -47,59 +47,110 @@ export default function AdminInvoices() {
 
   return (
     <div>
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#3c7650]">
-            Billing &amp; Receipts
-          </span>
-          <h1 className="mt-1 text-[30px] font-extrabold tracking-[-.07em] sm:text-[34px]">
-            Invoices
-          </h1>
-          <p className="mt-1.5 text-[12px] text-[#5e7563]">
-            Every order automatically generates an invoice. Preview, print, or
-            save PDF copies for customers and records.
-          </p>
-        </div>
-        {data && (
-          <div className="flex items-center gap-2 rounded-full border border-[#d6e5d5] bg-white px-4 py-2 text-[12px] font-bold text-[#183d28]">
-            <FileText aria-hidden="true" size={15} />
-            <span>
-              {data.total} {data.total === 1 ? "invoice" : "invoices"}
+      <div className="admin-pin space-y-4">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span className="text-[10px] font-extrabold uppercase tracking-wider text-[#3c7650]">
+              Billing &amp; Receipts
             </span>
+            <h1 className="mt-1 text-[30px] font-extrabold tracking-[-.07em] sm:text-[34px]">
+              Invoices
+            </h1>
+            <p className="mt-1.5 text-[12px] text-[#5e7563]">
+              Every order automatically generates an invoice. Preview, print, or
+              save PDF copies for customers and records.
+            </p>
           </div>
-        )}
-      </div>
+          {data && (
+            <div className="flex items-center gap-2 rounded-full border border-[#d6e5d5] bg-white px-4 py-2 text-[12px] font-bold text-[#183d28]">
+              <FileText aria-hidden="true" size={15} />
+              <span>
+                {data.total} {data.total === 1 ? "invoice" : "invoices"}
+              </span>
+            </div>
+          )}
+        </div>
 
-      {/* KPI strip */}
-      <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
-        <div className="rounded-2xl border border-[#e3eae0] bg-white px-4 py-3.5">
-          <p className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#5c6d60]">
-            Active Invoices
-          </p>
-          <p className="mt-1 text-2xl font-extrabold tabular-nums text-[#143b27]">
-            {summary.totalCount}
-          </p>
-          <p className="text-[11px] text-[#5c6d60]">
-            {summary.paidCount} paid orders
-          </p>
+        {/* KPI strip */}
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <div className="rounded-2xl border border-[#e3eae0] bg-white px-4 py-3.5">
+            <p className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#5c6d60]">
+              Active Invoices
+            </p>
+            <p className="mt-1 text-2xl font-extrabold tabular-nums text-[#143b27]">
+              {summary.totalCount}
+            </p>
+            <p className="text-[11px] text-[#5c6d60]">
+              {summary.paidCount} paid orders
+            </p>
+          </div>
+          <div className="rounded-2xl border border-[#e3eae0] bg-white px-4 py-3.5">
+            <p className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#1d5e37]">
+              Paid Invoiced Value
+            </p>
+            <p className="mt-1 text-2xl font-extrabold tabular-nums text-[#1d5e37]">
+              {formatINR(summary.paidTotalPaise)}
+            </p>
+            <p className="text-[11px] text-[#5c6d60]">Settled online or COD</p>
+          </div>
+          <div className="rounded-2xl border border-[#e3eae0] bg-white px-4 py-3.5">
+            <p className="text-[10.5px] font-extrabold uppercase tracking-wider text-amber-800">
+              Pending / COD Collection
+            </p>
+            <p className="mt-1 text-2xl font-extrabold tabular-nums text-amber-800">
+              {formatINR(summary.pendingTotalPaise)}
+            </p>
+            <p className="text-[11px] text-[#5c6d60]">Awaiting payment</p>
+          </div>
         </div>
-        <div className="rounded-2xl border border-[#e3eae0] bg-white px-4 py-3.5">
-          <p className="text-[10.5px] font-extrabold uppercase tracking-wider text-[#1d5e37]">
-            Paid Invoiced Value
-          </p>
-          <p className="mt-1 text-2xl font-extrabold tabular-nums text-[#1d5e37]">
-            {formatINR(summary.paidTotalPaise)}
-          </p>
-          <p className="text-[11px] text-[#5c6d60]">Settled online or COD</p>
-        </div>
-        <div className="rounded-2xl border border-[#e3eae0] bg-white px-4 py-3.5">
-          <p className="text-[10.5px] font-extrabold uppercase tracking-wider text-amber-800">
-            Pending / COD Collection
-          </p>
-          <p className="mt-1 text-2xl font-extrabold tabular-nums text-amber-800">
-            {formatINR(summary.pendingTotalPaise)}
-          </p>
-          <p className="text-[11px] text-[#5c6d60]">Awaiting payment</p>
+
+        {/* Search & Filter */}
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="relative min-w-[220px] flex-1">
+            <Search
+              aria-hidden="true"
+              className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#66816c]"
+              size={15}
+            />
+            <input
+              aria-label="Search invoices"
+              className="h-[42px] w-full rounded-xl border border-[#d6e2d5] bg-white pl-10 pr-4 text-[12.5px] font-semibold text-[#173020] focus:border-[#39754d] focus:outline-none"
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter") {
+                  setSearch(query);
+                  setPage(1);
+                }
+              }}
+              placeholder="Search invoice #, order ID, customer name or phone…"
+              value={query}
+            />
+          </div>
+          <select
+            aria-label="Filter by payment status"
+            className="h-[42px] rounded-xl border border-[#d6e2d5] bg-white px-3 text-[12px] font-bold text-[#24452f]"
+            onChange={(e) => {
+              setPaymentStatus(e.target.value);
+              setPage(1);
+            }}
+            value={paymentStatus}
+          >
+            <option value="all">All payment statuses</option>
+            <option value="paid">Paid</option>
+            <option value="cod_pending">COD Pending</option>
+            <option value="pending">Online Pending</option>
+            <option value="refunded">Refunded</option>
+          </select>
+          <button
+            className="h-[42px] rounded-full bg-[#193f2b] px-4 text-[12px] font-extrabold text-white"
+            onClick={() => {
+              setSearch(query);
+              setPage(1);
+            }}
+            type="button"
+          >
+            Search
+          </button>
         </div>
       </div>
 
@@ -111,55 +162,6 @@ export default function AdminInvoices() {
           {error}
         </p>
       )}
-
-      {/* Search & Filter */}
-      <div className="mt-5 flex flex-wrap items-center gap-2.5">
-        <div className="relative min-w-[220px] flex-1">
-          <Search
-            aria-hidden="true"
-            className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#66816c]"
-            size={15}
-          />
-          <input
-            aria-label="Search invoices"
-            className="h-[42px] w-full rounded-xl border border-[#d6e2d5] bg-white pl-10 pr-4 text-[12.5px] font-semibold text-[#173020] focus:border-[#39754d] focus:outline-none"
-            onChange={(e) => setQuery(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") {
-                setSearch(query);
-                setPage(1);
-              }
-            }}
-            placeholder="Search invoice #, order ID, customer name or phone…"
-            value={query}
-          />
-        </div>
-        <select
-          aria-label="Filter by payment status"
-          className="h-[42px] rounded-xl border border-[#d6e2d5] bg-white px-3 text-[12px] font-bold text-[#24452f]"
-          onChange={(e) => {
-            setPaymentStatus(e.target.value);
-            setPage(1);
-          }}
-          value={paymentStatus}
-        >
-          <option value="all">All payment statuses</option>
-          <option value="paid">Paid</option>
-          <option value="cod_pending">COD Pending</option>
-          <option value="pending">Online Pending</option>
-          <option value="refunded">Refunded</option>
-        </select>
-        <button
-          className="h-[42px] rounded-full bg-[#193f2b] px-4 text-[12px] font-extrabold text-white"
-          onClick={() => {
-            setSearch(query);
-            setPage(1);
-          }}
-          type="button"
-        >
-          Search
-        </button>
-      </div>
 
       {/* Table */}
       <div className="mt-5 overflow-hidden rounded-[18px] border border-[#deebde] bg-white">

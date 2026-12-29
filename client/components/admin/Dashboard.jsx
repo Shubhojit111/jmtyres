@@ -160,29 +160,31 @@ export default function AdminDashboard() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div>
-          <span className="text-[10px] font-extrabold uppercase tracking-[.14em] text-[#3d7650]">
-            Shop analytics
-          </span>
-          <h1 className="mt-1 text-[30px] font-extrabold tracking-[-.07em] sm:text-[36px]">
-            Overview
-          </h1>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          <a
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#c5d8c5] bg-white px-4 text-[12px] font-bold text-[#173d28] hover:bg-[#f2f7f0]"
-            href="/admin/requests"
-          >
-            Review requests
-          </a>
-          <a
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#173d28] px-4 text-[12px] font-bold text-white hover:bg-[#276340]"
-            href="/admin/products"
-          >
-            <Plus aria-hidden="true" size={15} />
-            Manage products
-          </a>
+      <div className="admin-pin">
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <span className="text-[10px] font-extrabold uppercase tracking-[.14em] text-[#3d7650]">
+              Shop analytics
+            </span>
+            <h1 className="mt-1 text-[30px] font-extrabold tracking-[-.07em] sm:text-[36px]">
+              Overview
+            </h1>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <a
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#c5d8c5] bg-white px-4 text-[12px] font-bold text-[#173d28] hover:bg-[#f2f7f0]"
+              href="/admin/requests"
+            >
+              Review requests
+            </a>
+            <a
+              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-[#173d28] px-4 text-[12px] font-bold text-white hover:bg-[#276340]"
+              href="/admin/products"
+            >
+              <Plus aria-hidden="true" size={15} />
+              Manage products
+            </a>
+          </div>
         </div>
       </div>
 
